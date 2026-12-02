@@ -1,8 +1,8 @@
-# DUPAMAN — Digital Product Atelier
+# DUPAMAN® — Digital Product Atelier
 
-A completely new Astro portfolio replacing the previous application. No legacy database, APIs, auth, agent code, or old UI are included. Forms are front-end prototypes only and do not persist submissions until a production backend is configured.
+An independent digital product studio led by Rafael Argenti. The site is a bespoke Art Nouveau-inspired portfolio, built with Astro and native browser motion (no runtime animation dependency).
 
-## Local development
+## Run locally
 
 ```sh
 npm install
@@ -10,4 +10,13 @@ npm run dev
 npm run build
 ```
 
-Vercel: Framework preset Astro, build command `npm run build`, output directory `dist`.
+## Current functionality
+- Responsive portfolio and category filters
+- Scroll-triggered reveals, subtle parallax and page progress
+- Accessible mobile navigation
+- Project enquiry form opens a prefilled email to rafiargsnti221169@gmail.com
+
+The contact flow is email-based and does not store personal data. Authentication, client portal, downloadable product library and persistent enquiry storage are intentionally not represented as active features until a backend is provisioned.
+
+## Deploy
+Vercel · Astro · `npm run build` · output `dist`.
