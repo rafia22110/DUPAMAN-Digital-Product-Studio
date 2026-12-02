@@ -1,10 +1,7 @@
-# DOPAMINT campaign study
+# DOPAMINT selected image gallery
 
-This folder contains the public-facing working deliverables for a speculative DOPAMINT launch concept.
+This folder contains 24 selected images from the 61-image collection shared for the gallery.
 
-- `hero-campaign-concept.png` — generated visual direction for a possible pocket sleeve.
-- `brand-platform.md` — brand foundation, positioning, voice and validation notes.
-- `social-copy.md` — draft channel copy and short-form video outlines.
-- `content-calendar.csv` — a four-week sample publishing plan.
+- `gallery/` — curated product, packaging, flavor and gift-set images shown on `/projects/dopamint/`.
 
-The name, product, recipes, flavor combinations and packaging are concepts only. The campaign has not been published and no audience results are claimed. Product, labeling, legal and trademark validation remain open.
+The page presents the supplied images as a visual collection. It does not claim that the pictured products, packaging or brands were created by DUPAMAN.
