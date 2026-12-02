@@ -1,7 +1,7 @@
-# DOPAMINT selected image gallery
+# DOPAMINT product design concepts
 
-This folder contains 24 selected images from the 61-image collection shared for the gallery.
+This folder contains 24 visual directions for DUPAMAN's DOPAMINT product design exploration.
 
-- `gallery/` — curated product, packaging, flavor and gift-set images shown on `/projects/dopamint/`.
+- `gallery/` — product, packaging, flavor and gift-set directions shown on `/projects/dopamint/`.
 
-The page presents the supplied images as a visual collection. It does not claim that the pictured products, packaging or brands were created by DUPAMAN.
+The page presents ideas for the DOPAMINT range across product, packaging, gifting and flavor.
