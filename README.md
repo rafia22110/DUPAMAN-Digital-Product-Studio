@@ -1,22 +1,14 @@
-# DUPAMAN® — Digital Product Atelier
+# DUPAMAN — The Digital Atelier
 
-An independent digital product studio led by Rafael Argenti. The site is a bespoke Art Nouveau-inspired portfolio, built with Astro and native browser motion (no runtime animation dependency).
+Original art direction for DUPAMAN: hand-authored SVG stained-glass architecture, botanical ornament, editorial typography and motion-led storytelling. Reference photographs and third-party artwork are not embedded.
 
-## Run locally
+## Stack
+Astro 5 · GSAP + ScrollTrigger · Lenis · Astro ClientRouter · original SVG illustrations.
 
-```sh
-npm install
-npm run dev
-npm run build
-```
+## Local
+`npm install && npm run dev`
 
-## Current functionality
-- Responsive portfolio and category filters
-- Scroll-triggered reveals, subtle parallax and page progress
-- Accessible mobile navigation
-- Project enquiry form opens a prefilled email to rafiargsnti221169@gmail.com
+## Build
+`npm run build`
 
-The contact flow is email-based and does not store personal data. Authentication, client portal, downloadable product library and persistent enquiry storage are intentionally not represented as active features until a backend is provisioned.
-
-## Deploy
-Vercel · Astro · `npm run build` · output `dist`.
+The enquiry form prepares a mailto message only. Authentication, file delivery and server-side enquiry storage are not implemented until a secure backend is selected.
