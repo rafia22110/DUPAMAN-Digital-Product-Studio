@@ -1,13 +1,7 @@
 node_modules/
-build/
 dist/
-coverage/
-.DS_Store
-*.log
-.env*
+.astro/
+.env
+.env.*
 !.env.example
-.antigravity/
-pb_data/
-dupaman_studio_starter/pb_data/
-dupaman_studio_starter/pocketbase
-dupaman_studio_starter/pocketbase.exe
+.DS_Store
