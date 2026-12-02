@@ -1,14 +1,1 @@
-{
-  "name": "dupaman",
-  "private": true,
-  "version": "3.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "astro dev --host 0.0.0.0",
-    "build": "astro build",
-    "preview": "astro preview --host 0.0.0.0"
-  },
-  "dependencies": {
-    "astro": "^5.7.0"
-  }
-}
+{"name":"dupaman","version":"3.0.0","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^5.7.0"}}

@@ -1,20 +1,13 @@
-# DUPAMAN — A New Digital Product Studio
+# DUPAMAN — Digital Product Atelier
 
-A new bilingual Astro portfolio for Rafael Argenti, designed from scratch with an Art Nouveau-inspired visual language: architectural arches, botanical flourishes, warm gold, deep midnight blue and luminous cyan/violet accents.
+A completely new Astro portfolio replacing the previous application. No legacy database, APIs, auth, agent code, or old UI are included. Forms are front-end prototypes only and do not persist submissions until a production backend is configured.
 
-## Stack
-- Astro 5, static output
-- No database connection, API routes, legacy server, PocketBase, secrets or external runtime
-- Browser-only project filters and Hebrew / English language toggle
-- Project intake form prepares a local brief for copying; it does not transmit or store personal data
-- Member access and protected downloads are intentionally inactive until secure authentication and object storage are selected and configured
+## Local development
 
-## Development
-```bash
+```sh
 npm install
 npm run dev
 npm run build
 ```
 
-## Before enabling member accounts
-Select an authentication/storage provider, configure email verification, redirect URLs, file permissions, row-level policies, privacy/consent language, rate limiting and test a complete registration-to-download flow.
+Vercel: Framework preset Astro, build command `npm run build`, output directory `dist`.
