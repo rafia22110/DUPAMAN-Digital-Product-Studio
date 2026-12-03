@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "dupaman",
+  "name": "dupaman-digital-product-studio",
   "main": "@astrojs/cloudflare/entrypoints/server",
   // Keep this within the runtime range supported by the installed Wrangler.
   // It is after the 2026-08-04 Node.js compatibility default.
@@ -10,6 +10,9 @@
     "binding": "ASSETS",
     "directory": "./dist",
   },
+  // dupaman.com is an active Cloudflare zone. Workers Builds attaches the
+  // production custom domain during deployment; previews stay on workers.dev.
+  "routes": [{ "pattern": "dupaman.com", "custom_domain": true }],
   "observability": {
     "enabled": true,
   },

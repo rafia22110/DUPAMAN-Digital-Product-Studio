@@ -109,6 +109,32 @@ See `docs/projects/dopamint/asset-index.md` for generated counts and the complet
 
 ## Deployment
 
-The project uses the Vercel adapter with server output. Configure the environment variables above in Vercel and deploy the current branch. For MotherDuck, set `DATABASE_URL=duckdb:///md:דופמין` and add `MOTHERDUCK_TOKEN` as a sensitive variable; the first database request creates missing tables and indexes automatically. For PostgreSQL, run `npm run db:init` or apply `db/schema.sql` once. `PUBLIC_SITE_URL` must be the final HTTPS origin so canonical, social, sitemap, robots and email-link URLs agree.
+The production target is **Cloudflare Workers with Static Assets**. `wrangler.jsonc` defines the existing `dupaman-digital-product-studio` Worker, the Astro server entrypoint, the `ASSETS` binding, observability, the `dupaman.com` production custom domain, and non-secret runtime variables. `public/_headers` protects static assets and `src/middleware.ts` applies the same baseline security headers to server-rendered pages and API responses.
+
+Cloudflare Workers Builds is connected to this repository: pull requests receive preview deployments and `main` deploys to production. The production Worker is also reachable at `https://dupaman-digital-product-studio.rafiargsnti221169.workers.dev`.
+
+For a manual deployment from an authenticated workstation:
+
+```bash
+npm ci
+npm run deploy
+```
+
+Before the first production deployment, set the runtime secrets on the Worker in Cloudflare (**Workers & Pages → dupaman-digital-product-studio → Settings → Variables and Secrets**). These names are intentionally not committed:
+
+```bash
+npx wrangler secret put DATABASE_URL
+npx wrangler secret put MOTHERDUCK_TOKEN
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put ENQUIRY_FROM_EMAIL
+# Optional when MotherDuck should not derive the rate-limit salt:
+npx wrangler secret put RATE_LIMIT_SALT
+```
+
+`DATABASE_URL` and `MOTHERDUCK_TOKEN` are separate values. Use `DATABASE_URL=duckdb:///md:דופמין` with the Read/Write MotherDuck token. `MOTHERDUCK_DATABASE=דופמין`, `ENQUIRY_TO_EMAIL`, and `PUBLIC_SITE_URL=https://dupaman.com` are already declared in `wrangler.jsonc`. `DB_AUTO_MIGRATE=false` can be added after an explicit migration. For PostgreSQL, run `npm run db:init` or apply `db/schema.sql` once, then store its connection string in `DATABASE_URL`.
+
+`ENQUIRY_FROM_EMAIL` must use a domain whose DNS is authenticated in Resend. Until `dupaman.com` has the required Resend DNS records, a testing sender such as `onboarding@resend.dev` only supports delivery to the Resend account owner; it is not a production sender. Production email-link URLs use the canonical `PUBLIC_SITE_URL`.
+
+The GitHub Actions `Deploy to Cloudflare Workers` workflow is available for token-based deployments. Set repository or `Production` environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; optionally set `CLOUDFLARE_DEPLOY_ENABLED=true` and `PUBLIC_SITE_URL` repository variables. Manual workflow runs fail loudly when credentials are missing.
 
 No analytics or advertising cookies are enabled. The only application cookie is the strictly necessary account session cookie.

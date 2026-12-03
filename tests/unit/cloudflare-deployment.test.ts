@@ -36,10 +36,11 @@ test('the repository targets Cloudflare Workers instead of Vercel', () => {
 
 test('Wrangler binds Astro static assets and the Worker entrypoint', () => {
   const config = readJsonc('wrangler.jsonc');
-  assert.equal(config.name, 'dupaman');
+  assert.equal(config.name, 'dupaman-digital-product-studio');
   assert.equal(config.main, '@astrojs/cloudflare/entrypoints/server');
   assert.deepEqual(config.compatibility_flags, ['global_fetch_strictly_public', 'nodejs_compat']);
   assert.deepEqual(config.assets, { binding: 'ASSETS', directory: './dist' });
+  assert.deepEqual(config.routes, [{ pattern: 'dupaman.com', custom_domain: true }]);
   assert.match(String(config.compatibility_date), /^\d{4}-\d{2}-\d{2}$/);
 
   const assetsIgnore = read('public/.assetsignore');
