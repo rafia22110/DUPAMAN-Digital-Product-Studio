@@ -135,6 +135,6 @@ npx wrangler secret put RATE_LIMIT_SALT
 
 `ENQUIRY_FROM_EMAIL` must use a domain whose DNS is authenticated in Resend. Until `dupaman.com` has the required Resend DNS records, a testing sender such as `onboarding@resend.dev` only supports delivery to the Resend account owner; it is not a production sender. Production email-link URLs use the canonical `PUBLIC_SITE_URL`.
 
-The GitHub Actions `Deploy to Cloudflare Workers` workflow is available for token-based deployments. Set repository or `Production` environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; optionally set `CLOUDFLARE_DEPLOY_ENABLED=true` and `PUBLIC_SITE_URL` repository variables. Manual workflow runs fail loudly when credentials are missing.
+The GitHub Actions `Deploy to Cloudflare Workers` workflow is available for token-based deployments. Set repository or `Production` environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; optionally set `CLOUDFLARE_DEPLOY_ENABLED=true` and `PUBLIC_SITE_URL` repository variables. Manual workflow runs fail loudly when credentials are missing. Runtime secrets may instead be stored in that same GitHub environment; the workflow uploads any supplied values to the Worker without printing them, while leaving dashboard-managed values untouched when they are absent.
 
 No analytics or advertising cookies are enabled. The only application cookie is the strictly necessary account session cookie.

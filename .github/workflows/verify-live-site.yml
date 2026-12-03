@@ -1,0 +1,63 @@
+name: Live site verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: HTTPS origin to verify (Cloudflare Worker or custom domain)
+        required: true
+        default: https://dupaman.com
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate target origin
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          base_url="${BASE_URL%/}"
+          case "$base_url" in
+            https://*) ;;
+            *) echo 'base_url must be an HTTPS origin' >&2; exit 1 ;;
+          esac
+          echo "BASE_URL=$base_url" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BASE_URL=$base_url" >> "$GITHUB_ENV"
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Interaction, accessibility and metadata tests
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+
+      - name: Internal link integrity
+        run: npm run test:links
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
