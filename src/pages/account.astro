@@ -39,7 +39,7 @@ let orders: WorkOrderRow[] = [];
 let orderError = false;
 if (user) {
   try {
-    orders = await db()<WorkOrderRow[]>`
+    orders = await (await db())<WorkOrderRow[]>`
       SELECT reference, project_type, budget, timeline, status,
              estimate_min, estimate_max, created_at
       FROM work_orders

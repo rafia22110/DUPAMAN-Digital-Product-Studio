@@ -56,7 +56,7 @@ export const POST: APIRoute = async ({ request }) => {
     await enforceRateLimit('enquiry', clientKey(request), 5, 15 * 60);
 
     const id = crypto.randomUUID();
-    await db()`
+    await (await db())`
       INSERT INTO enquiries (
         id, name, email, company, interest, budget, timeline, message, consent
       ) VALUES (
@@ -90,7 +90,7 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
-    await db()`UPDATE enquiries SET notification_status = ${notificationStatus} WHERE id = ${id}`;
+    await (await db())`UPDATE enquiries SET notification_status = ${notificationStatus} WHERE id = ${id}`;
 
     return wantsHtml(request)
       ? html(successPage(), { status: 201 })

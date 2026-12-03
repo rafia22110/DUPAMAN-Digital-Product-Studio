@@ -65,7 +65,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     const estimate = estimateWorkOrder(data);
     const sessionUser = await getSessionUser(cookies);
 
-    await db()`
+    await (await db())`
       INSERT INTO work_orders (
         id, reference, contact_name, contact_email, company, user_email,
         project_type, budget, timeline, scope, goals, consent,
@@ -109,7 +109,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       }
     }
 
-    await db()`
+    await (await db())`
       UPDATE work_orders SET notification_status = ${notificationStatus}
       WHERE reference = ${reference}
     `;
