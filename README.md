@@ -1,5 +1,8 @@
 # DUPAMAN — The Digital Atelier
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Developer: @rafia22110](https://img.shields.io/badge/developer-%40rafia22110-181717?logo=github&logoColor=white)](https://github.com/rafia22110)
+
 DUPAMAN is Rafael Argenti’s independent digital product studio: expressive websites, applied AI systems, product design, identity and campaign worlds. The site is built as a production Astro application rather than a static visual mockup.
 
 ## Product scope
@@ -138,3 +141,9 @@ npx wrangler secret put RATE_LIMIT_SALT
 The GitHub Actions `Deploy to Cloudflare Workers` workflow is available for token-based deployments. Set repository or `Production` environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; optionally set `CLOUDFLARE_DEPLOY_ENABLED=true` and `PUBLIC_SITE_URL` repository variables. Manual workflow runs fail loudly when credentials are missing. Runtime secrets may instead be stored in that same GitHub environment; the workflow uploads any supplied values to the Worker without printing them, while leaving dashboard-managed values untouched when they are absent.
 
 No analytics or advertising cookies are enabled. The only application cookie is the strictly necessary account session cookie.
+
+## License and attribution
+
+Copyright 2026 Rafael Argenti.
+
+This repository is licensed under the [Apache License 2.0](LICENSE). Developed by [Rafael Argenti (@rafia22110)](https://github.com/rafia22110).
