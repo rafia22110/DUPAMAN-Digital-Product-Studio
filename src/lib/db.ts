@@ -11,7 +11,7 @@ let ready: Promise<void> | undefined;
 function createClient(config: DatabaseConfig): Sql {
   if (config.provider === 'motherduck') {
     // MotherDuck's Postgres wire endpoint is the serverless-safe path: no
-    // native DuckDB extension or local filesystem is required on Vercel.
+    // native DuckDB extension or local filesystem is required in the Worker.
     return postgres({
       host: config.host,
       port: config.port,
