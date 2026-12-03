@@ -1,0 +1,63 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const statusLabel = {
+  live: 'LIVE',
+  concept: 'CONCEPT',
+  alpha: 'ALPHA',
+}[project.status];
+---
+
+<article class="work-card" data-kind={project.category} data-project-card>
+  <div class="card-visual">
+    <span class="card-no">{project.number} / 12</span>
+    <span class="card-status">{statusLabel}</span>
+    <div class="card-emblem" aria-hidden="true">
+      <span>{project.glyph}</span><i></i><b></b>
+    </div>
+    <span class="card-label">{project.type}</span>
+  </div>
+  <div class="card-copy">
+    <div>
+      <h3>{project.title}</h3>
+      <p>{project.description}</p>
+      <small class="module-list">{project.modules.join(' · ')}</small>
+      {project.note && <p class="project-note">{project.note}</p>}
+      <div class="repository-links">
+        <a
+          href={project.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.title} source repository (opens in a new tab)`}
+        >
+          SOURCE ↗
+        </a>
+        {
+          project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title} live project (opens in a new tab)`}
+            >
+              LIVE PROJECT ↗
+            </a>
+          )
+        }
+        {
+          project.caseStudyUrl && (
+            <a href={project.caseStudyUrl} aria-label={`${project.title} interactive case study`}>
+              CASE STUDY →
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <span>{project.number}</span>
+  </div>
+</article>

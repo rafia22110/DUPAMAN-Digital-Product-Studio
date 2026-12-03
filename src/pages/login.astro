@@ -1,0 +1,133 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSessionUser } from '../lib/auth';
+import { hasDatabase, hasTransactionalEmail } from '../lib/env';
+import '../styles/account.css';
+
+let existingUser = null;
+let authUnavailable = false;
+if (hasDatabase()) {
+  try {
+    existingUser = await getSessionUser(Astro.cookies);
+  } catch (error) {
+    console.error('Session lookup failed', error);
+    authUnavailable = true;
+  }
+}
+if (existingUser) return Astro.redirect('/account');
+
+const sent = Astro.url.searchParams.get('sent') === '1';
+const signedOut = Astro.url.searchParams.get('signed-out') === '1';
+const reason = Astro.url.searchParams.get('reason');
+const error = Astro.url.searchParams.get('error');
+const configured = hasDatabase() && hasTransactionalEmail() && !authUnavailable;
+const errorMessages: Record<string, string> = {
+  email: 'Enter a valid email address.',
+  expired: 'That sign-in link is invalid or has expired. Request a fresh link below.',
+  config: 'Account access is still being configured. Please use the project enquiry form for now.',
+  delivery: 'Email delivery is not available yet. Please contact DUPAMAN directly.',
+  rate: 'Too many sign-in requests. Please wait fifteen minutes and try again.',
+};
+---
+
+<BaseLayout
+  title="Client Access — DUPAMAN"
+  description="Secure, passwordless access to DUPAMAN templates, project resources and work-order history."
+  page="login"
+  noindex={true}
+>
+  <section class="access-hero">
+    <p class="eyebrow">PRIVATE LIBRARY · PASSWORDLESS ACCESS</p>
+    <h1>A quieter way<br /><em>to sign in.</em></h1>
+    <p>
+      Use your email to receive a single-use secure link. No password to create, store or reset.
+    </p>
+  </section>
+
+  <section class="access-shell">
+    <div class="access-intro">
+      <span class="access-number">01</span>
+      <h2>Your work,<br /><em>within reach.</em></h2>
+      <ul>
+        <li>Download practical product and launch templates.</li>
+        <li>Review work orders connected to your email.</li>
+        <li>Keep access private with a secure, HttpOnly session.</li>
+      </ul>
+    </div>
+
+    <div class="access-panel glass-panel">
+      <p class="eyebrow">CLIENT AND COLLABORATOR ACCESS</p>
+      <h2>{reason === 'download' ? 'Sign in to download.' : 'Request a secure link.'}</h2>
+      <p class="access-copy">
+        The link expires after fifteen minutes and can be used once. Requesting access does not add
+        you to a mailing list.
+      </p>
+
+      {
+        sent && (
+          <p class="notice" data-state="success" role="status">
+            If this address can receive email, a secure sign-in link is on its way.
+          </p>
+        )
+      }
+      {
+        signedOut && (
+          <p class="notice" data-state="success" role="status">
+            You have been signed out securely.
+          </p>
+        )
+      }
+      {
+        error && (
+          <p class="notice" data-state="error" role="alert">
+            {errorMessages[error] || 'The request could not be completed. Please try again.'}
+          </p>
+        )
+      }
+      {
+        (!configured || authUnavailable) && !error && (
+          <p class="notice" data-state={authUnavailable ? 'error' : undefined}>
+            {authUnavailable
+              ? 'Account services are temporarily unavailable. Please try again shortly; project enquiries and work orders remain available.'
+              : 'Account delivery is awaiting production email configuration. Project enquiries and work orders remain available.'}
+          </p>
+        )
+      }
+
+      <form class="access-form" action="/api/auth/request-link" method="post" data-login-form>
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+            maxlength="254"
+            placeholder="you@company.com"
+          />
+        </div>
+        <button class="button" type="submit">
+          <span>Email me a secure link</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <p class="form-status" role="status" aria-live="polite" data-login-status>
+          Secure access is provided without tracking cookies.
+        </p>
+      </form>
+
+      <p class="access-alternative">
+        Need project help instead? <a href="/quote/">Create a work order</a> or
+        <a href="mailto:rafiargsnti221169@gmail.com">email DUPAMAN</a>.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    import { initLoginForm } from '../scripts/auth';
+    initLoginForm();
+  </script>
+</BaseLayout>

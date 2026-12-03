@@ -1,0 +1,475 @@
+.study-hero {
+  padding: 96px var(--page-x) 70px;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(111, 146, 111, 0.26), transparent 42%), #102820;
+  color: var(--paper);
+}
+
+.study-hero h1 {
+  margin: 24px 0;
+  font: 500 clamp(66px, 9vw, 128px) / 0.85 var(--serif);
+  letter-spacing: -0.05em;
+}
+
+.study-hero h1 em {
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.study-hero > p:not(.eyebrow) {
+  max-width: 700px;
+  color: #c3cebf;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.study-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 42px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(241, 234, 219, 0.24);
+  color: #d6c69f;
+  font: 11px var(--mono);
+  letter-spacing: 0.11em;
+}
+
+.geometry-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  min-height: 680px;
+  background: #0b1b15;
+  color: var(--paper);
+}
+
+.geometry-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 560px;
+  overflow: hidden;
+  border-right: 1px solid rgba(228, 201, 142, 0.22);
+}
+
+.geometry-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+}
+
+.stage-label {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  color: rgba(228, 201, 142, 0.8);
+  font: 11px var(--mono);
+  letter-spacing: 0.13em;
+  pointer-events: none;
+}
+
+.noscript-note {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  left: 24px;
+  padding: 14px;
+  background: #102820;
+  color: var(--paper);
+}
+
+.geometry-controls {
+  padding: 44px 32px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px), #102820;
+  background-size: 28px 28px;
+}
+
+.geometry-controls .eyebrow {
+  color: var(--gold-light);
+}
+
+.control-value {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+.control-value label {
+  color: #d9dfd4;
+  font: 11px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.control-value output {
+  color: var(--gold-light);
+  font: 22px var(--serif);
+}
+
+.geometry-controls input[type='range'] {
+  width: 100%;
+  min-height: 24px;
+  margin: 18px 0 8px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.control-help {
+  margin: 0;
+  color: #91a296;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.geometry-controls .button {
+  width: 100%;
+  margin-top: 34px;
+}
+
+.control-reset {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: #b7c3b5;
+  cursor: pointer;
+  font: 11px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.control-reset:hover {
+  color: var(--gold-light);
+}
+
+.control-status {
+  min-height: 2em;
+  margin: 20px 0 0;
+  color: #a9b8aa;
+  font: 11px/1.7 var(--mono);
+}
+
+.study-notes {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 12%;
+  padding: 100px var(--page-x);
+  background: var(--paper);
+}
+
+.study-notes h2 {
+  margin: 18px 0 0;
+  font: 500 clamp(48px, 5vw, 72px) / 0.94 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.study-notes h2 em {
+  color: #718d70;
+  font-weight: 400;
+}
+
+.study-notes p:not(.eyebrow) {
+  color: #56665a;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.study-notes .lead {
+  color: var(--ink);
+  font-size: clamp(21px, 2vw, 27px);
+}
+
+.repository-note {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid rgba(189, 150, 91, 0.5);
+  background: rgba(189, 150, 91, 0.07);
+}
+
+.repository-note > span {
+  color: #655025;
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.repository-note > a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  margin-top: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--ink);
+  font: 11px var(--mono);
+  text-decoration: none;
+}
+
+.repository-note p {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+
+/* Babka concept */
+.babka-hero {
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(214, 138, 53, 0.24), transparent 40%), #3b211c;
+}
+
+.babka-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+  align-items: center;
+  padding: 100px var(--page-x);
+  background:
+    radial-gradient(ellipse at 18% 45%, rgba(214, 138, 53, 0.22), transparent 42%), #6d3929;
+}
+
+.babka-package {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 460px);
+  aspect-ratio: 0.86;
+  margin: auto;
+  padding: 44px;
+  overflow: hidden;
+  border: 1px solid #f3dca9;
+  background: linear-gradient(145deg, #f8edcf, #e3c896);
+  box-shadow:
+    0 36px 70px rgba(38, 18, 12, 0.34),
+    inset 0 0 0 9px #fff5dc;
+  color: #562b20;
+  transform: rotate(-3deg);
+}
+
+.babka-package::before {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(108, 56, 40, 0.46);
+  content: '';
+}
+
+.babka-package strong {
+  z-index: 1;
+  font: 600 clamp(60px, 8vw, 106px) / 0.8 var(--serif);
+  letter-spacing: 0.04em;
+}
+
+.babka-subtitle,
+.babka-package small,
+.babka-count {
+  z-index: 1;
+  font-family: var(--mono);
+  letter-spacing: 0.18em;
+}
+
+.babka-subtitle {
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+.babka-package small {
+  margin-top: 30px;
+  font-size: 11px;
+}
+
+.babka-count {
+  position: absolute;
+  top: 34px;
+  right: 34px;
+  font-size: 11px;
+}
+
+.babka-swirl {
+  z-index: 0;
+  width: 62%;
+  aspect-ratio: 1;
+  margin-top: -4%;
+  border: 2px solid #8a4b2c;
+  border-radius: 48% 52% 43% 57%;
+  box-shadow:
+    inset 22px 0 0 -12px #d68a35,
+    inset -20px 0 0 -11px #78937d,
+    8px 8px 0 -3px #6c3828;
+  transform: rotate(28deg);
+}
+
+.babka-flavors {
+  z-index: 1;
+  display: flex;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.babka-flavors i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #fff1d2;
+  border-radius: 50%;
+  background: #d68a35;
+}
+
+.babka-flavors i:nth-child(2) {
+  background: #6c3828;
+}
+.babka-flavors i:nth-child(3) {
+  background: #78937d;
+}
+.babka-flavors i:nth-child(4) {
+  background: #3c2030;
+}
+.babka-flavors i:nth-child(5) {
+  background: #c65b37;
+}
+
+.babka-notes {
+  min-width: 0;
+  color: #fff1dc;
+}
+
+.babka-notes h2 {
+  margin: 18px 0 24px;
+  font: 500 clamp(48px, 5vw, 74px) / 0.94 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.babka-notes h2 em {
+  color: #efc47f;
+  font-weight: 400;
+}
+
+.babka-notes > p:not(.eyebrow) {
+  max-width: 540px;
+  color: #e1cbb4;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.palette > span {
+  min-width: 0;
+  color: #e7cfb1;
+  font: 11px/1.7 var(--mono);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+.palette b {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: var(--swatch);
+}
+
+.deliverable-list {
+  margin: 28px 0 34px;
+  padding: 0;
+  list-style: none;
+}
+
+.deliverable-list li {
+  display: flex;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  color: #445448;
+  font-size: 13px;
+}
+
+.deliverable-list span {
+  color: #8d744f;
+  font: 11px var(--mono);
+}
+
+@media (max-width: 900px) {
+  .geometry-lab {
+    grid-template-columns: 1fr;
+  }
+
+  .geometry-stage {
+    min-height: 520px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(228, 201, 142, 0.22);
+  }
+
+  .geometry-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+
+  .geometry-controls .eyebrow,
+  .geometry-controls .button,
+  .control-reset,
+  .control-status {
+    grid-column: 1 / -1;
+  }
+
+  .babka-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .babka-package {
+    width: min(82vw, 420px);
+  }
+}
+
+@media (max-width: 700px) {
+  .study-hero {
+    padding-top: 64px;
+  }
+
+  .study-hero h1 {
+    font-size: clamp(58px, 17vw, 86px);
+  }
+
+  .study-notes {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+
+  .geometry-stage,
+  .geometry-stage canvas {
+    min-height: 420px;
+  }
+
+  .geometry-controls {
+    display: block;
+    padding: 32px 24px;
+  }
+
+  .babka-showcase {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .babka-package {
+    width: 86vw;
+    padding: 32px;
+  }
+
+  .palette {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .babka-package {
+    transform: none;
+  }
+}

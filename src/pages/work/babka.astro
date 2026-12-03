@@ -1,0 +1,79 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/work.css';
+---
+
+<BaseLayout
+  title="Babka Bakery — Identity & Packaging Concept | DUPAMAN"
+  description="Babka Bakery is an original DUPAMAN identity and packaging concept built around warmth, character and a flexible flavor system."
+  page="babka"
+  type="article"
+>
+  <section class="study-hero babka-hero">
+    <p class="eyebrow">ORIGINAL CONCEPT · IDENTITY / PACKAGING / DIGITAL · 2026</p>
+    <h1>Babka <em>Bakery</em></h1>
+    <p>
+      A warm, characterful bakery identity with an ownable package architecture, expressive flavor
+      cues and a digital system designed to feel as generous as the product.
+    </p>
+    <div class="study-meta">
+      <span>SELF-INITIATED CONCEPT</span>
+      <span>NOT A CLIENT ENGAGEMENT</span>
+      <span>IDENTITY SYSTEM</span>
+    </div>
+  </section>
+
+  <section class="babka-showcase" aria-label="Babka Bakery packaging concept">
+    <div
+      class="babka-package"
+      role="img"
+      aria-label="Cream Babka Bakery package with cinnamon typography and five flavor markers"
+    >
+      <span class="babka-count">SIX / ORIGINAL</span>
+      <strong>BABKA</strong>
+      <span class="babka-subtitle">BAKERY · TEL AVIV</span>
+      <i class="babka-swirl" aria-hidden="true"></i>
+      <span class="babka-flavors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <small>BAKED WITH CHARACTER</small>
+    </div>
+    <div class="babka-notes">
+      <p class="eyebrow">THE PACK AS A SIGNATURE</p>
+      <h2>Familiar ritual.<br /><em>Distinctive character.</em></h2>
+      <p>
+        The system uses a generous wordmark, a restrained cream ground and a recurring cinnamon
+        swirl. Color enters through flavor markers rather than competing package layouts, keeping a
+        range recognizable at shelf distance.
+      </p>
+      <div class="palette" aria-label="Concept color palette">
+        <span style="--swatch:#ead9b7"><b></b>CREAM<br />#EAD9B7</span>
+        <span style="--swatch:#6c3828"><b></b>CINNAMON<br />#6C3828</span>
+        <span style="--swatch:#d68a35"><b></b>ORANGE<br />#D68A35</span>
+        <span style="--swatch:#78937d"><b></b>SAGE<br />#78937D</span>
+        <span style="--swatch:#3c2030"><b></b>CACAO<br />#3C2030</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-notes">
+    <div>
+      <p class="eyebrow">SYSTEM, NOT A SINGLE PACK</p>
+      <h2>One voice.<br /><em>Every touchpoint.</em></h2>
+    </div>
+    <div>
+      <p class="lead">
+        A flexible identity built to move from a box in the hand to a story on screen.
+      </p>
+      <ul class="deliverable-list">
+        <li><span>01</span> Wordmark and typographic hierarchy</li>
+        <li><span>02</span> Modular packaging and flavor navigation</li>
+        <li><span>03</span> Color, pattern and illustration language</li>
+        <li><span>04</span> Responsive campaign and storefront direction</li>
+      </ul>
+      <a class="button" href="/quote/"
+        ><span>Discuss an identity project</span> <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </section>
+</BaseLayout>
