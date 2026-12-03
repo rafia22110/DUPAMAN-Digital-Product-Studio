@@ -1,0 +1,34 @@
+name: Production smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Recipient for the passwordless sign-in test
+        required: true
+        default: rafiargsnti221169@gmail.com
+
+permissions:
+  contents: read
+
+jobs:
+  passwordless-login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request a production magic link
+        env:
+          EMAIL: ${{ inputs.email }}
+        run:
+          |
+          response_file=$(mktemp)
+          status=$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
+            --request POST 'https://dupaman.vercel.app/api/auth/request-link' \
+            --header 'Content-Type: application/json' \
+            --header 'Origin: https://dupaman.vercel.app' \
+            --data "{\"email\":\"${EMAIL}\"}")
+          echo "HTTP ${status}"
+          cat "$response_file"
+          echo
+          test "$status" = "200"
+          grep -q '"ok":true' "$response_file"
