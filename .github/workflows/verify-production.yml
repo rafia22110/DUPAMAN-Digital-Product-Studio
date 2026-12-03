@@ -3,10 +3,22 @@ name: Production smoke test
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: request-link or verify-download
+        required: true
+        default: request-link
+        type: choice
+        options:
+          - request-link
+          - verify-download
       email:
         description: Recipient for the passwordless sign-in test
         required: true
         default: rafiargsnti221169@gmail.com
+      token:
+        description: One-time token from the received email (verify-download only)
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -17,6 +29,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Request a production magic link
+        if: inputs.mode == 'request-link'
         env:
           EMAIL: ${{ inputs.email }}
         run:
@@ -32,3 +45,24 @@ jobs:
           echo
           test "$status" = "200"
           grep -q '"ok":true' "$response_file"
+
+      - name: Verify the emailed link and download a private resource
+        if: inputs.mode == 'verify-download'
+        env:
+          TOKEN: ${{ inputs.token }}
+        run:
+          |
+          test -n "$TOKEN"
+          cookie_jar=$(mktemp)
+          curl --silent --show-error --fail --location \
+            --cookie-jar "$cookie_jar" --cookie "$cookie_jar" \
+            "https://dupaman.vercel.app/api/auth/verify?token=${TOKEN}" \
+            --output account.html
+          grep -q 'Template library' account.html
+          curl --silent --show-error --fail \
+            --cookie "$cookie_jar" \
+            'https://dupaman.vercel.app/api/downloads/project-brief' \
+            --output project-brief.md
+          grep -q 'Digital product brief' project-brief.md
+          echo 'Verified login and private download succeeded.'
+          wc -c account.html project-brief.md
