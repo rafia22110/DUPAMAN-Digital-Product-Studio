@@ -9,8 +9,6 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
 import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg';
-
-const oculloFlow = projects.find((project) => project.id === 'oculoflow');
 ---
 
 <BaseLayout
@@ -142,50 +140,78 @@ const oculloFlow = projects.find((project) => project.id === 'oculoflow');
     <article class="featured-project reveal" aria-labelledby="featured-title">
       <a
         class="featured-art"
-        href={oculloFlow?.liveUrl}
+        href="https://yam-lachaim.vercel.app/"
         target="_blank"
         rel="noreferrer"
-        aria-label="Open OculoFlow alpha prototype in a new tab"
+        aria-label="Open the Yam LaChaim live community platform in a new tab"
       >
-        <img
-          src="/visuals/oculoflow-preview.svg"
-          alt="Abstract OculoFlow camera calibration interface"
-          width="900"
-          height="700"
-          loading="lazy"
-          decoding="async"
-        />
-        <span class="art-index">FEATURED PROTOTYPE · 001</span>
-        <span class="art-caption">OCULOFLOW · CAMERA INTERACTION ALPHA</span>
+        <span class="sea-orbit" aria-hidden="true">
+          <svg viewBox="0 0 760 600">
+            <defs>
+              <linearGradient id="seaGold" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#e8d3a5"></stop>
+                <stop offset=".5" stop-color="#8fae9c"></stop>
+                <stop offset="1" stop-color="#3e756a"></stop>
+              </linearGradient>
+              <radialGradient id="seaSun">
+                <stop stop-color="#f5dfb0" stop-opacity=".95"></stop>
+                <stop offset="1" stop-color="#f5dfb0" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <circle cx="380" cy="250" r="230" fill="url(#seaSun)" opacity=".45"></circle>
+            <circle cx="380" cy="250" r="190" stroke="#e7d1a0" stroke-opacity=".7" fill="none"
+            ></circle>
+            <circle cx="380" cy="250" r="155" stroke="#e7d1a0" stroke-opacity=".4" fill="none"
+            ></circle>
+            <path
+              d="M35 335Q125 270 215 335T395 335T575 335T755 335M15 385Q105 320 195 385T375 385T555 385T735 385M0 438Q95 365 190 438T380 438T570 438T760 438M30 492Q120 425 210 492T390 492T570 492T750 492"
+              fill="none"
+              stroke="url(#seaGold)"
+              stroke-width="5"
+              stroke-linecap="round"></path>
+            <path
+              d="M100 545Q190 490 280 545T460 545T640 545"
+              fill="none"
+              stroke="#e7d1a0"
+              stroke-width="2"></path>
+            <path
+              d="M380 55V150M332 100Q380 48 428 100M380 150C345 190 345 230 380 260C415 230 415 190 380 150Z"
+              fill="none"
+              stroke="#e7d1a0"
+              stroke-width="3"></path>
+            <circle cx="380" cy="250" r="7" fill="#f5dfb0"></circle>
+          </svg>
+        </span>
+        <span class="art-index">PROJECT Nº 001 · A LIVING PLATFORM</span>
+        <span class="art-caption">YAM LACHAIM · JEWISH-ISRAELI COMMUNITY</span>
       </a>
       <div class="featured-copy">
         <div class="project-status">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>ALPHA PROTOTYPE</span>
+          <span>LIVE PROJECT</span>
           <span class="status-divider" aria-hidden="true">/</span>
-          <span>CAMERA INTERACTION</span>
-          <span class="status-divider" aria-hidden="true">/</span>
-          <span>ON-DEVICE RESEARCH</span>
+          <span>INDEPENDENT INITIATIVE</span>
         </div>
-        <p class="project-kicker">SIGHT, TRANSLATED INTO INTERACTION.</p>
-        <h3 id="featured-title">Oculo<em>Flow</em></h3>
-        <p class="featured-lead">
-          A camera-native experiment in calibration, attention and visual feedback.
-        </p>
+        <p class="project-kicker">COMMUNITY · EDUCATION · CULTURE</p>
+        <h3 id="featured-title">Yam<br /><em>LaChaim.</em></h3>
+        <p class="featured-lead">A digital home for a more connected Jewish-Israeli society.</p>
         <p class="project-description">
-          OculoFlow is an experimental on-device camera interaction and biofeedback prototype. It
-          explores calibration, gaze-adjacent input and responsive visual feedback in the browser.
-          The prototype is deliberately presented as alpha research, not as a diagnostic or medical
-          product.
+          A living community platform bringing Jewish knowledge, education, thought, personal
+          stories and shared culture into one welcoming digital space. Different generations meet
+          the same world of ideas, each in their own way.
         </p>
-        <ul class="project-capabilities" aria-label="OculoFlow capabilities">
-          <li>CAMERA TRACKING</li>
-          <li>CALIBRATION</li>
-          <li>VISUAL FEEDBACK</li>
-          <li>ON-DEVICE PROCESSING</li>
+        <ul class="project-capabilities" aria-label="Yam LaChaim capabilities">
+          <li>CONTENT ARCHITECTURE</li>
+          <li>EDUCATIONAL EXPERIENCE</li>
+          <li>COMMUNITY PLATFORM</li>
         </ul>
-        <a class="project-visit" href={oculloFlow?.liveUrl} target="_blank" rel="noreferrer">
-          <span>OPEN ALPHA PROTOTYPE</span>
+        <a
+          class="project-visit"
+          href="https://yam-lachaim.vercel.app/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span>EXPLORE THE LIVE PROJECT</span>
           <b aria-hidden="true">↗</b>
         </a>
       </div>

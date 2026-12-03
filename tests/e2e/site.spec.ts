@@ -75,6 +75,16 @@ test.describe('DUPAMAN production experience', () => {
     await expect(toggle).toBeFocused();
   });
 
+  test('Yam LaChaim remains featured as a live project', async ({ page }) => {
+    await page.goto('/');
+    await settleIntro(page);
+
+    const featured = page.locator('#projects .featured-project');
+    await expect(featured).toContainText('Yam');
+    await expect(featured).toContainText('LaChaim');
+    await expect(featured.locator('a[href="https://yam-lachaim.vercel.app/"]')).toHaveCount(2);
+  });
+
   test('project filters update cards, pressed state and a live region', async ({ page }) => {
     await page.goto('/');
     await settleIntro(page);
