@@ -1,20 +1,23 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import node from '@astrojs/node';
 
-const site = process.env.PUBLIC_SITE_URL || 'https://dupaman.vercel.app';
+const site = process.env.PUBLIC_SITE_URL || 'https://dupaman.com';
 const localNodeBuild = process.env.ASTRO_ADAPTER === 'node';
 
 export default defineConfig({
   site,
   output: 'server',
+  // Authentication sessions live in MotherDuck and the app's own HttpOnly
+  // cookie. Astro's optional KV-backed session API is not used.
+  session: false,
   adapter: localNodeBuild
     ? node({ mode: 'standalone' })
-    : vercel({
-        webAnalytics: {
-          enabled: false,
-        },
+    : cloudflare({
+        // Images are optimized through the Cloudflare Images binding both
+        // during prerendering and for server-rendered pages.
+        imageService: 'cloudflare-binding',
       }),
   integrations: [
     sitemap({

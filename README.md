@@ -15,7 +15,7 @@ DUPAMAN is Rafael Argenti’s independent digital product studio: expressive web
 
 ## Stack
 
-Astro 7 · strict TypeScript · GSAP + ScrollTrigger for progressive enhancement · MotherDuck or Postgres · Resend-compatible transactional email · Vercel adapter · Playwright + axe · Node tests through tsx.
+Astro 7 · strict TypeScript · GSAP + ScrollTrigger for progressive enhancement · MotherDuck or Postgres · Resend-compatible transactional email · Cloudflare Workers with Static Assets · Playwright + axe · Node tests through tsx.
 
 Lenis and Astro ClientRouter were intentionally removed. Native scrolling and full-page navigation keep lifecycle behavior predictable and reduce motion and focus defects.
 
@@ -41,7 +41,7 @@ DATABASE_URL=duckdb:///md:דופמין
 MOTHERDUCK_TOKEN=your-token
 ```
 
-The app also accepts a plain `md:דופמין` value or `MOTHERDUCK_DATABASE=דופמין`. It connects through MotherDuck's Postgres wire endpoint, which is suitable for Vercel functions and does not require a native DuckDB extension. The regional endpoint is derived from the token's `mdRegion` claim; set `MOTHERDUCK_HOST` only when an explicit override is needed. Schema setup is idempotent and runs once per server instance by default; use `npm run db:init` for an explicit migration or set `DB_AUTO_MIGRATE=false` to disable automatic setup.
+The app also accepts a plain `md:דופמין` value or `MOTHERDUCK_DATABASE=דופמין`. It connects through MotherDuck's Postgres wire endpoint, which works from Cloudflare Workers and does not require a native DuckDB extension. The regional endpoint is derived from the token's `mdRegion` claim; set `MOTHERDUCK_HOST` only when an explicit override is needed. Schema setup is idempotent and runs once per server instance by default; use `npm run db:init` for an explicit migration or set `DB_AUTO_MIGRATE=false` to disable automatic setup.
 
 For PostgreSQL instead, set `DATABASE_URL=postgresql://...` and run `npm run db:init` (or `psql "$DATABASE_URL" -f db/schema.sql`).
 
@@ -58,25 +58,28 @@ Set these server-only variables in `.env` (never expose them through `PUBLIC_`):
 | `ENQUIRY_TO_EMAIL`    | DUPAMAN destination for enquiries and work orders             |
 | `ENQUIRY_FROM_EMAIL`  | Verified sender identity                                      |
 | `RATE_LIMIT_SALT`     | Long random salt; optional with MotherDuck, which derives one |
-| `PUBLIC_SITE_URL`     | Public canonical origin, e.g. `https://dupaman.vercel.app`    |
+| `PUBLIC_SITE_URL`     | Public canonical origin, e.g. `https://dupaman.com`           |
 
 In development only, a magic-link response can include a debug link when email delivery is not configured. Production never returns a sign-in token in an API response.
 
 ## Commands
 
-| Command                | Purpose                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| `npm run dev`          | Local development server                                    |
-| `npm run check`        | Strict Astro and TypeScript diagnostics                     |
-| `npm run test:unit`    | Validation, estimate and content-integrity tests            |
-| `npm run test:e2e`     | Playwright interaction, keyboard, metadata and axe tests    |
-| `npm run test:links`   | Internal route, asset and fragment integrity                |
-| `npm run build`        | Production build with optimized images                      |
-| `npm run build:node`   | Build a local Node production server for end-to-end testing |
-| `npm run start:node`   | Run the local Node production server on port 4321           |
-| `npm run docs:assets`  | Regenerate DOPAMINT counts and asset documentation          |
-| `npm run db:init`      | Apply the idempotent schema to the configured database      |
-| `npm run format:check` | Formatting gate                                             |
+| Command                      | Purpose                                                     |
+| ---------------------------- | ----------------------------------------------------------- |
+| `npm run dev`                | Local development server                                    |
+| `npm run check`              | Strict Astro and TypeScript diagnostics                     |
+| `npm run test:unit`          | Validation, estimate and content-integrity tests            |
+| `npm run test:e2e`           | Playwright interaction, keyboard, metadata and axe tests    |
+| `npm run test:links`         | Internal route, asset and fragment integrity                |
+| `npm run build`              | Production build with the Cloudflare adapter                |
+| `npm run preview:cloudflare` | Build and preview in Cloudflare's workerd runtime           |
+| `npm run deploy`             | Build and deploy to Cloudflare Workers                      |
+| `npm run cf:types`           | Generate binding types from the Wrangler configuration      |
+| `npm run build:node`         | Build a local Node production server for end-to-end testing |
+| `npm run start:node`         | Run the local Node production server on port 4321           |
+| `npm run docs:assets`        | Regenerate DOPAMINT counts and asset documentation          |
+| `npm run db:init`            | Apply the idempotent schema to the configured database      |
+| `npm run format:check`       | Formatting gate                                             |
 
 `npm test` runs unit and browser suites. CI installs Chromium before the browser suite.
 

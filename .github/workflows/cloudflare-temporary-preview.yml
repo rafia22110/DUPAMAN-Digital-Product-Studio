@@ -1,0 +1,58 @@
+name: Temporary Cloudflare runtime verification
+
+# Manual, unauthenticated Cloudflare preview used to verify the Workers runtime
+# before the repository owner connects a permanent Cloudflare account.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build and deploy a temporary Worker
+        run: |
+          set +e
+          npm run deploy:temporary > /tmp/cloudflare-preview.log 2>&1
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            tail -120 /tmp/cloudflare-preview.log
+            exit "$status"
+          fi
+          preview_url=$(grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev[^[:space:]]*' /tmp/cloudflare-preview.log | tail -1)
+          if [ -z "$preview_url" ]; then
+            echo 'Deployment succeeded but no workers.dev URL was found.' >&2
+            tail -80 /tmp/cloudflare-preview.log
+            exit 1
+          fi
+          echo "PREVIEW_URL=$preview_url" >> "$GITHUB_ENV"
+          echo "Temporary Cloudflare preview: $preview_url"
+
+      - name: Verify Worker and static assets
+        run: |
+          curl --fail --silent --show-error "$PREVIEW_URL/" --output /tmp/cloudflare-home.html
+          grep -q 'Yam LaChaim' /tmp/cloudflare-home.html
+          grep -q 'https://yam-lachaim.vercel.app/' /tmp/cloudflare-home.html
+          curl --fail --silent --show-error "$PREVIEW_URL/robots.txt"
+          curl --fail --silent --show-error --request POST "$PREVIEW_URL/api/auth/request-link" \
+            --header 'Content-Type: application/json' \
+            --header "Origin: $PREVIEW_URL" \
+            --data '{}' --output /tmp/cloudflare-api.json || test "$?" = "22"
+          cat /tmp/cloudflare-api.json
+          echo
+          echo 'Cloudflare Workers runtime and assets responded successfully.'

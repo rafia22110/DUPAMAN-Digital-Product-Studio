@@ -41,7 +41,8 @@ export function initLoginForm(): void {
           const link = document.createElement('a');
           link.href = result.debugLink;
           link.textContent = ' Open the development sign-in link.';
-          status.append(' ', link);
+          status.appendChild(document.createTextNode(' '));
+          status.appendChild(link);
         }
       }
       form.reset();
