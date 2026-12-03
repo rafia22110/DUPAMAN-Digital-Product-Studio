@@ -3,6 +3,11 @@ name: Production smoke test
 on:
   workflow_dispatch:
     inputs:
+      base_url:
+        description: Production origin (Cloudflare Worker or custom domain)
+        required: true
+        default: https://dupaman.com
+        type: string
       mode:
         description: request-link or verify-download
         required: true
@@ -28,17 +33,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Resolve and validate the production origin
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          base_url="${BASE_URL%/}"
+          case "$base_url" in
+            https://*) ;;
+            *) echo 'base_url must be an HTTPS origin' >&2; exit 1 ;;
+          esac
+          echo "BASE_URL=$base_url" >> "$GITHUB_ENV"
+          echo "ORIGIN=$base_url" >> "$GITHUB_ENV"
+
       - name: Request a production magic link
         if: inputs.mode == 'request-link'
         env:
           EMAIL: ${{ inputs.email }}
-        run:
-          |
+        run: |
           response_file=$(mktemp)
           status=$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
-            --request POST 'https://dupaman.vercel.app/api/auth/request-link' \
+            --request POST "${BASE_URL}/api/auth/request-link" \
             --header 'Content-Type: application/json' \
-            --header 'Origin: https://dupaman.vercel.app' \
+            --header "Origin: ${ORIGIN}" \
             --data "{\"email\":\"${EMAIL}\"}")
           echo "HTTP ${status}"
           cat "$response_file"
@@ -50,18 +66,17 @@ jobs:
         if: inputs.mode == 'verify-download'
         env:
           TOKEN: ${{ inputs.token }}
-        run:
-          |
+        run: |
           test -n "$TOKEN"
           cookie_jar=$(mktemp)
           curl --silent --show-error --fail --location \
             --cookie-jar "$cookie_jar" --cookie "$cookie_jar" \
-            "https://dupaman.vercel.app/api/auth/verify?token=${TOKEN}" \
+            "${BASE_URL}/api/auth/verify?token=${TOKEN}" \
             --output account.html
           grep -q 'Template library' account.html
           curl --silent --show-error --fail \
             --cookie "$cookie_jar" \
-            'https://dupaman.vercel.app/api/downloads/project-brief' \
+            "${BASE_URL}/api/downloads/project-brief" \
             --output project-brief.md
           grep -q 'Digital product brief' project-brief.md
           echo 'Verified login and private download succeeded.'

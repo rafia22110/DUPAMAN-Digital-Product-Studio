@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dupaman-digital-product-studio",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  // Keep this within the runtime range supported by the installed Wrangler.
+  // It is after the 2026-08-04 Node.js compatibility default.
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+  },
+  // dupaman.com is an active Cloudflare zone. Workers Builds attaches the
+  // production custom domain during deployment; previews stay on workers.dev.
+  "routes": [{ "pattern": "dupaman.com", "custom_domain": true }],
+  "observability": {
+    "enabled": true,
+  },
+  "vars": {
+    "PUBLIC_SITE_URL": "https://dupaman.com",
+    "MOTHERDUCK_DATABASE": "דופמין",
+    "ENQUIRY_TO_EMAIL": "rafiargsnti221169@gmail.com",
+  },
+}

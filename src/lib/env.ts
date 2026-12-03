@@ -27,7 +27,7 @@ export const serverEnv = {
     process.env.RATE_LIMIT_SALT ||
     (motherduckToken ? `dupaman-rate-limit:${motherduckToken}` : undefined) ||
     (import.meta.env.PROD ? undefined : 'dupaman-local-rate-limit'),
-  siteUrl: process.env.PUBLIC_SITE_URL || 'https://dupaman.vercel.app',
+  siteUrl: process.env.PUBLIC_SITE_URL || 'https://dupaman.com',
 };
 
 export function hasDatabase(): boolean {

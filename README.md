@@ -15,7 +15,7 @@ DUPAMAN is Rafael Argenti’s independent digital product studio: expressive web
 
 ## Stack
 
-Astro 7 · strict TypeScript · GSAP + ScrollTrigger for progressive enhancement · MotherDuck or Postgres · Resend-compatible transactional email · Vercel adapter · Playwright + axe · Node tests through tsx.
+Astro 7 · strict TypeScript · GSAP + ScrollTrigger for progressive enhancement · MotherDuck or Postgres · Resend-compatible transactional email · Cloudflare Workers with Static Assets · Playwright + axe · Node tests through tsx.
 
 Lenis and Astro ClientRouter were intentionally removed. Native scrolling and full-page navigation keep lifecycle behavior predictable and reduce motion and focus defects.
 
@@ -41,7 +41,7 @@ DATABASE_URL=duckdb:///md:דופמין
 MOTHERDUCK_TOKEN=your-token
 ```
 
-The app also accepts a plain `md:דופמין` value or `MOTHERDUCK_DATABASE=דופמין`. It connects through MotherDuck's Postgres wire endpoint, which is suitable for Vercel functions and does not require a native DuckDB extension. The regional endpoint is derived from the token's `mdRegion` claim; set `MOTHERDUCK_HOST` only when an explicit override is needed. Schema setup is idempotent and runs once per server instance by default; use `npm run db:init` for an explicit migration or set `DB_AUTO_MIGRATE=false` to disable automatic setup.
+The app also accepts a plain `md:דופמין` value or `MOTHERDUCK_DATABASE=דופמין`. It connects through MotherDuck's Postgres wire endpoint, which works from Cloudflare Workers and does not require a native DuckDB extension. The regional endpoint is derived from the token's `mdRegion` claim; set `MOTHERDUCK_HOST` only when an explicit override is needed. Schema setup is idempotent and runs once per server instance by default; use `npm run db:init` for an explicit migration or set `DB_AUTO_MIGRATE=false` to disable automatic setup.
 
 For PostgreSQL instead, set `DATABASE_URL=postgresql://...` and run `npm run db:init` (or `psql "$DATABASE_URL" -f db/schema.sql`).
 
@@ -58,25 +58,28 @@ Set these server-only variables in `.env` (never expose them through `PUBLIC_`):
 | `ENQUIRY_TO_EMAIL`    | DUPAMAN destination for enquiries and work orders             |
 | `ENQUIRY_FROM_EMAIL`  | Verified sender identity                                      |
 | `RATE_LIMIT_SALT`     | Long random salt; optional with MotherDuck, which derives one |
-| `PUBLIC_SITE_URL`     | Public canonical origin, e.g. `https://dupaman.vercel.app`    |
+| `PUBLIC_SITE_URL`     | Public canonical origin, e.g. `https://dupaman.com`           |
 
 In development only, a magic-link response can include a debug link when email delivery is not configured. Production never returns a sign-in token in an API response.
 
 ## Commands
 
-| Command                | Purpose                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| `npm run dev`          | Local development server                                    |
-| `npm run check`        | Strict Astro and TypeScript diagnostics                     |
-| `npm run test:unit`    | Validation, estimate and content-integrity tests            |
-| `npm run test:e2e`     | Playwright interaction, keyboard, metadata and axe tests    |
-| `npm run test:links`   | Internal route, asset and fragment integrity                |
-| `npm run build`        | Production build with optimized images                      |
-| `npm run build:node`   | Build a local Node production server for end-to-end testing |
-| `npm run start:node`   | Run the local Node production server on port 4321           |
-| `npm run docs:assets`  | Regenerate DOPAMINT counts and asset documentation          |
-| `npm run db:init`      | Apply the idempotent schema to the configured database      |
-| `npm run format:check` | Formatting gate                                             |
+| Command                      | Purpose                                                     |
+| ---------------------------- | ----------------------------------------------------------- |
+| `npm run dev`                | Local development server                                    |
+| `npm run check`              | Strict Astro and TypeScript diagnostics                     |
+| `npm run test:unit`          | Validation, estimate and content-integrity tests            |
+| `npm run test:e2e`           | Playwright interaction, keyboard, metadata and axe tests    |
+| `npm run test:links`         | Internal route, asset and fragment integrity                |
+| `npm run build`              | Production build with the Cloudflare adapter                |
+| `npm run preview:cloudflare` | Build and preview in Cloudflare's workerd runtime           |
+| `npm run deploy`             | Build and deploy to Cloudflare Workers                      |
+| `npm run cf:types`           | Generate binding types from the Wrangler configuration      |
+| `npm run build:node`         | Build a local Node production server for end-to-end testing |
+| `npm run start:node`         | Run the local Node production server on port 4321           |
+| `npm run docs:assets`        | Regenerate DOPAMINT counts and asset documentation          |
+| `npm run db:init`            | Apply the idempotent schema to the configured database      |
+| `npm run format:check`       | Formatting gate                                             |
 
 `npm test` runs unit and browser suites. CI installs Chromium before the browser suite.
 
@@ -106,6 +109,32 @@ See `docs/projects/dopamint/asset-index.md` for generated counts and the complet
 
 ## Deployment
 
-The project uses the Vercel adapter with server output. Configure the environment variables above in Vercel and deploy the current branch. For MotherDuck, set `DATABASE_URL=duckdb:///md:דופמין` and add `MOTHERDUCK_TOKEN` as a sensitive variable; the first database request creates missing tables and indexes automatically. For PostgreSQL, run `npm run db:init` or apply `db/schema.sql` once. `PUBLIC_SITE_URL` must be the final HTTPS origin so canonical, social, sitemap, robots and email-link URLs agree.
+The production target is **Cloudflare Workers with Static Assets**. `wrangler.jsonc` defines the existing `dupaman-digital-product-studio` Worker, the Astro server entrypoint, the `ASSETS` binding, observability, the `dupaman.com` production custom domain, and non-secret runtime variables. `public/_headers` protects static assets and `src/middleware.ts` applies the same baseline security headers to server-rendered pages and API responses.
+
+Cloudflare Workers Builds is connected to this repository: pull requests receive preview deployments and `main` deploys to production. The production Worker is also reachable at `https://dupaman-digital-product-studio.rafiargsnti221169.workers.dev`.
+
+For a manual deployment from an authenticated workstation:
+
+```bash
+npm ci
+npm run deploy
+```
+
+Before the first production deployment, set the runtime secrets on the Worker in Cloudflare (**Workers & Pages → dupaman-digital-product-studio → Settings → Variables and Secrets**). These names are intentionally not committed:
+
+```bash
+npx wrangler secret put DATABASE_URL
+npx wrangler secret put MOTHERDUCK_TOKEN
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put ENQUIRY_FROM_EMAIL
+# Optional when MotherDuck should not derive the rate-limit salt:
+npx wrangler secret put RATE_LIMIT_SALT
+```
+
+`DATABASE_URL` and `MOTHERDUCK_TOKEN` are separate values. Use `DATABASE_URL=duckdb:///md:דופמין` with the Read/Write MotherDuck token. `MOTHERDUCK_DATABASE=דופמין`, `ENQUIRY_TO_EMAIL`, and `PUBLIC_SITE_URL=https://dupaman.com` are already declared in `wrangler.jsonc`. `DB_AUTO_MIGRATE=false` can be added after an explicit migration. For PostgreSQL, run `npm run db:init` or apply `db/schema.sql` once, then store its connection string in `DATABASE_URL`.
+
+`ENQUIRY_FROM_EMAIL` must use a domain whose DNS is authenticated in Resend. Until `dupaman.com` has the required Resend DNS records, a testing sender such as `onboarding@resend.dev` only supports delivery to the Resend account owner; it is not a production sender. Production email-link URLs use the canonical `PUBLIC_SITE_URL`.
+
+The GitHub Actions `Deploy to Cloudflare Workers` workflow is available for token-based deployments. Set repository or `Production` environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; optionally set `CLOUDFLARE_DEPLOY_ENABLED=true` and `PUBLIC_SITE_URL` repository variables. Manual workflow runs fail loudly when credentials are missing.
 
 No analytics or advertising cookies are enabled. The only application cookie is the strictly necessary account session cookie.

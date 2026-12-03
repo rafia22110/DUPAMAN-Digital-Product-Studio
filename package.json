@@ -10,7 +10,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "preview:cloudflare": "npm run build && astro preview",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:temporary": "npm run build && wrangler deploy --temporary",
+    "cf:types": "wrangler types",
+    "check": "wrangler types && astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test:unit && npm run test:e2e",
@@ -24,8 +28,8 @@
     "db:init": "tsx scripts/init-db.ts"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/sitemap": "^3.6.0",
-    "@astrojs/vercel": "^12.0.0",
     "@fontsource/cormorant-garamond": "^5.2.8",
     "@fontsource/dm-mono": "^5.2.7",
     "@fontsource/manrope": "^5.2.8",
@@ -41,7 +45,8 @@
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
   },
   "overrides": {
     "path-to-regexp": "6.3.0",

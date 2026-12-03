@@ -35,7 +35,7 @@ const {
   bodyClass = '',
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://dupaman.vercel.app');
+const site = Astro.site ?? new URL('https://dupaman.com');
 const canonical = new URL(Astro.url.pathname, site);
 const socialImage = new URL(image, site);
 const structuredData = {

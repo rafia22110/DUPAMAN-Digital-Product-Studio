@@ -72,8 +72,14 @@ export async function readBody(request: Request, maxBytes = 24_000): Promise<unk
 }
 
 export function clientKey(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-  return forwarded || request.headers.get('x-real-ip') || 'local';
+  // Cloudflare exposes the visitor address in CF-Connecting-IP. Keep the
+  // forwarded headers for local Node previews and other trusted proxies.
+  return (
+    request.headers.get('cf-connecting-ip')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip')?.trim() ||
+    'local'
+  );
 }
 
 export function escapeHtml(value: string): string {
