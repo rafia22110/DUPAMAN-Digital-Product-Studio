@@ -38,7 +38,7 @@ export async function enforceRateLimit(
     Math.floor(Date.now() / (windowSeconds * 1000)) * windowSeconds * 1000,
   ).toISOString();
 
-  const rows = await db()`
+  const rows = await (await db())`
     INSERT INTO rate_limits (key, window_start, count)
     VALUES (${key}, ${windowStart}, 1)
     ON CONFLICT (key, window_start)
@@ -49,7 +49,7 @@ export async function enforceRateLimit(
   if ((rows[0]?.count ?? 0) > limit) throw new RateLimitError();
 
   if (Math.random() < 0.02) {
-    await db()`DELETE FROM rate_limits WHERE window_start < now() - interval '2 days'`;
+    await (await db())`DELETE FROM rate_limits WHERE window_start < now() - interval '2 days'`;
   }
 }
 
@@ -59,7 +59,7 @@ export async function createMagicLink(email: string): Promise<string> {
   const id = crypto.randomUUID();
   const expiresAt = new Date(Date.now() + MAGIC_LINK_MINUTES * 60 * 1000).toISOString();
 
-  await db()`
+  await (await db())`
     INSERT INTO magic_links (id, email, token_hash, expires_at)
     VALUES (${id}, ${email}, ${tokenHash}, ${expiresAt})
   `;
@@ -78,19 +78,21 @@ export async function consumeMagicLink(
   const sessionId = crypto.randomUUID();
   const sessionExpiry = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000).toISOString();
 
-  return db().begin(async (transaction) => {
+  return (await db()).begin(async (transaction) => {
+    // A single atomic UPDATE consumes the link exactly once on both
+    // PostgreSQL and MotherDuck, which has no row-level SELECT locking.
     const links = await transaction<{ email: string }[]>`
-      SELECT email FROM magic_links
+      UPDATE magic_links
+      SET used_at = now()
       WHERE token_hash = ${tokenHash}
         AND used_at IS NULL
         AND expires_at > now()
-      FOR UPDATE
+      RETURNING email
     `;
 
     const link = links[0];
     if (!link) throw new AuthFlowError();
 
-    await transaction`UPDATE magic_links SET used_at = now() WHERE token_hash = ${tokenHash}`;
     await transaction`
       INSERT INTO users (email, last_login_at)
       VALUES (${link.email}, now())
@@ -129,7 +131,7 @@ export async function getSessionUser(cookies: AstroCookies): Promise<SessionUser
   if (!token) return null;
 
   const tokenHash = await sha256(token);
-  const rows = await db()`
+  const rows = await (await db())`
     SELECT user_email FROM sessions
     WHERE token_hash = ${tokenHash} AND expires_at > now()
     LIMIT 1
@@ -144,13 +146,13 @@ export async function revokeSession(cookies: AstroCookies): Promise<void> {
   const token = cookies.get(sessionCookieName)?.value;
   if (token) {
     const tokenHash = await sha256(token);
-    await db()`DELETE FROM sessions WHERE token_hash = ${tokenHash}`;
+    await (await db())`DELETE FROM sessions WHERE token_hash = ${tokenHash}`;
   }
   clearSessionCookie(cookies);
 }
 
 export async function recordDownload(email: string, slug: string): Promise<void> {
-  await db()`
+  await (await db())`
     INSERT INTO download_events (id, user_email, resource_slug)
     VALUES (${crypto.randomUUID()}, ${email}, ${slug})
   `;

@@ -15,7 +15,7 @@ DUPAMAN is Rafael Argenti’s independent digital product studio: expressive web
 
 ## Stack
 
-Astro 7 · strict TypeScript · GSAP + ScrollTrigger for progressive enhancement · Postgres · Resend-compatible transactional email · Vercel adapter · Playwright + axe · Node tests through tsx.
+Astro 7 · strict TypeScript · GSAP + ScrollTrigger for progressive enhancement · MotherDuck or Postgres · Resend-compatible transactional email · Vercel adapter · Playwright + axe · Node tests through tsx.
 
 Lenis and Astro ClientRouter were intentionally removed. Native scrolling and full-page navigation keep lifecycle behavior predictable and reduce motion and focus defects.
 
@@ -23,7 +23,7 @@ Lenis and Astro ClientRouter were intentionally removed. Native scrolling and fu
 
 - Node `22.23.4` or newer within Node 22 (see `.nvmrc`).
 - npm with the committed `package-lock.json`.
-- Postgres for enquiries, accounts, work orders and protected downloads.
+- MotherDuck or Postgres for enquiries, accounts, work orders and protected downloads.
 - A verified transactional sender for production magic links and notifications.
 
 ## Local setup
@@ -34,22 +34,31 @@ npm ci
 npm run dev
 ```
 
-For full functionality, create a Postgres database and run:
+For full functionality, configure one database provider. MotherDuck uses the supplied `duckdb:///md:דופמין` URI plus a server-only access token:
 
 ```bash
-psql "$DATABASE_URL" -f db/schema.sql
+DATABASE_URL=duckdb:///md:דופמין
+MOTHERDUCK_TOKEN=your-token
 ```
+
+The app also accepts a plain `md:דופמין` value or `MOTHERDUCK_DATABASE=דופמין`. It connects through MotherDuck's Postgres wire endpoint, which is suitable for Vercel functions and does not require a native DuckDB extension. The regional endpoint is derived from the token's `mdRegion` claim; set `MOTHERDUCK_HOST` only when an explicit override is needed. Schema setup is idempotent and runs once per server instance by default; use `npm run db:init` for an explicit migration or set `DB_AUTO_MIGRATE=false` to disable automatic setup.
+
+For PostgreSQL instead, set `DATABASE_URL=postgresql://...` and run `npm run db:init` (or `psql "$DATABASE_URL" -f db/schema.sql`).
 
 Set these server-only variables in `.env` (never expose them through `PUBLIC_`):
 
-| Variable             | Purpose                                                    |
-| -------------------- | ---------------------------------------------------------- |
-| `DATABASE_URL`       | Postgres connection string                                 |
-| `RESEND_API_KEY`     | Transactional email API key                                |
-| `ENQUIRY_TO_EMAIL`   | DUPAMAN destination for enquiries and work orders          |
-| `ENQUIRY_FROM_EMAIL` | Verified sender identity                                   |
-| `RATE_LIMIT_SALT`    | Long random salt for pseudonymised rate-limit keys         |
-| `PUBLIC_SITE_URL`    | Public canonical origin, e.g. `https://dupaman.vercel.app` |
+| Variable              | Purpose                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| `DATABASE_URL`        | `duckdb:///md:דופמין` for MotherDuck, or a Postgres URL       |
+| `MOTHERDUCK_TOKEN`    | MotherDuck access token; required when MotherDuck is selected |
+| `MOTHERDUCK_DATABASE` | Optional database name override; defaults to `דופמין`         |
+| `MOTHERDUCK_HOST`     | Optional Postgres endpoint host                               |
+| `DB_AUTO_MIGRATE`     | `false` disables first-request idempotent schema setup        |
+| `RESEND_API_KEY`      | Transactional email API key                                   |
+| `ENQUIRY_TO_EMAIL`    | DUPAMAN destination for enquiries and work orders             |
+| `ENQUIRY_FROM_EMAIL`  | Verified sender identity                                      |
+| `RATE_LIMIT_SALT`     | Long random salt; optional with MotherDuck, which derives one |
+| `PUBLIC_SITE_URL`     | Public canonical origin, e.g. `https://dupaman.vercel.app`    |
 
 In development only, a magic-link response can include a debug link when email delivery is not configured. Production never returns a sign-in token in an API response.
 
@@ -66,6 +75,7 @@ In development only, a magic-link response can include a debug link when email d
 | `npm run build:node`   | Build a local Node production server for end-to-end testing |
 | `npm run start:node`   | Run the local Node production server on port 4321           |
 | `npm run docs:assets`  | Regenerate DOPAMINT counts and asset documentation          |
+| `npm run db:init`      | Apply the idempotent schema to the configured database      |
 | `npm run format:check` | Formatting gate                                             |
 
 `npm test` runs unit and browser suites. CI installs Chromium before the browser suite.
@@ -96,6 +106,6 @@ See `docs/projects/dopamint/asset-index.md` for generated counts and the complet
 
 ## Deployment
 
-The project uses the Vercel adapter with server output. Configure the environment variables above in Vercel, run `db/schema.sql` once against the production database, and deploy the current branch. `PUBLIC_SITE_URL` must be the final HTTPS origin so canonical, social, sitemap, robots and email-link URLs agree.
+The project uses the Vercel adapter with server output. Configure the environment variables above in Vercel and deploy the current branch. For MotherDuck, set `DATABASE_URL=duckdb:///md:דופמין` and add `MOTHERDUCK_TOKEN` as a sensitive variable; the first database request creates missing tables and indexes automatically. For PostgreSQL, run `npm run db:init` or apply `db/schema.sql` once. `PUBLIC_SITE_URL` must be the final HTTPS origin so canonical, social, sitemap, robots and email-link URLs agree.
 
 No analytics or advertising cookies are enabled. The only application cookie is the strictly necessary account session cookie.

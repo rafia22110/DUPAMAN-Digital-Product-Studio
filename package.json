@@ -20,7 +20,8 @@
     "test:links:external": "node scripts/check-links.mjs --external",
     "docs:assets": "tsx scripts/generate-dopamint-docs.mjs",
     "build:node": "ASTRO_ADAPTER=node astro build",
-    "start:node": "HOST=0.0.0.0 PORT=4321 node dist/server/entry.mjs"
+    "start:node": "HOST=0.0.0.0 PORT=4321 node dist/server/entry.mjs",
+    "db:init": "tsx scripts/init-db.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
