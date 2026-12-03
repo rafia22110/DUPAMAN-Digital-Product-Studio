@@ -1,0 +1,313 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProject } from '../../data/projects';
+import '../../styles/work.css';
+
+const project = getProject('sukkah-geometry');
+---
+
+<BaseLayout
+  title="Sukkah Geometry — Interactive Spatial Study | DUPAMAN"
+  description="An interactive DUPAMAN study of radial structure, spatial rhythm and procedural geometry, with a documented link to the original Three.js learning repository."
+  page="sukkah"
+  type="article"
+>
+  <section class="study-hero">
+    <p class="eyebrow">INTERACTIVE STUDY · PROCEDURAL GEOMETRY · 2026</p>
+    <h1>Sukkah <em>Geometry</em></h1>
+    <p>
+      A radial structure becomes a drawing instrument. Explore how repetition, rotation and a single
+      repeated branch can create a calm, inhabitable geometry.
+    </p>
+    <div class="study-meta">
+      <span>ORIGINAL BROWSER STUDY</span>
+      <span>CANVAS · NO EXTERNAL 3D LIBRARY</span>
+      <span>KEYBOARD ACCESSIBLE</span>
+    </div>
+  </section>
+
+  <section class="geometry-lab" aria-label="Interactive Sukkah geometry study">
+    <div class="geometry-stage">
+      <canvas
+        data-geometry-canvas
+        role="img"
+        aria-label="A rotating wireframe sukkah made from repeated radial branches"
+        aria-describedby="geometry-description"
+      >
+        Your browser does not support canvas. The study controls and project notes remain available.
+      </canvas>
+      <noscript
+        ><p class="noscript-note">
+          Enable JavaScript to animate the geometry. The concept notes remain available.
+        </p></noscript
+      >
+      <span class="stage-label">DRAG-FREE STUDY · MOVE WITH THE CONTROLS</span>
+    </div>
+    <aside class="geometry-controls" aria-label="Geometry controls">
+      <p class="eyebrow">PARAMETERS</p>
+      <div class="control-value">
+        <label for="branch-count">Radial branches</label>
+        <output id="branch-output" for="branch-count" data-branch-output>10</output>
+      </div>
+      <input
+        id="branch-count"
+        data-branch-count
+        type="range"
+        min="5"
+        max="18"
+        step="1"
+        value="10"
+        aria-describedby="branch-help"
+      />
+      <p class="control-help" id="branch-help">Change the number of repeated structural ribs.</p>
+
+      <div class="control-value">
+        <label for="rotation-speed">Rotation</label>
+        <output id="speed-output" for="rotation-speed" data-speed-output>Slow</output>
+      </div>
+      <input
+        id="rotation-speed"
+        data-rotation-speed
+        type="range"
+        min="0"
+        max="3"
+        step="1"
+        value="1"
+        aria-describedby="speed-help"
+      />
+      <p class="control-help" id="speed-help">
+        Set zero for a still composition, three for a faster orbit.
+      </p>
+
+      <button class="button button-secondary" type="button" data-motion-toggle aria-pressed="false">
+        <span>Pause motion</span>
+        <span aria-hidden="true">Ⅱ</span>
+      </button>
+      <button class="control-reset" type="button" data-reset-geometry> Reset parameters ↺ </button>
+      <p class="control-status" role="status" aria-live="polite" data-geometry-status>
+        Ten branches, slow rotation.
+      </p>
+    </aside>
+  </section>
+
+  <section class="study-notes" id="geometry-description">
+    <div>
+      <p class="eyebrow">THE IDEA</p>
+      <h2>One rule.<br /><em>Many relationships.</em></h2>
+    </div>
+    <div>
+      <p class="lead">The form is not a model of a building. It is a way to see structure.</p>
+      <p>
+        Each rib follows the same path from a grounded ring to a shared crown. The apparent
+        complexity comes from repetition and changing viewpoint rather than decorative excess. That
+        makes the study useful for conversations about spatial learning, generative systems and calm
+        digital interaction.
+      </p>
+      <p>
+        This page is an original lightweight Canvas interpretation by DUPAMAN. It is not an embedded
+        copy of the referenced repository. The separate source project explores the subject as a
+        React and Three.js learning activity.
+      </p>
+      <div class="repository-note">
+        <span>SOURCE REPOSITORY · LEGACY NAME “---”</span>
+        <a href={project?.sourceUrl} target="_blank" rel="noreferrer">
+          View the original Three.js project on GitHub ↗
+        </a>
+        <p>
+          GitHub preserves the repository’s punctuation-only legacy name. The canonical project
+          title here is Sukkah Geometry; the link above is the real source, not a placeholder.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    interface Point3D {
+      x: number;
+      y: number;
+      z: number;
+    }
+
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-geometry-canvas]');
+    const branchInput = document.querySelector<HTMLInputElement>('[data-branch-count]');
+    const speedInput = document.querySelector<HTMLInputElement>('[data-rotation-speed]');
+    const branchOutput = document.querySelector<HTMLOutputElement>('[data-branch-output]');
+    const speedOutput = document.querySelector<HTMLOutputElement>('[data-speed-output]');
+    const motionToggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+    const motionLabel = motionToggle?.querySelector<HTMLElement>('span:first-child');
+    const resetButton = document.querySelector<HTMLButtonElement>('[data-reset-geometry]');
+    const status = document.querySelector<HTMLElement>('[data-geometry-status]');
+
+    if (canvas && branchInput && speedInput) {
+      const context = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let branches = Number(branchInput.value);
+      let speed = Number(speedInput.value);
+      let angle = 0.45;
+      let paused = reducedMotion.matches || speed === 0;
+      let frame = 0;
+      let width = 0;
+      let height = 0;
+
+      const speedNames = ['Still', 'Slow', 'Medium', 'Fast'];
+      const projectPoint = (point: Point3D): [number, number, number] => {
+        const cosY = Math.cos(angle);
+        const sinY = Math.sin(angle);
+        const x1 = point.x * cosY - point.z * sinY;
+        const z1 = point.x * sinY + point.z * cosY;
+        const tilt = -0.24;
+        const y1 = point.y * Math.cos(tilt) - z1 * Math.sin(tilt);
+        const z2 = point.y * Math.sin(tilt) + z1 * Math.cos(tilt);
+        const perspective = 4.8 / (4.8 + z2);
+        return [
+          width / 2 + x1 * perspective * Math.min(width, height) * 0.29,
+          height / 2 - y1 * perspective * Math.min(width, height) * 0.29,
+          perspective,
+        ];
+      };
+
+      const ribPoint = (branch: number, step: number): Point3D => {
+        const t = step / 40;
+        const theta = (branch / branches) * Math.PI * 2;
+        const radius = 1.35 * (1 - t) + 0.12 * t;
+        return {
+          x: Math.cos(theta) * radius,
+          y: -1.2 + t * 2.4,
+          z: Math.sin(theta) * radius,
+        };
+      };
+
+      const draw = () => {
+        if (!context) return;
+        context.clearRect(0, 0, width, height);
+        const gradient = context.createRadialGradient(
+          width * 0.5,
+          height * 0.42,
+          10,
+          width * 0.5,
+          height * 0.5,
+          Math.max(width, height) * 0.65,
+        );
+        gradient.addColorStop(0, '#294c3e');
+        gradient.addColorStop(1, '#0b1b15');
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, width, height);
+
+        context.lineCap = 'round';
+        for (let branch = 0; branch < branches; branch += 1) {
+          context.beginPath();
+          for (let step = 0; step <= 40; step += 1) {
+            const [x, y, depth] = projectPoint(ribPoint(branch, step));
+            if (step === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+            context.strokeStyle = `rgba(228, 201, 142, ${0.28 + depth * 0.17})`;
+            context.lineWidth = 0.7 + depth * 0.7;
+          }
+          context.stroke();
+        }
+
+        for (let ring = 1; ring < 6; ring += 1) {
+          const step = ring * 7;
+          context.beginPath();
+          for (let branch = 0; branch <= branches; branch += 1) {
+            const [x, y] = projectPoint(ribPoint(branch % branches, step));
+            if (branch === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+          }
+          context.strokeStyle = 'rgba(157, 181, 162, 0.36)';
+          context.lineWidth = 1;
+          context.stroke();
+        }
+
+        for (let branch = 0; branch < branches; branch += 1) {
+          const [x, y, depth] = projectPoint(ribPoint(branch, 0));
+          context.beginPath();
+          context.arc(x, y, 2.2 + depth, 0, Math.PI * 2);
+          context.fillStyle = '#e4c98e';
+          context.fill();
+        }
+      };
+
+      const resize = () => {
+        const bounds = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = bounds.width;
+        height = bounds.height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context?.setTransform(ratio, 0, 0, ratio, 0, 0);
+        draw();
+      };
+
+      const updateStatus = () => {
+        if (status) {
+          status.textContent = `${branches} branches, ${speedNames[speed]?.toLowerCase() || 'slow'} rotation${paused ? ', motion paused' : ''}.`;
+        }
+      };
+
+      const updateMotionButton = () => {
+        motionToggle?.setAttribute('aria-pressed', String(paused));
+        if (motionLabel) motionLabel.textContent = paused ? 'Resume motion' : 'Pause motion';
+      };
+
+      const animate = () => {
+        if (!paused) {
+          angle += speed * 0.0025;
+          draw();
+        }
+        frame = window.requestAnimationFrame(animate);
+      };
+
+      branchInput.addEventListener('input', () => {
+        branches = Number(branchInput.value);
+        if (branchOutput) branchOutput.textContent = String(branches);
+        updateStatus();
+        draw();
+      });
+
+      speedInput.addEventListener('input', () => {
+        speed = Number(speedInput.value);
+        paused = speed === 0 || reducedMotion.matches;
+        if (speedOutput) speedOutput.textContent = speedNames[speed] || 'Slow';
+        updateMotionButton();
+        updateStatus();
+      });
+
+      motionToggle?.addEventListener('click', () => {
+        paused = !paused;
+        updateMotionButton();
+        updateStatus();
+      });
+
+      resetButton?.addEventListener('click', () => {
+        branches = 10;
+        speed = reducedMotion.matches ? 0 : 1;
+        angle = 0.45;
+        branchInput.value = '10';
+        speedInput.value = String(speed);
+        if (branchOutput) branchOutput.textContent = '10';
+        if (speedOutput) speedOutput.textContent = speedNames[speed] || 'Slow';
+        paused = speed === 0;
+        updateMotionButton();
+        updateStatus();
+        draw();
+      });
+
+      reducedMotion.addEventListener('change', () => {
+        paused = reducedMotion.matches || speed === 0;
+        updateMotionButton();
+        updateStatus();
+      });
+
+      const observer = new ResizeObserver(resize);
+      observer.observe(canvas);
+      resize();
+      updateMotionButton();
+      updateStatus();
+      frame = window.requestAnimationFrame(animate);
+      window.addEventListener('pagehide', () => window.cancelAnimationFrame(frame), { once: true });
+    }
+  </script>
+</BaseLayout>

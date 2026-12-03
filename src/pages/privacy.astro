@@ -1,0 +1,114 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/account.css';
+---
+
+<BaseLayout
+  title="Privacy Note — DUPAMAN"
+  description="How DUPAMAN handles project enquiries, work orders, secure account sessions and template downloads."
+  page="privacy"
+>
+  <section class="legal-hero">
+    <p class="eyebrow">PRIVACY · PLAIN LANGUAGE · LAST UPDATED 3 DECEMBER 2026</p>
+    <h1>Your information,<br /><em>treated with care.</em></h1>
+    <p>
+      This note explains what DUPAMAN collects, why it is needed and the choices you have. The site
+      does not run advertising trackers or sell personal information.
+    </p>
+  </section>
+
+  <article class="legal-shell">
+    <nav aria-label="Privacy sections">
+      <a href="#enquiries">Enquiries</a>
+      <a href="#accounts">Accounts</a>
+      <a href="#work-orders">Work orders</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#rights">Your rights</a>
+    </nav>
+
+    <div class="legal-content">
+      <section id="enquiries">
+        <span>01</span>
+        <h2>Project enquiries</h2>
+        <p>
+          When you send the enquiry form, DUPAMAN receives the name, email address and optional
+          company, budget and timing details you provide, together with your project message and
+          privacy confirmation. This information is used only to assess and respond to the enquiry
+          and to keep a record of that conversation.
+        </p>
+        <p>
+          Enquiries are stored in the studio’s production database. If transactional email is
+          configured, a notification containing the brief is also sent to DUPAMAN’s project inbox.
+          Your address is never added to a marketing list by this form.
+        </p>
+      </section>
+
+      <section id="accounts">
+        <span>02</span>
+        <h2>Secure accounts and downloads</h2>
+        <p>
+          The template library uses passwordless authentication. When you request access, your email
+          address is stored with a short-lived, single-use sign-in token and the secure link is sent
+          through the configured email provider. Links expire after fifteen minutes.
+        </p>
+        <p>
+          A successful sign-in creates a session for up to thirty days. Downloads are recorded
+          against your account so the library can be operated and abuse investigated. Session tokens
+          are stored as hashes, not as readable cookies in the database.
+        </p>
+      </section>
+
+      <section id="work-orders">
+        <span>03</span>
+        <h2>Work orders and planning estimates</h2>
+        <p>
+          A work order stores the contact details, project direction, planning budget, timing,
+          desired outcomes and scope you submit. A deterministic calculation creates an indicative
+          planning range from project type, scope detail and timing. It is not an automated decision
+          with a legal or similarly significant effect, and it is not a binding quote.
+        </p>
+        <p>
+          Work orders are visible to DUPAMAN and, when the contact email matches the signed-in
+          address, in your private account area. They remain available there until deletion is
+          requested or the information is no longer needed for the project relationship.
+        </p>
+      </section>
+
+      <section id="cookies">
+        <span>04</span>
+        <h2>Cookies, security and service providers</h2>
+        <p>
+          The public portfolio does not set analytics or advertising cookies. Account access sets
+          one strictly necessary HttpOnly session cookie. The site also uses session storage in your
+          browser to avoid replaying the decorative intro during a visit; this is not used for
+          tracking.
+        </p>
+        <p>
+          DUPAMAN uses hosting, database and transactional-email providers to operate the service.
+          Those providers may process technical data such as IP address, browser and security logs.
+          Public form mutations are rate-limited using a salted hash of request identity rather than
+          a readable marketing profile.
+        </p>
+      </section>
+
+      <section id="rights">
+        <span>05</span>
+        <h2>Retention, deletion and contact</h2>
+        <p>
+          Information is retained only while it is useful for the enquiry, project, account or legal
+          record-keeping purpose for which it was collected. Expired sign-in links and sessions are
+          not valid for access. You may ask for a copy, correction or deletion of your information,
+          subject to applicable law.
+        </p>
+        <p>
+          Send privacy requests to
+          <a href="mailto:rafiargsnti221169@gmail.com?subject=DUPAMAN%20privacy%20request"
+            >rafiargsnti221169@gmail.com</a
+          >. Please include enough detail to locate the relevant enquiry, work order or account.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/dupaman-logo-v2.jpg';
+---
+
+<header class="site-header" data-site-header>
+  <a class="brand" href="/" aria-label="DUPAMAN home">
+    <Image src={logo} width={108} height={108} densities={[1, 2]} alt="" class="brand-image" />
+    <span>DUPAMAN<sup>®</sup></span>
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    aria-controls="primary-navigation"
+    data-menu-toggle
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="primary-navigation" aria-label="Primary" data-navigation>
+    <a href="/#studio">Vision</a>
+    <a href="/#work">Disciplines</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#atelier">Atelier</a>
+    <a href="/#about">Rafael</a>
+    <a href="/account">Template library</a>
+  </nav>
+
+  <a class="header-cta" href="/#contact">Commission a project <b>↗</b></a>
+</header>

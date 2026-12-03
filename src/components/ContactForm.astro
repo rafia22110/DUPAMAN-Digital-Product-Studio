@@ -1,0 +1,118 @@
+<form class="contact-form" id="enquiry" action="/api/enquiries" method="post" data-enquiry-form>
+  <div class="form-grid">
+    <div class="field">
+      <label for="enquiry-name">Your name</label>
+      <input
+        id="enquiry-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        minlength="2"
+        maxlength="100"
+        placeholder="Name"
+        aria-describedby="error-name"
+      />
+      <p class="field-error" id="error-name" data-error-for="name"></p>
+    </div>
+
+    <div class="field">
+      <label for="enquiry-email">Your email</label>
+      <input
+        id="enquiry-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="254"
+        placeholder="you@company.com"
+        aria-describedby="error-email"
+      />
+      <p class="field-error" id="error-email" data-error-for="email"></p>
+    </div>
+
+    <div class="field">
+      <label for="enquiry-company">Company <span aria-hidden="true">·</span> optional</label>
+      <input
+        id="enquiry-company"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        maxlength="120"
+        placeholder="Studio or organisation"
+      />
+    </div>
+
+    <div class="field">
+      <label for="enquiry-interest">Project direction</label>
+      <select id="enquiry-interest" name="interest" required aria-describedby="error-interest">
+        <option value="">Choose a direction</option>
+        <option>AI agents and systems</option>
+        <option>Digital product or application</option>
+        <option>Website or immersive experience</option>
+        <option>Identity or creative direction</option>
+        <option>Campaign or content</option>
+        <option>Something else</option>
+      </select>
+      <p class="field-error" id="error-interest" data-error-for="interest"></p>
+    </div>
+
+    <div class="field">
+      <label for="enquiry-budget"
+        >Indicative budget <span aria-hidden="true">·</span> optional</label
+      >
+      <select id="enquiry-budget" name="budget">
+        <option value="">Not sure yet</option>
+        <option>Under $5k</option>
+        <option>$5k–$15k</option>
+        <option>$15k–$40k</option>
+        <option>$40k+</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="enquiry-timeline">Ideal timing <span aria-hidden="true">·</span> optional</label>
+      <select id="enquiry-timeline" name="timeline">
+        <option value="">Flexible</option>
+        <option>As soon as possible</option>
+        <option>1–2 months</option>
+        <option>3–6 months</option>
+      </select>
+    </div>
+
+    <div class="field field-full">
+      <label for="enquiry-message">Tell us about the idea</label>
+      <textarea
+        id="enquiry-message"
+        name="message"
+        rows="5"
+        required
+        minlength="20"
+        maxlength="5000"
+        placeholder="The problem, the people it matters to, and what a successful first release would change…"
+        aria-describedby="error-message"></textarea>
+      <p class="field-error" id="error-message" data-error-for="message"></p>
+    </div>
+
+    <div class="honeypot" aria-hidden="true">
+      <label for="enquiry-website">Leave this field empty</label>
+      <input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <label class="checkbox-field" for="enquiry-consent">
+      <input id="enquiry-consent" name="consent" type="checkbox" required value="yes" />
+      <span>
+        I agree that DUPAMAN may use these details to respond to my enquiry, as described in the
+        <a href="/privacy">privacy note</a>. <span aria-hidden="true">*</span>
+      </span>
+    </label>
+  </div>
+
+  <button class="button" type="submit" data-submit-button>
+    <span>Send project enquiry</span>
+    <span aria-hidden="true">↗</span>
+  </button>
+  <p class="form-status" id="enquiry-status" role="status" aria-live="polite" data-form-status>
+    Your brief is sent securely to DUPAMAN. No mailing list, no tracking cookies.
+  </p>
+</form>

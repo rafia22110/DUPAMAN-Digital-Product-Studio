@@ -1,0 +1,215 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSessionUser } from '../lib/auth';
+import { hasDatabase } from '../lib/env';
+import { projectTypes } from '../lib/work-orders';
+import '../styles/account.css';
+
+const configured = hasDatabase();
+let user = null;
+if (configured) {
+  try {
+    user = await getSessionUser(Astro.cookies);
+  } catch (error) {
+    console.error('Session lookup failed', error);
+  }
+}
+---
+
+<BaseLayout
+  title="Project Work Order & Planning Estimate — DUPAMAN"
+  description="Define a digital product, AI, identity or campaign scope and receive an immediate indicative planning range from DUPAMAN."
+  page="quote"
+>
+  <section class="quote-hero">
+    <p class="eyebrow">WORK ORDER · SCOPE BEFORE COMMITMENT</p>
+    <h1>A clear scope.<br /><em>A real next step.</em></h1>
+    <p>
+      Tell us what needs to change, who it matters to and the shape of the first release. We will
+      register a reference and return an indicative planning range immediately.
+    </p>
+  </section>
+
+  <section class="quote-shell">
+    <aside class="quote-sidebar" aria-label="How work orders work">
+      <span class="access-number">DP / 01</span>
+      <h2>Designed for a useful first conversation.</h2>
+      <ol>
+        <li>
+          <strong>Describe the outcome.</strong><span
+            >Focus on the problem and the people, not a feature checklist alone.</span
+          >
+        </li>
+        <li>
+          <strong>Receive a planning range.</strong><span
+            >A transparent estimate based on project type, scope detail and timing.</span
+          >
+        </li>
+        <li>
+          <strong>Refine it together.</strong><span
+            >We review the brief personally, then propose a scope workshop and written plan.</span
+          >
+        </li>
+      </ol>
+      <p class="quote-disclaimer">
+        The generated amount is not a binding quote. Final pricing depends on agreed deliverables,
+        integrations, content readiness and operational constraints.
+      </p>
+    </aside>
+
+    <div>
+      {
+        !configured && (
+          <p class="notice" data-state="error">
+            Work-order storage is awaiting production database configuration. You can still
+            <a href="mailto:rafiargsnti221169@gmail.com?subject=DUPAMAN%20project%20work%20order">
+              send the same brief by email
+            </a>
+            .
+          </p>
+        )
+      }
+      <div
+        class="quote-result"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        data-quote-result
+        hidden
+      >
+        <p class="eyebrow">WORK ORDER REGISTERED</p>
+        <h2>Thank you. Your brief has a reference.</h2>
+        <dl>
+          <div><dt>Reference</dt><dd data-quote-reference></dd></div>
+          <div><dt>Planning range</dt><dd data-quote-estimate></dd></div>
+        </dl>
+        <p>We will review the scope personally. This range is indicative, not a binding quote.</p>
+        <a class="text-link" href="/account">View client resources →</a>
+      </div>
+
+      <form class="quote-form" action="/api/work-orders" method="post" data-work-order-form>
+        <div class="form-grid">
+          <div class="field">
+            <label for="quote-name">Your name</label>
+            <input
+              id="quote-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="100"
+            />
+            <p class="field-error" data-error-for="name"></p>
+          </div>
+          <div class="field">
+            <label for="quote-email">Your email</label>
+            <input
+              id="quote-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              value={user?.email || ''}
+            />
+            <p class="field-error" data-error-for="email"></p>
+          </div>
+          <div class="field">
+            <label for="quote-company">Company · optional</label>
+            <input
+              id="quote-company"
+              name="company"
+              type="text"
+              autocomplete="organization"
+              maxlength="120"
+            />
+          </div>
+          <div class="field">
+            <label for="quote-type">Project direction</label>
+            <select id="quote-type" name="projectType" required>
+              <option value="">Choose a project type</option>
+              {projectTypes.map((type) => <option value={type}>{type}</option>)}
+            </select>
+            <p class="field-error" data-error-for="projectType"></p>
+          </div>
+          <div class="field">
+            <label for="quote-budget">Planning budget</label>
+            <select id="quote-budget" name="budget" required>
+              <option value="">Choose a planning range</option>
+              <option>Need guidance</option>
+              <option>Under $5k</option>
+              <option>$5k–$15k</option>
+              <option>$15k–$40k</option>
+              <option>$40k–$80k</option>
+              <option>$80k+</option>
+            </select>
+            <p class="field-error" data-error-for="budget"></p>
+          </div>
+          <div class="field">
+            <label for="quote-timeline">Ideal timing</label>
+            <select id="quote-timeline" name="timeline" required>
+              <option value="">Choose a timeline</option>
+              <option>2–4 weeks</option>
+              <option>1–2 months</option>
+              <option>3–6 months</option>
+              <option>Flexible</option>
+            </select>
+            <p class="field-error" data-error-for="timeline"></p>
+          </div>
+          <div class="field field-full">
+            <label for="quote-goals">What should be different when this succeeds?</label>
+            <textarea
+              id="quote-goals"
+              name="goals"
+              rows="4"
+              required
+              minlength="10"
+              maxlength="3000"
+              placeholder="The audience, the desired change and the evidence that would tell us it worked…"
+            ></textarea>
+            <p class="field-error" data-error-for="goals"></p>
+          </div>
+          <div class="field field-full">
+            <label for="quote-scope">Scope, content and known constraints</label>
+            <textarea
+              id="quote-scope"
+              name="scope"
+              rows="7"
+              required
+              minlength="20"
+              maxlength="6000"
+              placeholder="Likely deliverables, must-have journeys, integrations, existing material, accessibility or operational constraints…"
+            ></textarea>
+            <p class="field-error" data-error-for="scope"></p>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="quote-website">Leave this field empty</label>
+            <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <label class="checkbox-field" for="quote-consent">
+            <input id="quote-consent" name="consent" type="checkbox" required value="yes" />
+            <span
+              >I agree that DUPAMAN may use this brief to assess and respond to the project, as
+              described in the <a href="/privacy">privacy note</a>.</span
+            >
+          </label>
+        </div>
+        <button class="button" type="submit">
+          <span>Register work order</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <p class="form-status" role="status" aria-live="polite" data-form-status>
+          Your brief is stored securely and is never added to a mailing list.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    import { initWorkOrderForm } from '../scripts/work-order';
+    initWorkOrderForm();
+  </script>
+</BaseLayout>

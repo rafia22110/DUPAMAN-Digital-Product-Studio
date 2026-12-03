@@ -1,25 +1,27 @@
-# DOPAMINT — תיק עבודה
+# DOPAMINT — original concept case study
 
-תיק זה מרכז את מצב הפרויקט ואת נקודת ההמשך לעבודה על כיווני עיצוב המוצרים של DOPAMINT.
+Public route: `/projects/dopamint/`. Metadata source: `src/data/dopamint.ts`.
 
-## מצב נוכחי
+## Current state
 
-- עמוד הפרויקט הציבורי: [DOPAMINT — Product Design Concepts](https://dupaman.vercel.app/projects/dopamint/)
-- כרטיס הפרויקט מופיע בעמוד הראשי של DUPAMAN.
-- בעמוד יש 24 פריטים, מסננים לפי קטגוריה ותצוגת תמונה מוגדלת.
-- ניסוח העמוד והכרטיס מציג את הפרויקט כחקירת כיווני עיצוב מוצר של DUPAMAN.
-- פרטי פריסה אחרונה: commit `58bd30d` — `Reframe DOPAMINT page as product design concepts`.
+- 9 original AI-assisted concept visualizations with human art direction.
+- Responsive WebP derivatives generated at build time with explicit dimensions and descriptive alternatives.
+- Category filters and counts derived from the same metadata as the gallery.
+- Accessible dialog with keyboard navigation, focus restoration, provenance and reduced-motion support.
+- 24 legacy research references are deliberately excluded from the public build until creator and reuse rights are documented.
 
-## מבנה הקבצים
+## Files
 
-- `public/campaigns/dopamint/gallery/` — 24 קובצי התמונה שמוצגים באתר.
-- `public/campaigns/dopamint/README.md` — הסבר קצר על נכסי התמונות שבאתר.
-- `src/pages/projects/dopamint.astro` — עמוד הגלריה, שמות הפריטים, הקטגוריות והאינטראקציות.
-- `src/pages/index.astro` — כרטיס DOPAMINT בעמוד הראשי.
-- `docs/projects/dopamint/asset-index.md` — אינדקס התמונות לפי קטגוריה.
-- `docs/projects/dopamint/next-steps.md` — נקודת התחלה מוצעת להמשך.
-- `docs/projects/dopamint/recommended-skills.md` — Skills מומלצים לפי שלב.
+- `src/data/dopamint.ts` — categories, titles, alternatives, publication state and provenance.
+- `src/pages/projects/dopamint.astro` — optimized gallery and accessible lightbox.
+- `src/styles/dopamint.css` — case-study presentation.
+- `src/assets/dopamint/originals/` — public original visualizations.
+- `src/assets/dopamint/gallery/` — internal, unpublished research references.
+- `docs/projects/dopamint/asset-index.md` — generated counts and complete inventory.
 
-## כלל עבודה לפרויקט
+## Update workflow
 
-הגלריה הקיימת מבוססת על 24 תמונות שנבחרו מתוך האוסף שסופק. היא משמשת כרגע להצגת כיווני עיצוב והשראה. בהמשך, כשניצור עיצובים מקוריים של DUPAMAN, יש להוסיף אותם כקונספטים מקוריים ולתייג בבירור את ההבדל בינם לבין תמונות המקור.
+1. Add or revise the item in `src/data/dopamint.ts`.
+2. Record source, creator and rights before setting `published: true`.
+3. Put original work in `src/assets/dopamint/originals/`; never relabel a research reference as original.
+4. Run `npm run docs:assets`, `npm run check`, `npm run test` and `npm run build`.

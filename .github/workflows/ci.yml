@@ -1,0 +1,80 @@
+name: Production quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify generated asset documentation is current
+        run: |
+          npm run docs:assets
+          git diff --exit-code -- docs/projects/dopamint public/campaigns/dopamint/README.md
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Strict Astro and TypeScript check
+        run: npm run check
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Production build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Interaction, accessibility and metadata tests
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+
+      - name: Internal link integrity
+        run: |
+          npm run build:node
+          npm run start:node > /tmp/dupaman-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill $preview_pid 2>/dev/null || true' EXIT
+          for attempt in {1..45}; do
+            if curl --fail --silent http://127.0.0.1:4321/robots.txt > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:links
+        env:
+          BASE_URL: http://127.0.0.1:4321
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

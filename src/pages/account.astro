@@ -1,0 +1,187 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { downloads } from '../data/downloads';
+import { getSessionUser } from '../lib/auth';
+import { db } from '../lib/db';
+import { hasDatabase } from '../lib/env';
+import { formatEstimate } from '../lib/work-orders';
+import '../styles/account.css';
+
+interface WorkOrderRow {
+  reference: string;
+  project_type: string;
+  budget: string;
+  timeline: string;
+  status: string;
+  estimate_min: number;
+  estimate_max: number;
+  created_at: Date;
+}
+
+const configured = hasDatabase();
+let user = null;
+let authUnavailable = false;
+if (configured) {
+  try {
+    user = await getSessionUser(Astro.cookies);
+  } catch (error) {
+    console.error('Session lookup failed', error);
+    authUnavailable = true;
+  }
+}
+if (configured && !user && !authUnavailable) {
+  return Astro.redirect('/login?reason=download');
+}
+
+let orders: WorkOrderRow[] = [];
+let orderError = false;
+if (user) {
+  try {
+    orders = await db()<WorkOrderRow[]>`
+      SELECT reference, project_type, budget, timeline, status,
+             estimate_min, estimate_max, created_at
+      FROM work_orders
+      WHERE user_email = ${user.email} OR contact_email = ${user.email}
+      ORDER BY created_at DESC
+      LIMIT 20
+    `;
+  } catch (error) {
+    console.error('Could not load work orders', error);
+    orderError = true;
+  }
+}
+
+const dateFormatter = new Intl.DateTimeFormat('en', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout
+  title="Template Library & Work Orders — DUPAMAN"
+  description="Your private DUPAMAN template library and project work-order history."
+  page="account"
+  noindex={true}
+>
+  <section class="account-hero">
+    <div>
+      <p class="eyebrow">PRIVATE LIBRARY · {user?.email || 'CLIENT ACCESS'}</p>
+      <h1>Your studio<br /><em>resources.</em></h1>
+    </div>
+    {
+      user && (
+        <form action="/api/auth/logout" method="post">
+          <button class="button button-secondary" type="submit">
+            Sign out <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      )
+    }
+  </section>
+
+  <section class="account-shell">
+    {
+      (authUnavailable || !configured) && (
+        <div class="notice" data-state="error">
+          <strong>
+            {authUnavailable
+              ? 'Account services are temporarily unavailable.'
+              : 'Account services are not configured.'}
+          </strong>
+          <p>
+            {authUnavailable
+              ? 'The account database could not be reached. Please try again shortly.'
+              : 'Add a production database and transactional email configuration to enable secure sign-in and downloads.'}
+            In the meantime, <a href="/quote/">request a project scope</a> directly.
+          </p>
+        </div>
+      )
+    }
+
+    {
+      user && (
+        <>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DOWNLOADS · PRACTICAL STARTING POINTS</p>
+              <h2>Template library</h2>
+            </div>
+            <p>Original DUPAMAN resources, prepared for real product conversations.</p>
+          </div>
+
+          <div class="download-grid">
+            {downloads.map((resource, index) => (
+              <article class="download-card">
+                <span class="download-number">{String(index + 1).padStart(2, '0')}</span>
+                <span class="download-format">{resource.format}</span>
+                <h3>{resource.title}</h3>
+                <p>{resource.description}</p>
+                <a
+                  href={`/api/downloads/${resource.slug}`}
+                  download
+                  aria-label={`Download ${resource.title} as ${resource.format}`}
+                >
+                  DOWNLOAD RESOURCE <span aria-hidden="true">↓</span>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <div class="section-heading work-orders-heading">
+            <div>
+              <p class="eyebrow">PROJECT SCOPING · PRIVATE TO YOUR EMAIL</p>
+              <h2>Work orders</h2>
+            </div>
+            <a class="button" href="/quote/">
+              <span>Start a work order</span> <span aria-hidden="true">＋</span>
+            </a>
+          </div>
+
+          {orderError && (
+            <p class="notice" data-state="error">
+              Work-order history could not be loaded. Your downloads remain available.
+            </p>
+          )}
+          {!orderError && orders.length === 0 && (
+            <div class="empty-state">
+              <span aria-hidden="true">✦</span>
+              <h3>No work orders yet.</h3>
+              <p>Create a structured scope and receive an immediate planning range.</p>
+              <a class="text-link" href="/quote/">
+                Build a project work order →
+              </a>
+            </div>
+          )}
+          {orders.length > 0 && (
+            <div class="order-list">
+              {orders.map((order) => (
+                <article class="order-row">
+                  <div>
+                    <span class="order-reference">{order.reference}</span>
+                    <h3>{order.project_type}</h3>
+                    <p>
+                      {dateFormatter.format(new Date(order.created_at))} · {order.timeline} ·{' '}
+                      {order.budget}
+                    </p>
+                  </div>
+                  <div class="order-estimate">
+                    <span class={`status-badge status-${order.status}`}>{order.status}</span>
+                    <strong>
+                      {formatEstimate({
+                        minimum: Number(order.estimate_min),
+                        maximum: Number(order.estimate_max),
+                      })}
+                    </strong>
+                    <small>INDICATIVE PLANNING RANGE</small>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </>
+      )
+    }
+  </section>
+</BaseLayout>

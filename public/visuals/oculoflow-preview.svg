@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">OculoFlow camera interaction preview</title>
+  <desc id="desc">An abstract on-device calibration interface with a luminous iris, tracking points and feedback traces.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="72%">
+      <stop stop-color="#426f63"/>
+      <stop offset=".55" stop-color="#203f35"/>
+      <stop offset="1" stop-color="#0c2019"/>
+    </radialGradient>
+    <radialGradient id="iris">
+      <stop stop-color="#f1d79e"/>
+      <stop offset=".28" stop-color="#b5c9a1"/>
+      <stop offset=".58" stop-color="#547d6d"/>
+      <stop offset="1" stop-color="#102a22"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop stop-color="#d9bd80" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#e8cf98"/>
+      <stop offset="1" stop-color="#d9bd80" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="700" fill="url(#bg)"/>
+  <g fill="none" stroke="#d9bd80" stroke-opacity=".28">
+    <rect x="36" y="36" width="828" height="628" rx="2"/>
+    <path d="M36 122h828M112 36v628M788 36v628M36 578h828"/>
+    <circle cx="450" cy="340" r="240"/>
+    <circle cx="450" cy="340" r="190" stroke-dasharray="3 12"/>
+    <circle cx="450" cy="340" r="120"/>
+  </g>
+  <g font-family="monospace" font-size="12" letter-spacing="3" fill="#e2cb99">
+    <text x="68" y="80">OCULOFLOW / ALPHA 01</text>
+    <text x="668" y="80">LOCAL · PRIVATE</text>
+    <text x="66" y="620">CALIBRATION 04 / 04</text>
+    <text x="662" y="620">60 FPS · ON DEVICE</text>
+  </g>
+  <g transform="translate(450 340)">
+    <circle r="142" fill="#091813" stroke="#d8bd83" stroke-width="2"/>
+    <circle r="113" fill="url(#iris)"/>
+    <circle r="54" fill="#07130f"/>
+    <circle cx="-16" cy="-19" r="17" fill="#f7e7b9" opacity=".82" filter="url(#glow)"/>
+    <g fill="none" stroke="#f4deb0" stroke-opacity=".68">
+      <path d="M-104-48 102 48M-48-104l96 208M48-104 104 48M-104 48l96-96M-48 104l208-96"/>
+    </g>
+    <g fill="#f5dda6">
+      <circle cx="-104" cy="-48" r="5"/>
+      <circle cx="102" cy="48" r="5"/>
+      <circle cx="-48" cy="-104" r="5"/>
+      <circle cx="48" cy="104" r="5"/>
+      <circle cx="104" cy="-48" r="5"/>
+      <circle cx="-104" cy="48" r="5"/>
+    </g>
+  </g>
+  <path d="M148 488c80-30 108 32 174 1s105-19 148 6 82 12 128-14 93-7 150 2" fill="none" stroke="url(#line)" stroke-width="2"/>
+  <g transform="translate(720 230)" fill="none" stroke="#e3ca96">
+    <path d="M0 0h64v64H0zM12 12h40v40H12z"/>
+    <circle cx="32" cy="32" r="7" fill="#e3ca96"/>
+  </g>
+  <g transform="translate(128 216)" fill="none" stroke="#e3ca96">
+    <path d="M0 20h80M40 0v80" stroke-dasharray="3 6"/>
+    <circle r="28"/><circle r="4" fill="#e3ca96"/>
+  </g>
+</svg>

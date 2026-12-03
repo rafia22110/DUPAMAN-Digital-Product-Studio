@@ -1,104 +1,295 @@
 ---
-import '../../styles/global.css';
+export const prerender = true;
 
-const images = [
-  { file: '01-cinnamon-sticks-tray.jpg', title: 'Cinnamon sticks in a wooden tray', category: 'product', label: 'PRODUCT / 01', alt: 'A tray filled with rows of cinnamon sticks on a warm kitchen counter' },
-  { file: '02-spiced-stick-closeup.jpg', title: 'A close look at spiced snack sticks', category: 'product', label: 'PRODUCT / 02', alt: 'Close-up of golden spiced snack sticks' },
-  { file: '03-cinnamon-in-glass-jar.jpg', title: 'Cinnamon sticks in a glass jar', category: 'product', label: 'PRODUCT / 03', alt: 'Sugared cinnamon sticks standing in a clear glass jar' },
-  { file: '04-cinnamon-stack.jpg', title: 'Stacked cinnamon sticks', category: 'product', label: 'PRODUCT / 04', alt: 'A stack of cinnamon sticks photographed on a dark surface' },
-  { file: '05-premium-cinnamon-box.jpg', title: 'Premium cinnamon gift presentation', category: 'packaging', label: 'PACKAGING / 01', alt: 'A premium cinnamon gift box with tins and a serving bowl' },
-  { file: '06-cinnamon-hill-box.jpg', title: 'Cinnamon Hill individual packs', category: 'packaging', label: 'PACKAGING / 02', alt: 'An open Cinnamon Hill box with individually wrapped cinnamon sticks' },
-  { file: '07-individually-wrapped-sticks.jpg', title: 'Cinnamon sticks in a kraft pouch', category: 'packaging', label: 'PACKAGING / 03', alt: 'A standing kraft pouch of individually wrapped cinnamon sticks' },
-  { file: '08-botanical-cinnamon-pouch.jpg', title: 'Botanical spice pouch', category: 'packaging', label: 'PACKAGING / 04', alt: 'A botanical kraft pouch design for cinnamon sticks' },
-  { file: '09-spice-tasting-set.jpg', title: 'A boxed tasting collection', category: 'sets', label: 'SETS / 01', alt: 'A black tasting box displaying small spice tubes and a booklet' },
-  { file: '10-flavor-gift-box.jpg', title: 'A colorful flavor gift box', category: 'sets', label: 'SETS / 02', alt: 'A bright gift box with assorted spice and flavor products' },
-  { file: '11-flavored-sticks-in-glasses.jpg', title: 'A flight of flavored sticks', category: 'product', label: 'PRODUCT / 05', alt: 'Colorful flavored snack sticks displayed in clear glasses' },
-  { file: '12-cinnamon-and-vanilla.jpg', title: 'Cinnamon, vanilla and warm spices', category: 'flavors', label: 'FLAVOR / 01', alt: 'Cinnamon, vanilla pods and whole spices arranged on wood' },
-  { file: '13-cinnamon-and-mint.jpg', title: 'Cinnamon with fresh mint', category: 'flavors', label: 'FLAVOR / 02', alt: 'Cinnamon sticks arranged with fresh mint leaves' },
-  { file: '14-orange-and-cinnamon.jpg', title: 'Orange and cinnamon', category: 'flavors', label: 'FLAVOR / 03', alt: 'Dried orange slices and cinnamon sticks in warm light' },
-  { file: '15-chocolate-and-cinnamon.jpg', title: 'Chocolate, cacao and cinnamon', category: 'flavors', label: 'FLAVOR / 04', alt: 'Dark chocolate and cacao beans beside cinnamon sticks' },
-  { file: '16-ceylon-cinnamon-pouch.jpg', title: 'Ceylon cinnamon pouch', category: 'packaging', label: 'PACKAGING / 05', alt: 'A simple illustrated pouch of Ceylon cinnamon sticks' },
-  { file: '17-spirit-cinnamon-sticks.jpg', title: 'Cinnamon Spirit product scene', category: 'packaging', label: 'PACKAGING / 06', alt: 'An orange Cinnamon Spirit pouch with loose cinnamon sticks' },
-  { file: '18-premium-cinnamon-tin.jpg', title: 'Ceylon cinnamon bottle and tin', category: 'packaging', label: 'PACKAGING / 07', alt: 'A cinnamon bottle, black tin and matching orange box' },
-  { file: '19-organic-cinnamon-box.jpg', title: 'Organic cinnamon carton', category: 'packaging', label: 'PACKAGING / 08', alt: 'A colorful organic cinnamon sticks carton with illustrated artwork' },
-  { file: '20-ceylon-duo-packs.jpg', title: 'Ceylon cinnamon duo', category: 'packaging', label: 'PACKAGING / 09', alt: 'Two kraft pouches of Ceylon cinnamon sticks in a styled scene' },
-  { file: '21-house-of-treats-box.jpg', title: 'House of Treats cinnamon sticks', category: 'packaging', label: 'PACKAGING / 10', alt: 'An orange illustrated carton for handmade cinnamon sticks' },
-  { file: '22-knuckles-valley-carton.jpg', title: 'Cinnamon sticks in a kraft carton', category: 'packaging', label: 'PACKAGING / 11', alt: 'An angled kraft carton holding cinnamon sticks' },
-  { file: '23-cinnamon-spice-pouch.jpg', title: 'Cinnamon Spice pouch', category: 'packaging', label: 'PACKAGING / 12', alt: 'A deep red Cinnamon Spice pouch surrounded by cinnamon sticks' },
-  { file: '24-premium-cinnamon-set.jpg', title: 'A premium cinnamon collection', category: 'sets', label: 'SETS / 03', alt: 'A premium cinnamon gift set with a black box and serving pieces' },
-];
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  countDopamintItems,
+  dopamintCategories,
+  publicDopamintItems,
+  referenceDopamintItems,
+} from '../../data/dopamint';
+import '../../styles/dopamint.css';
+
+const assetModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/dopamint/originals/*.jpg',
+  { eager: true },
+);
+
+const categoryLabels = new Map(dopamintCategories.map((category) => [category.id, category.label]));
+
+const galleryItems = await Promise.all(
+  publicDopamintItems.map(async (item, index) => {
+    const key = `../../assets/dopamint/originals/${item.file}`;
+    const asset = assetModules[key]?.default;
+    if (!asset) throw new Error(`Missing DOPAMINT asset: ${item.file}`);
+
+    const full = await getImage({ src: asset, format: 'webp', quality: 88 });
+    const categoryIndex = publicDopamintItems
+      .slice(0, index + 1)
+      .filter((candidate) => candidate.category === item.category).length;
+
+    return {
+      ...item,
+      asset,
+      fullSrc: full.src,
+      fullWidth: full.attributes.width,
+      fullHeight: full.attributes.height,
+      categoryLabel: categoryLabels.get(item.category) || item.category,
+      displayNumber: String(index + 1).padStart(2, '0'),
+      categoryNumber: String(categoryIndex).padStart(2, '0'),
+    };
+  }),
+);
+
+const visibleCategories = dopamintCategories.filter((category) => category.id !== 'originals');
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#102820" />
-    <meta name="description" content="DOPAMINT product design concepts by DUPAMAN: explorations in cinnamon product forms, packaging, gift sets and flavor combinations." />
-    <title>DOPAMINT — Product Design Concepts | DUPAMAN</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      :root{color-scheme:dark;--ink:#e9e7de;--muted:#9eaaa0;--line:rgba(220,231,214,.16);--lime:#d5e58b}*{box-sizing:border-box}html{scroll-behavior:smooth}body.gallery-page{margin:0;background:#0b1713;color:var(--ink);font-family:Manrope,Arial,sans-serif}.gallery-page a{color:inherit;text-decoration:none}.grain{position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}.gallery-nav,.gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(20px,6vw,96px);border-bottom:1px solid var(--line);font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted)}.gallery-wordmark{font:600 16px Manrope,sans-serif;letter-spacing:.15em;color:var(--ink)}.gallery-wordmark sup{font-size:8px}.gallery-nav a:hover,.gallery-footer a:hover{color:var(--lime)}.gallery-hero{padding:90px clamp(20px,9vw,140px) 70px;background:radial-gradient(ellipse at 83% 26%,#294331 0,#14251d 35%,#0b1713 73%)}.gallery-kicker,.gallery-count,.gallery-index,.gallery-category,.gallery-note{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted)}.gallery-kicker i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-right:9px;box-shadow:0 0 15px var(--lime)}.gallery-hero h1{font:500 clamp(64px,9vw,126px)/.88 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:28px 0}.gallery-hero h1 em{color:var(--lime);font-weight:400}.gallery-intro{max-width:650px;color:#bac6bc;font-size:14px;line-height:1.85}.gallery-topline{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:55px;padding-top:17px;border-top:1px solid var(--line)}.gallery-count{color:var(--lime)}.gallery-main{padding:0 clamp(20px,6vw,96px) 100px}.gallery-filters{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 25px;border-bottom:1px solid var(--line)}.gallery-filters button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:11px 16px;font:9px 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.2s}.gallery-filters button:hover,.gallery-filters button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#132117}.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding-top:22px}.gallery-card{display:block;position:relative;overflow:hidden;background:#14221b;border:1px solid var(--line);padding:0;text-align:left;color:inherit;cursor:zoom-in;min-width:0}.gallery-card[hidden]{display:none}.gallery-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.88)}.gallery-card:hover img{transform:scale(1.045);filter:saturate(1.08)}.gallery-card-copy{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 13px 15px}.gallery-card-copy strong{font:500 18px/1.05 'Cormorant Garamond',Georgia,serif}.gallery-index{font-size:8px;white-space:nowrap;color:var(--lime)}.gallery-category{display:block;font-size:8px;margin-top:8px;opacity:.8}.gallery-note{line-height:1.8;margin-top:32px;font-size:9px}.gallery-footer{border-top:1px solid var(--line);border-bottom:0}.lightbox{width:min(1100px,94vw);max-width:none;max-height:92vh;padding:18px;border:1px solid #d5e58b55;background:#0c1712;color:var(--ink);box-shadow:0 30px 100px #000b}.lightbox::backdrop{background:#020604e8;backdrop-filter:blur(8px)}.lightbox figure{margin:0}.lightbox img{display:block;max-width:100%;max-height:74vh;margin:auto;object-fit:contain}.lightbox figcaption{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 2px 2px}.lightbox figcaption strong{font:500 22px 'Cormorant Garamond',serif}.lightbox-tools{display:flex;gap:8px}.lightbox-tools button{background:transparent;border:1px solid var(--line);color:var(--ink);width:38px;height:38px;font-size:17px;cursor:pointer}.lightbox-tools button:hover{border-color:var(--lime);color:var(--lime)}@media(max-width:1000px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.gallery-nav>span{display:none}.gallery-hero{padding-top:64px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-card-copy{display:block}.gallery-card-copy strong{font-size:17px}.gallery-index{display:block;margin-top:8px}.gallery-topline{align-items:flex-start;flex-direction:column;gap:9px}}@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.gallery-card-copy{display:flex}.gallery-index{margin-top:0}.gallery-nav,.gallery-footer{padding:17px 20px;font-size:8px}}
-    </style>
-  </head>
-  <body class="gallery-page">
-    <div class="grain"></div>
-    <header class="gallery-nav">
-      <a class="gallery-wordmark" href="/#projects">DUPAMAN<sup>®</sup></a>
-      <span>PRODUCT DESIGN / STUDY 03</span>
-      <a href="/#projects">← BACK TO PROJECTS</a>
-    </header>
-    <main>
-      <section class="gallery-hero">
-        <p class="gallery-kicker"><i></i> DUPAMAN PRODUCT DESIGN · DOPAMINT</p>
-        <h1>Ideas for<br /><em>what’s next.</em></h1>
-        <p class="gallery-intro">A product design exploration for DOPAMINT. These visual directions explore cinnamon products, packaging, gift sets and flavor combinations, bringing ideas for the brand together in one place.</p>
-        <div class="gallery-topline"><span class="gallery-count">24 DESIGN DIRECTIONS</span><span class="gallery-count">PRODUCT · PACKAGING · FLAVOR · GIFT SETS</span></div>
-      </section>
-      <section class="gallery-main" aria-label="DOPAMINT product design concepts">
-        <nav class="gallery-filters" aria-label="Filter images">
-          <button type="button" data-filter="all" aria-pressed="true">All images <span>24</span></button>
-          <button type="button" data-filter="product" aria-pressed="false">Products</button>
-          <button type="button" data-filter="packaging" aria-pressed="false">Packaging</button>
-          <button type="button" data-filter="flavors" aria-pressed="false">Flavor cues</button>
-          <button type="button" data-filter="sets" aria-pressed="false">Gift sets</button>
-        </nav>
-        <div class="gallery-grid" id="gallery-grid">
-          {images.map((image) => (
-            <button class="gallery-card" type="button" data-category={image.category} data-src={`/campaigns/dopamint/gallery/${image.file}`} data-title={image.title} aria-label={`View ${image.title}`}>
-              <img src={`/campaigns/dopamint/gallery/${image.file}`} alt={image.alt} loading={image.file.startsWith('01-') || image.file.startsWith('05-') ? 'eager' : 'lazy'} decoding="async" />
-              <span class="gallery-card-copy"><span><strong>{image.title}</strong><span class="gallery-category">{image.category.toUpperCase()}</span></span><span class="gallery-index">{image.label}</span></span>
+
+<BaseLayout
+  title="DOPAMINT — Original Product & Packaging Concepts | DUPAMAN"
+  description="DOPAMINT is an original DUPAMAN concept study in botanical product forms, packaging, flavor cues and gift systems. AI-assisted visualization with human art direction."
+  page="dopamint"
+  bodyClass="dopamint-page"
+  type="article"
+>
+  <section class="case-hero" aria-labelledby="case-title">
+    <p class="case-kicker">
+      <span aria-hidden="true"></span> DUPAMAN ORIGINAL CONCEPT STUDY · 2026
+    </p>
+    <h1 id="case-title">DOPA<em>MINT</em></h1>
+    <p class="case-deck">Flavor, translated into form.</p>
+    <p class="case-intro">
+      A self-initiated product and packaging exploration for a botanical cinnamon ritual. Nine
+      original visual directions connect product form, material, flavor and presentation in one
+      coherent world.
+    </p>
+    <div class="case-topline">
+      <span>{String(galleryItems.length).padStart(2, '0')} ORIGINAL DIRECTIONS</span>
+      <span>AI-ASSISTED VISUALIZATION · HUMAN ART DIRECTION</span>
+    </div>
+  </section>
+
+  <section class="case-main" aria-label="DOPAMINT original concept gallery">
+    <aside class="provenance-note" aria-label="Project provenance and licensing">
+      <strong>Original concept work. Transparent provenance.</strong>
+      <p>
+        These images were created for DUPAMAN as AI-assisted concept visualizations, directed and
+        curated for this portfolio. DOPAMINT is presented as an independent design study, not a
+        client engagement or manufactured product range.
+        {referenceDopamintItems.length} supplied research references remain outside the public build until
+        their creators and reuse permissions are documented.
+      </p>
+      <a href="/work/sukkah-geometry/">Explore another interactive study →</a>
+    </aside>
+
+    <div class="gallery-toolbar">
+      <div class="gallery-filters" role="group" aria-label="Filter DOPAMINT concepts">
+        {
+          visibleCategories.map((category) => (
+            <button
+              type="button"
+              data-filter={category.id}
+              aria-pressed={category.id === 'all' ? 'true' : 'false'}
+              title={category.description}
+            >
+              {category.label}
+              <span>{countDopamintItems(category.id)}</span>
             </button>
-          ))}
+          ))
+        }
+      </div>
+      <p class="filter-status" role="status" aria-live="polite" data-filter-status>
+        Showing all {galleryItems.length} original concepts.
+      </p>
+    </div>
+
+    <div class="gallery-grid" data-gallery-grid>
+      {
+        galleryItems.map((item, index) => (
+          <a
+            class="gallery-card"
+            href={item.fullSrc}
+            data-category={item.category}
+            data-kind={item.kind}
+            data-full-src={item.fullSrc}
+            data-full-width={item.fullWidth}
+            data-full-height={item.fullHeight}
+            data-title={item.title}
+            data-alt={item.alt}
+            data-display-number={item.displayNumber}
+            aria-label={`View ${item.title}, ${item.categoryLabel} concept`}
+          >
+            <span class="gallery-image-wrap">
+              <Image
+                src={item.asset}
+                alt={item.alt}
+                width={720}
+                height={720}
+                widths={[360, 540, 720]}
+                sizes="(max-width: 620px) 92vw, (max-width: 1050px) 45vw, 30vw"
+                format="webp"
+                quality={82}
+                loading={index < 2 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+              />
+              <span class="origin-badge">DUPAMAN ORIGINAL</span>
+            </span>
+            <span class="gallery-card-copy">
+              <span>
+                <strong>{item.title}</strong>
+                <span class="gallery-category">{item.categoryLabel}</span>
+              </span>
+              <span class="gallery-index">
+                {item.displayNumber} / {item.categoryNumber}
+              </span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <noscript>
+      <p class="noscript-note">
+        All original concepts are shown below. Select any image to open its full-size version.
+      </p>
+    </noscript>
+
+    <div class="case-footnote">
+      <p>
+        Every public image is an original, rights-cleared portfolio concept. Reference research is
+        never passed off as original design work. Select any image to inspect it and its provenance.
+      </p>
+      <a class="button button-secondary" href="/login?reason=download">
+        Access the template library <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <dialog class="lightbox" data-lightbox aria-labelledby="lightbox-title">
+    <div class="lightbox-frame">
+      <button
+        class="lightbox-close"
+        type="button"
+        data-lightbox-close
+        aria-label="Close image preview"
+      >
+        ×
+      </button>
+      <img data-lightbox-image alt="" />
+      <div class="lightbox-caption">
+        <div>
+          <span class="lightbox-kicker" data-lightbox-kicker>DUPAMAN ORIGINAL</span>
+          <strong id="lightbox-title" data-lightbox-title></strong>
+          <p data-lightbox-provenance></p>
         </div>
-        <p class="gallery-note">DOPAMINT PRODUCT DESIGN EXPLORATION BY DUPAMAN · CLICK ANY CONCEPT TO VIEW IT LARGER</p>
-      </section>
-    </main>
-    <footer class="gallery-footer"><a href="/#projects">DUPAMAN® — RETURN TO PROJECTS ↑</a><span>DOPAMINT / PRODUCT DESIGN CONCEPTS</span></footer>
-    <dialog class="lightbox" id="lightbox" aria-label="Image preview">
-      <figure><img id="lightbox-image" alt="" /><figcaption><strong id="lightbox-title"></strong><span class="lightbox-tools"><button type="button" id="lightbox-prev" aria-label="Previous image">←</button><button type="button" id="lightbox-next" aria-label="Next image">→</button><button type="button" id="lightbox-close" aria-label="Close image preview">×</button></span></figcaption></figure>
-    </dialog>
-    <script>
-      const cards = [...document.querySelectorAll('.gallery-card')];
-      const dialog = document.getElementById('lightbox');
-      const previewImage = document.getElementById('lightbox-image');
-      const previewTitle = document.getElementById('lightbox-title');
-      let activeIndex = 0;
-      const visibleCards = () => cards.filter((card) => !card.hidden);
-      document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
-        cards.forEach((card) => { card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter; });
-      }));
-      const showCard = (card) => { previewImage.src = card.dataset.src; previewImage.alt = card.querySelector('img').alt; previewTitle.textContent = card.dataset.title; };
-      cards.forEach((card) => card.addEventListener('click', () => { activeIndex = visibleCards().indexOf(card); showCard(card); dialog.showModal(); }));
-      document.getElementById('lightbox-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-      const move = (direction) => { const current = visibleCards(); activeIndex = (activeIndex + direction + current.length) % current.length; showCard(current[activeIndex]); };
-      document.getElementById('lightbox-prev').addEventListener('click', () => move(-1));
-      document.getElementById('lightbox-next').addEventListener('click', () => move(1));
-      document.addEventListener('keydown', (event) => { if (!dialog.open) return; if (event.key === 'ArrowLeft') move(-1); if (event.key === 'ArrowRight') move(1); });
-    </script>
-  </body>
-</html>
+        <div class="lightbox-tools">
+          <button type="button" data-lightbox-prev aria-label="Previous image">←</button>
+          <span data-lightbox-position aria-live="polite"></span>
+          <button type="button" data-lightbox-next aria-label="Next image">→</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const cards = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('a[data-category][data-full-src]'),
+    );
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
+    const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    const preview = document.querySelector<HTMLImageElement>('[data-lightbox-image]');
+    const title = document.querySelector<HTMLElement>('[data-lightbox-title]');
+    const provenance = document.querySelector<HTMLElement>('[data-lightbox-provenance]');
+    const position = document.querySelector<HTMLElement>('[data-lightbox-position]');
+    let activeIndex = 0;
+    let lastTrigger: HTMLAnchorElement | null = null;
+
+    const visibleCards = () => cards.filter((card) => !card.hidden);
+
+    const showCard = (card: HTMLAnchorElement) => {
+      if (!preview || !title || !provenance || !position) return;
+      preview.src = card.dataset.fullSrc || '';
+      preview.alt = card.dataset.alt || '';
+      preview.width = Number(card.dataset.fullWidth) || 1254;
+      preview.height = Number(card.dataset.fullHeight) || 1254;
+      title.textContent = card.dataset.title || '';
+      provenance.textContent =
+        'DUPAMAN original · AI-assisted concept visualization with human art direction · Not a manufactured product.';
+      position.textContent = `${card.dataset.displayNumber || ''} / ${String(cards.length).padStart(2, '0')}`;
+    };
+
+    const openCard = (card: HTMLAnchorElement) => {
+      if (!dialog) return;
+      const visible = visibleCards();
+      activeIndex = Math.max(0, visible.indexOf(card));
+      showCard(card);
+      lastTrigger = card;
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    const move = (direction: number) => {
+      const visible = visibleCards();
+      if (!visible.length) return;
+      activeIndex = (activeIndex + direction + visible.length) % visible.length;
+      const card = visible[activeIndex];
+      if (card) showCard(card);
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        openCard(card);
+      });
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter || 'all';
+        filterButtons.forEach((candidate) => {
+          candidate.setAttribute('aria-pressed', String(candidate === button));
+        });
+
+        let count = 0;
+        cards.forEach((card) => {
+          const visible =
+            filter === 'all' ||
+            (filter === 'originals'
+              ? card.dataset.kind === 'original'
+              : card.dataset.category === filter);
+          card.hidden = !visible;
+          if (visible) count += 1;
+        });
+
+        if (status) {
+          const label = button.textContent?.replace(/\d+/g, '').trim() || 'selected';
+          status.textContent = `Showing ${count} ${count === 1 ? 'concept' : 'concepts'} in ${label}.`;
+        }
+      });
+    });
+
+    document
+      .querySelector<HTMLButtonElement>('[data-lightbox-close]')
+      ?.addEventListener('click', () => dialog?.close());
+    document
+      .querySelector<HTMLButtonElement>('[data-lightbox-prev]')
+      ?.addEventListener('click', () => move(-1));
+    document
+      .querySelector<HTMLButtonElement>('[data-lightbox-next]')
+      ?.addEventListener('click', () => move(1));
+
+    dialog?.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog?.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      lastTrigger?.focus();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!dialog?.open) return;
+      if (event.key === 'ArrowLeft') move(-1);
+      if (event.key === 'ArrowRight') move(1);
+    });
+  </script>
+</BaseLayout>

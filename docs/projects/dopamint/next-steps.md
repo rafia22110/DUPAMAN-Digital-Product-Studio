@@ -1,24 +1,17 @@
-# DOPAMINT — המשך עבודה
+# DOPAMINT — next steps
 
-## יעד
+## Current baseline
 
-לפתח את הפרויקט מגלריית כיווני עיצוב להצעה מקורית וברורה לעיצוב מוצרי DOPAMINT מטעם DUPAMAN.
+The public case study now contains nine original, AI-assisted concept visualizations with human art direction. The 24 supplied research references are deliberately excluded from the public build because creator and reuse rights are not documented. Counts, categories and filters come from `src/data/dopamint.ts`.
 
-## סדר עבודה מוצע
+## Recommended next iteration
 
-1. להגדיר בריף: קהל יעד, סוגי מוצר, טווח מחיר, ערכי מותג, שוק ושפה.
-2. לבחור 2–3 טריטוריות עיצוב למותג ולתת לכל אחת שם, סיפור, פלטת צבעים וטיפוגרפיה.
-3. לפתח כיווני מוצר ואריזה מקוריים, כולל היררכיית מידע, חומרים, פורמטים ווריאנטים.
-4. ליצור הדמיות מקוריות לכל כיוון ולהציג אותן בנפרד מתמונות ההשראה הקיימות.
-5. לעדכן את עמוד DOPAMINT כך שיציג את ההחלטות והקונספטים המקוריים, לצד גלריית ההשראה במידת הצורך.
+1. Confirm the product brief: audience, market, price tier, product format and required claims.
+2. Convert the strongest three territories into ownable packaging systems rather than adding more isolated images.
+3. Test information hierarchy, flavor navigation and accessibility with representative buyers.
+4. Replace generated concept mockups with original renders or photography when physical prototypes exist.
+5. Document any newly licensed reference before changing its `published` state.
 
-## קבצים לעדכון
+## Validation
 
-- בריף והחלטות: `docs/projects/dopamint/README.md` או מסמך בריף חדש בתיקייה זו.
-- נכסי הדמיה מקוריים: `public/campaigns/dopamint/concepts/`.
-- עמוד ציבורי: `src/pages/projects/dopamint.astro`.
-- כרטיס בעמוד הראשי: `src/pages/index.astro`.
-
-## מצב אתר
-
-הניסוח הציבורי עודכן ל־“DOPAMINT — Product Design Concepts” ונפרס ב־Vercel ב־commit `58bd30d`. בניית Astro מקומית לא רצה בסביבת העבודה כי התלויות אינן מותקנות (`astro` לא זמין ב־PATH); פריסת Vercel של אותו commit הסתיימה במצב READY.
+Run `npm run docs:assets`, `npm run check`, `npm run test:unit`, `npm run test:e2e` and `npm run build` after every substantive iteration.
