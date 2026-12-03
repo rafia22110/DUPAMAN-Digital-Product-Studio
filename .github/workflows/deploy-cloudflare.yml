@@ -40,6 +40,20 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
+      - name: Verify Cloudflare deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not configured in the Production environment."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
       - name: Build and deploy
         run: npm run deploy
         env:
@@ -49,3 +63,35 @@ jobs:
           # secrets are already stored on the Worker and are not deleted by
           # `wrangler deploy`.
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://dupaman.com' }}
+
+      - name: Sync runtime secrets when supplied through GitHub
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ENQUIRY_FROM_EMAIL: ${{ secrets.ENQUIRY_FROM_EMAIL }}
+          RATE_LIMIT_SALT: ${{ secrets.RATE_LIMIT_SALT }}
+        run: |
+          node --input-type=module <<'NODE' > /tmp/dupaman-worker-secrets.json
+          const names = [
+            'DATABASE_URL',
+            'MOTHERDUCK_TOKEN',
+            'RESEND_API_KEY',
+            'ENQUIRY_FROM_EMAIL',
+            'RATE_LIMIT_SALT',
+          ];
+          const secrets = {};
+          for (const name of names) {
+            const value = process.env[name];
+            if (value) secrets[name] = value;
+          }
+          process.stdout.write(JSON.stringify(secrets));
+          NODE
+          if [ "$(cat /tmp/dupaman-worker-secrets.json)" = "{}" ]; then
+            echo 'No runtime secrets supplied through GitHub; keeping the Worker configuration unchanged.'
+          else
+            npx wrangler secret bulk /tmp/dupaman-worker-secrets.json
+          fi
+          rm -f /tmp/dupaman-worker-secrets.json
