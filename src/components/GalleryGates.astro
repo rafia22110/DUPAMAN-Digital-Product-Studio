@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import brandCover from '../assets/dopamint/originals/01-atelier-reserve.jpg';
+const gates = [
+  {id:'experiences',name:'Digital Experiences',description:'Websites that invite you inside.',glyph:'❧',cover:'/visuals/ornate-glass-atelier.svg'},
+  {id:'ai-products',name:'AI Products',description:'Interfaces for intelligent products.',glyph:'✳',cover:'/visuals/oculoflow-preview.svg'},
+  {id:'brand-worlds',name:'Brand Worlds',description:'Identities, packaging and campaigns.',glyph:'✿'},
+  {id:'motion',name:'Motion & Visual Art',description:'Moving images and visual storytelling.',glyph:'✺'},
+  {id:'immersive',name:'Immersive Worlds',description:'Spatial art, games and miniature worlds.',glyph:'◇'},
+  {id:'lab',name:'Experimental Lab',description:'New ways to experience the digital world.',glyph:'◎',cover:'/visuals/reveal-original-landscape.svg'},
+];
+---
+<div class="gallery-gates work-grid">
+  {gates.map((gate, i) => (
+    <article class="work-card gallery-gate">
+      <a class="gate-link" href={'#collection-'+gate.id} aria-label={'Explore '+gate.name}>
+        <div class="card-visual">
+          <span class="card-no">{String(i+1).padStart(2,'0')} / 06</span>
+          <div class="card-emblem">
+            <div class="gate-preview" aria-hidden="true">
+              {gate.cover && <img src={gate.cover} alt="" loading="lazy" decoding="async" />}
+              {gate.id==='brand-worlds' && <Image src={brandCover} alt="" width={640} format="webp" loading="lazy" />}
+              {gate.id==='motion' && <div class="motion-study"><i></i><i></i><i></i></div>}
+              {gate.id==='immersive' && <div class="mini-world"><svg viewBox="0 0 320 240" aria-hidden="true">
+                <path d="M160 35 300 110 160 190 20 110Z" fill="#405f51" stroke="#a99b75"/>
+                <path d="M20 110 160 190 160 210 20 130Z" fill="#152e2a"/><path d="M160 190 300 110 300 130 160 210Z" fill="#254a40"/>
+                {Array.from({length:18},(_,j)=>{const x=64+(j%6)*33+(Math.floor(j/6)%2)*8,y=76+Math.floor(j/6)*28+(j%6)*5,h=12+(j*19)%53;return <g transform={'translate('+x+' '+(y-h)+')'}><path d={'M0 9 13 2 26 9 13 17Z'} fill={j%3===0?'#d9b57b':'#b7c8ab'}/><path d={'M0 9 13 17 13 '+(17+h)+' 0 '+(9+h)+'Z'} fill="#446c65"/><path d={'M13 17 26 9 26 '+(9+h)+' 13 '+(17+h)+'Z'} fill={j%3===0?'#957c54':'#789a87'}/></g>})}
+                <path d="M65 137 160 187 251 135" stroke="#ebc780" stroke-width="2" fill="none" stroke-dasharray="5 7" class="mini-path"/>
+                <circle cx="160" cy="190" r="3" fill="#ffe6ac" class="mini-light"/>
+              </svg><span>STUDIO VISUAL STUDY</span></div>}
+            </div>
+            <span class="gate-glyph">{gate.glyph}</span><i></i><b></b>
+          </div>
+          <span class="card-label">EXPLORE ↗</span>
+        </div>
+        <div class="card-copy"><div><h3>{gate.name}</h3><p>{gate.description}</p></div></div>
+      </a>
+    </article>
+  ))}
+</div>
+<div class="collections" aria-label="Selected collections">
+  {gates.map(gate=><section class="collection" id={'collection-'+gate.id}>
+    <p class="collection-kicker">SELECTED WORKS / {gate.name}</p>
+    {gate.id==='experiences' ? <a href="#projects">Yam LaChaim — flagship project ↗</a> :
+     gate.id==='brand-worlds' ? <a href="/projects/dopamint/">DOPAMINT — original identity collection ↗</a> :
+     gate.id==='lab' ? <a href="/work/reveal/">REVEAL — interaction study ↗</a> :
+     <p class="collection-empty">Collection in preparation. New work will appear here once selected and reviewed.</p>}
+  </section>)}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.gallery-gate .card-emblem').forEach((el)=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--gx',(e.clientX-r.left)+'px');el.style.setProperty('--gy',(e.clientY-r.top)+'px');});
+  });
+</script>
+<style is:global>
+.gallery-gates .gate-link{display:block;text-decoration:none;color:inherit}
+.gallery-gates .card-no,.gallery-gates .card-label{z-index:4;pointer-events:none}
+.gallery-gates .card-emblem{overflow:hidden;background:#171c18;border-radius:48% 48% 0 0;--gx:50%;--gy:50%}
+.gallery-gates .gate-preview{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .65s ease;mask-image:radial-gradient(circle at var(--gx) var(--gy),#000 0%,#000 32%,transparent 84%);pointer-events:none}
+.gallery-gates .gate-preview img{width:100%;height:100%;object-fit:cover}
+.gallery-gates .gate-link:hover .gate-preview,.gallery-gates .gate-link:focus-visible .gate-preview{opacity:1}
+.gallery-gates .gate-link:hover .gate-glyph,.gallery-gates .gate-link:focus-visible .gate-glyph{opacity:.18}
+.gallery-gates .gate-glyph{transition:opacity .6s ease}
+.gallery-gates .card-emblem>i,.gallery-gates .card-emblem>b{pointer-events:none;opacity:.5}
+.gallery-gates .gate-link:focus-visible{outline:2px solid #b99865;outline-offset:4px}
+.gallery-gates .card-copy h3{color:inherit}
+.gallery-gates .mini-world{position:absolute;inset:0;display:grid;align-content:center;background:radial-gradient(ellipse,#3d514a,#101715);color:#ead8ad}
+.gallery-gates .mini-world svg{width:100%}
+.gallery-gates .mini-world span{font:8px var(--mono);text-align:center;letter-spacing:.1em}
+.gallery-gates .mini-path{animation:gate-flow 3s linear infinite;animation-play-state:paused}
+.gallery-gates .gate-link:hover .mini-path,.gallery-gates .gate-link:focus-visible .mini-path{animation-play-state:running}
+@keyframes gate-flow{to{stroke-dashoffset:-36}}
+.gallery-gates .motion-study{position:absolute;inset:0;background:radial-gradient(ellipse,#617b69,#101715);display:grid;place-items:center}
+.gallery-gates .motion-study i{position:absolute;width:72%;height:28%;border:1px solid #d9c391;border-radius:50%;animation:gate-turn 5s linear infinite;animation-play-state:paused}
+.gallery-gates .motion-study i:nth-child(2){animation-delay:-1.6s}.gallery-gates .motion-study i:nth-child(3){animation-delay:-3.2s}
+.gallery-gates .gate-link:hover .motion-study i,.gallery-gates .gate-link:focus-visible .motion-study i{animation-play-state:running}
+@keyframes gate-turn{from{transform:rotate(0deg)}to{transform:rotate(180deg)}}
+.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px}
+.collection{border-top:1px solid var(--line);padding:20px 0;scroll-margin-top:100px}
+.collection-kicker{font:11px var(--mono);letter-spacing:.08em;margin:0 0 10px}
+.collection a{color:inherit;text-underline-offset:4px}.collection-empty{font-size:13px;color:#5d6c60}
+@media(hover:none){.gallery-gates .gate-preview{opacity:.7;mask-image:none}.gallery-gates .gate-glyph{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.gallery-gates *{animation:none!important;transition:none!important}}
+</style>
