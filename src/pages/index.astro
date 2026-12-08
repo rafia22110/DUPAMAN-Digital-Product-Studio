@@ -4,11 +4,9 @@ export const prerender = true;
 import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import { projects, projectFilters } from '../data/projects';
-import ProjectCard from '../components/ProjectCard.astro';
+import GalleryGates from '../components/GalleryGates.astro';
 import ContactForm from '../components/ContactForm.astro';
 import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
-import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg';
 ---
 
 <BaseLayout
@@ -95,32 +93,12 @@ import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg
   </section>
 
   <section class="work section-pad" id="work" aria-labelledby="work-title">
-    <div class="section-meta reveal"><span>02 — DISCIPLINES</span><span>WHAT WE CREATE</span></div>
+    <div class="section-meta reveal"><span>02 — THE GALLERY</span><span>SELECTED CREATIVE WORLDS</span></div>
     <div class="work-heading">
-      <h2 class="display-title reveal" id="work-title">Ideas, made <em>real.</em></h2>
-      <p class="reveal">From intelligent systems to expressive brand worlds.</p>
+      <h2 class="display-title reveal" id="work-title">The Gallery of <em>Digital Creation.</em></h2>
+      <p class="reveal">Six gateways. A world of possibilities behind each one.</p>
     </div>
-    <div
-      class="filters reveal"
-      role="group"
-      aria-label="Filter selected disciplines"
-      data-project-filters
-    >
-      <button type="button" aria-pressed="true" data-filter="all">
-        ALL <small>({projects.length})</small>
-      </button>
-      {
-        projectFilters.map((filter) => (
-          <button type="button" aria-pressed="false" data-filter={filter.id}>
-            {filter.label.toUpperCase()} <small>({filter.count})</small>
-          </button>
-        ))
-      }
-    </div>
-    <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
-    <div class="work-grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
+    <GalleryGates />
   </section>
 
   <section class="projects section-pad" id="projects" aria-labelledby="projects-title">
@@ -140,7 +118,7 @@ import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg
     <article class="featured-project reveal" aria-labelledby="featured-title">
       <a
         class="featured-art"
-        href="https://yam-lachaim.vercel.app/"
+        href="https://tusbaai.com/"
         target="_blank"
         rel="noreferrer"
         aria-label="Open the Yam LaChaim live community platform in a new tab"
@@ -207,7 +185,7 @@ import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg
         </ul>
         <a
           class="project-visit"
-          href="https://yam-lachaim.vercel.app/"
+          href="https://tusbaai.com/"
           target="_blank"
           rel="noreferrer"
         >
@@ -217,96 +195,6 @@ import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg
       </div>
     </article>
 
-    <div class="concept-heading">
-      <h3 class="reveal">Original concepts.<br /><em>Built to be felt.</em></h3>
-      <p class="reveal">
-        Explore interactive worlds, visual systems and cinematic prototypes from the DUPAMAN studio.
-      </p>
-    </div>
-
-    <div class="concept-grid">
-      <article class="concept-card reveal">
-        <a href="/projects/dopamint/" aria-label="Open the DOPAMINT identity system case study">
-          <div class="concept-art concept-glass">
-            <span class="concept-index">01 / IDENTITY</span>
-            <Image
-              src={dopamintPreview}
-              alt="Atelier Reserve, an original AI-assisted DOPAMINT packaging concept"
-              width={768}
-              format="webp"
-              quality={82}
-              loading="lazy"
-            />
-            <span class="concept-type">IDENTITY · PACKAGING · CAMPAIGN</span>
-          </div>
-          <div class="concept-copy">
-            <span class="concept-meta">CONCEPT IDENTITY · 2025</span>
-            <h4>DOPAMINT</h4>
-            <p>
-              A botanical candy identity expressed through original packaging, art direction and a
-              complete launch system.
-            </p>
-            <span class="concept-link">EXPLORE THE CASE STUDY ↗</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="concept-card reveal">
-        <a href="/work/sukkah-geometry/" aria-label="Open Sukkah Geometry live experience">
-          <div class="concept-art concept-security">
-            <span class="concept-index">02 / EXPERIENCE</span>
-            <span class="shield-mark" aria-hidden="true">
-              <svg viewBox="0 0 120 140">
-                <path
-                  d="M60 4 111 25v40c0 34-20 56-51 71C29 121 9 99 9 65V25Z"
-                  fill="none"
-                  stroke="currentColor"></path>
-                <path d="m34 70 17 17 36-41M60 20v100M25 45h70" fill="none" stroke="currentColor"
-                ></path>
-              </svg>
-            </span>
-            <span class="concept-type">SPATIAL STUDY · PROCEDURAL DESIGN</span>
-          </div>
-          <div class="concept-copy">
-            <span class="concept-meta">DIGITAL EXPERIMENT · 2025</span>
-            <h4>Sukkah Geometry</h4>
-            <p>
-              A precise procedural study of form, spatial rhythm and the dialogue between structure
-              and ornament.
-            </p>
-            <span class="concept-link">VIEW LIVE EXPERIENCE ↗</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="concept-card reveal">
-        <a href="/work/babka/" aria-label="Open Babka Bakery identity case study">
-          <div class="concept-art concept-brand">
-            <span class="concept-index">03 / PACKAGING</span>
-            <div class="brand-package" aria-hidden="true">
-              <span class="brand-name">BABKA</span>
-              <span class="brand-product">ORIGINAL</span>
-              <span class="brand-tagline">FRESHLY BAKED · TEL AVIV</span>
-              <span class="brand-pack-count">SIX PACK</span>
-            </div>
-            <div class="brand-cinnamon" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="brand-flavour-dots" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <span class="concept-type">IDENTITY · PACKAGING · DIRECTION</span>
-          </div>
-          <div class="concept-copy">
-            <span class="concept-meta">CONCEPT IDENTITY · 2025</span>
-            <h4>Babka Bakery</h4>
-            <p>
-              A characterful bakery identity moving fluidly from packaging and palette to a warm
-              digital presence.
-            </p>
-            <span class="concept-link">VIEW PROJECT ↗</span>
-          </div>
-        </a>
-      </article>
-    </div>
     <p class="projects-note reveal">
       Independent concepts and products. No proprietary third-party artwork is used without
       permission or an explicit licence.
@@ -463,37 +351,6 @@ import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg
       revealElements.forEach((element) => observer.observe(element));
     }
 
-    let refreshScrollTriggers = () => {};
-    const filterRoot = document.querySelector<HTMLElement>('[data-project-filters]');
-    const filterStatus = document.querySelector<HTMLElement>('[data-filter-status]');
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
-    const filterButtons = Array.from(
-      filterRoot?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? [],
-    );
-
-    const applyFilter = (filter: string) => {
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const visible = filter === 'all' || card.dataset.kind === filter;
-        card.hidden = !visible;
-        if (visible) visibleCount += 1;
-      });
-      if (filterStatus) {
-        filterStatus.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown.`;
-      }
-    };
-
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter || 'all';
-        filterButtons.forEach((item) => {
-          item.setAttribute('aria-pressed', String(item === button));
-        });
-        applyFilter(filter);
-        refreshScrollTriggers();
-      });
-    });
-
     if (!reducedMotion) {
       const connection = navigator as Navigator & {
         connection?: { saveData?: boolean };
@@ -504,7 +361,6 @@ import dopamintPreview from '../assets/dopamint/originals/01-atelier-reserve.jpg
             const gsap = gsapModule.gsap;
             const ScrollTrigger = scrollTriggerModule.ScrollTrigger;
             gsap.registerPlugin(ScrollTrigger);
-            refreshScrollTriggers = () => ScrollTrigger.refresh();
             gsap.to('.hero-visual > img', {
               yPercent: 7,
               ease: 'none',
