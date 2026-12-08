@@ -11,7 +11,7 @@ const securityHeaders: Record<string, string> = {
     "base-uri 'self'",
     "object-src 'none'",
     "frame-ancestors 'none'",
-    "frame-src 'none'",
+    'frame-src https://yam-lachaim.vercel.app',
     "form-action 'self'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",

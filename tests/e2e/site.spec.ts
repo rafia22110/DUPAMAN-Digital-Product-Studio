@@ -80,9 +80,10 @@ test.describe('DUPAMAN production experience', () => {
     await settleIntro(page);
 
     const featured = page.locator('#projects .featured-project');
-    await expect(featured).toContainText('Yam');
-    await expect(featured).toContainText('LaChaim');
-    await expect(featured.locator('a[href="https://yam-lachaim.vercel.app/"]')).toHaveCount(2);
+    await expect(featured.locator('iframe')).toHaveAttribute(
+      'src',
+      'https://yam-lachaim.vercel.app/',
+    );
   });
 
   test('the six gallery gateways lead to their selected collections', async ({ page }) => {

@@ -119,52 +119,12 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
       </p>
     </div>
 
-    <article class="featured-project reveal" aria-labelledby="featured-title">
-      <a
-        class="featured-art"
-        href="https://yam-lachaim.vercel.app/"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Open the Yam LaChaim live community platform in a new tab"
-      >
-        <img
-          src="/yam-lachaim-home.jpg"
-          alt="Yam LaChaim homepage in Hebrew"
-          width="1100"
-          height="800"
-          loading="lazy"
-        />
-      </a>
-      <div class="featured-copy">
-        <div class="project-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>LIVE PROJECT</span>
-          <span class="status-divider" aria-hidden="true">/</span>
-          <span>INDEPENDENT INITIATIVE</span>
-        </div>
-        <p class="project-kicker">COMMUNITY · EDUCATION · CULTURE</p>
-        <h3 id="featured-title">Yam<br /><em>LaChaim.</em></h3>
-        <p class="featured-lead">A digital home for a more connected Jewish-Israeli society.</p>
-        <p class="project-description">
-          A living community platform bringing Jewish knowledge, education, thought, personal
-          stories and shared culture into one welcoming digital space. Different generations meet
-          the same world of ideas, each in their own way.
-        </p>
-        <ul class="project-capabilities" aria-label="Yam LaChaim capabilities">
-          <li>CONTENT ARCHITECTURE</li>
-          <li>EDUCATIONAL EXPERIENCE</li>
-          <li>COMMUNITY PLATFORM</li>
-        </ul>
-        <a
-          class="project-visit"
-          href="https://yam-lachaim.vercel.app/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>EXPLORE THE LIVE PROJECT</span>
-          <b aria-hidden="true">↗</b>
-        </a>
-      </div>
+    <article class="featured-project reveal" aria-label="Yam LaChaim">
+      <iframe
+        class="yam-site"
+        src="https://yam-lachaim.vercel.app/"
+        title="Yam LaChaim — ים לחיים"
+        loading="lazy"></iframe>
     </article>
 
     <p class="projects-note reveal">
@@ -368,19 +328,16 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
     transform: scale(1.045);
   }
 
-  .featured-art {
+  .featured-project {
+    display: block;
     min-height: 0;
-    background: #f4eee4;
   }
-
-  .featured-art::before {
-    content: none;
-  }
-
-  .featured-art > img {
+  .yam-site {
     display: block;
     width: 100%;
-    height: auto;
+    height: 78vh;
+    height: 78svh;
+    border: 0;
   }
 
   .hero-visual > img {
