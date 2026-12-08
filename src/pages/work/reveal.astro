@@ -2,49 +2,197 @@
 export const prerender = true;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="REVEAL | DUPAMAN Experimental Lab" description="An original interaction study: a world behind a matte surface." page="work">
+
+<BaseLayout
+  title="REVEAL | DUPAMAN Experimental Lab"
+  description="An original interaction study: a world behind a matte surface."
+  page="work"
+>
   <article class="reveal-case">
     <a class="back" href="/#work">← THE GALLERY</a>
     <p class="eyebrow">EXPERIMENTAL LAB / INTERACTION STUDY</p>
     <h1>REVEAL <em>2028.</em></h1>
-    <p class="intro">A hidden world beneath a matte surface. An original landscape by Rafael Argenti, revealed through interaction.</p>
-    <div class="reveal-stage" tabindex="0" aria-label="Landscape reveal demonstration. Use arrow keys to move the lens or select Show artwork below.">
-      <img src="/visuals/reveal-original-landscape.svg" alt="Original landscape artwork by Rafael Argenti" width="1200" height="800" />
+    <p class="intro">
+      A hidden world beneath a matte surface. An original landscape by Rafael Argenti, revealed
+      through interaction.
+    </p>
+    <div
+      class="reveal-stage"
+      tabindex="0"
+      aria-label="Landscape reveal demonstration. Use arrow keys to move the lens or select Show artwork below."
+    >
+      <img
+        src="/visuals/reveal-original-landscape.svg"
+        alt="Original landscape artwork by Rafael Argenti"
+        width="1200"
+        height="800"
+      />
       <div class="matte" aria-hidden="true"></div>
       <div class="lens" aria-hidden="true"></div>
     </div>
-    <div class="controls"><button type="button" data-reveal-toggle aria-pressed="false">Show artwork</button><label>Lens size <input type="range" min="40" max="220" value="105" data-reveal-size /></label></div>
-    <p class="note">Gallery integration preview · the full laboratory prototype remains a separate work in progress.</p>
-    <h2>Don't scroll. Discover.</h2><p>REVEAL explores the tension between a quiet surface and an unexpected world underneath. Move the pointer or use the keyboard to discover the original artwork.</p>
+    <div class="controls">
+      <button type="button" data-reveal-toggle aria-pressed="false">Show artwork</button><label
+        >Lens size <input type="range" min="40" max="220" value="105" data-reveal-size /></label
+      >
+    </div>
+    <p class="note">
+      Gallery integration preview · the full laboratory prototype remains a separate work in
+      progress.
+    </p>
+    <h2>Don't scroll. Discover.</h2><p>
+      REVEAL explores the tension between a quiet surface and an unexpected world underneath. Move
+      the pointer or use the keyboard to discover the original artwork.
+    </p>
   </article>
   <script>
-    const stage=document.querySelector<HTMLElement>('.reveal-stage');
-    const toggle=document.querySelector<HTMLButtonElement>('[data-reveal-toggle]');
-    const size=document.querySelector<HTMLInputElement>('[data-reveal-size]');
-    let x=0,y=0;
-    function move(a:number,b:number){if(!stage)return;const r=stage.getBoundingClientRect();x=Math.max(0,Math.min(r.width,a));y=Math.max(0,Math.min(r.height,b));stage.style.setProperty('--x',x+'px');stage.style.setProperty('--y',y+'px');}
-    stage?.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top)});
-    stage?.addEventListener('pointerdown',e=>{const r=stage.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top)});
-    stage?.addEventListener('focus',()=>{if(!stage)return;move(stage.clientWidth/2,stage.clientHeight/2)});
-    stage?.addEventListener('keydown',e=>{const offsets:Record<string,number[]>={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]};const d=offsets[e.key];if(d){e.preventDefault();move(x+d[0],y+d[1]);}});
-    toggle?.addEventListener('click',()=>{const full=stage?.classList.toggle('full')??false;toggle.setAttribute('aria-pressed',String(full));toggle.textContent=full?'Hide artwork':'Show artwork'});
-    size?.addEventListener('input',()=>stage?.style.setProperty('--r',size.value+'px'));
+    const stage = document.querySelector<HTMLElement>('.reveal-stage');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-reveal-toggle]');
+    const size = document.querySelector<HTMLInputElement>('[data-reveal-size]');
+    let x = 0,
+      y = 0;
+    function move(a: number, b: number) {
+      if (!stage) return;
+      const r = stage.getBoundingClientRect();
+      x = Math.max(0, Math.min(r.width, a));
+      y = Math.max(0, Math.min(r.height, b));
+      stage.style.setProperty('--x', x + 'px');
+      stage.style.setProperty('--y', y + 'px');
+    }
+    stage?.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      move(e.clientX - r.left, e.clientY - r.top);
+    });
+    stage?.addEventListener('pointerdown', (e) => {
+      const r = stage.getBoundingClientRect();
+      move(e.clientX - r.left, e.clientY - r.top);
+    });
+    stage?.addEventListener('focus', () => {
+      if (!stage) return;
+      move(stage.clientWidth / 2, stage.clientHeight / 2);
+    });
+    stage?.addEventListener('keydown', (e) => {
+      const offsets: Record<string, number[]> = {
+        ArrowLeft: [-24, 0],
+        ArrowRight: [24, 0],
+        ArrowUp: [0, -24],
+        ArrowDown: [0, 24],
+      };
+      const d = offsets[e.key];
+      if (d) {
+        e.preventDefault();
+        move(x + d[0], y + d[1]);
+      }
+    });
+    toggle?.addEventListener('click', () => {
+      const full = stage?.classList.toggle('full') ?? false;
+      toggle.setAttribute('aria-pressed', String(full));
+      toggle.textContent = full ? 'Hide artwork' : 'Show artwork';
+    });
+    size?.addEventListener('input', () => stage?.style.setProperty('--r', size.value + 'px'));
   </script>
 </BaseLayout>
 <style>
-.reveal-case{max-width:1100px;margin:auto;padding:120px 6vw 90px}
-.back{color:var(--ink);font:12px var(--mono);text-decoration:underline;text-underline-offset:5px}
-.eyebrow{margin-top:50px}.reveal-case h1{font:500 clamp(64px,12vw,150px)/.9 var(--serif);margin:20px 0}.reveal-case h1 em{color:#657f67}
-.intro{max-width:620px;font-size:18px;margin:25px 0 40px}
-.reveal-stage{position:relative;overflow:hidden;background:#111;aspect-ratio:3/2;--x:50%;--y:50%;--r:105px;touch-action:pan-y}
-.reveal-stage img,.matte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.matte{background:radial-gradient(ellipse at center,#282c29,#101210);mask-image:radial-gradient(circle at var(--x) var(--y),transparent calc(var(--r) - 12px),black var(--r));}
-.lens{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * 2);height:calc(var(--r) * 2);border:1px solid #e6d2ad;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
-.reveal-stage:not(:hover):not(:focus) .matte{mask-image:none}
-.reveal-stage:hover .lens,.reveal-stage:focus .lens{opacity:.8}
-.reveal-stage.full .matte,.reveal-stage.full .lens{display:none}
-.controls{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:20px 0}
-.controls button{padding:10px 18px;border:1px solid currentColor;background:transparent;cursor:pointer;color:inherit}
-.controls label{display:flex;align-items:center;gap:12px;font-size:13px}
-.note{font-size:12px;opacity:.75}.reveal-case h2{margin-top:50px;font:500 42px var(--serif)}
+  .reveal-case {
+    max-width: 1100px;
+    margin: auto;
+    padding: 120px 6vw 90px;
+  }
+  .back {
+    color: var(--ink);
+    font: 12px var(--mono);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .eyebrow {
+    margin-top: 50px;
+  }
+  .reveal-case h1 {
+    font: 500 clamp(64px, 12vw, 150px)/0.9 var(--serif);
+    margin: 20px 0;
+  }
+  .reveal-case h1 em {
+    color: #657f67;
+  }
+  .intro {
+    max-width: 620px;
+    font-size: 18px;
+    margin: 25px 0 40px;
+  }
+  .reveal-stage {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    aspect-ratio: 3/2;
+    --x: 50%;
+    --y: 50%;
+    --r: 105px;
+    touch-action: pan-y;
+  }
+  .reveal-stage img,
+  .matte {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .matte {
+    background: radial-gradient(ellipse at center, #282c29, #101210);
+    mask-image: radial-gradient(
+      circle at var(--x) var(--y),
+      transparent calc(var(--r) - 12px),
+      black var(--r)
+    );
+  }
+  .lens {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    border: 1px solid #e6d2ad;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .reveal-stage:not(:hover):not(:focus) .matte {
+    mask-image: none;
+  }
+  .reveal-stage:hover .lens,
+  .reveal-stage:focus .lens {
+    opacity: 0.8;
+  }
+  .reveal-stage.full .matte,
+  .reveal-stage.full .lens {
+    display: none;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+  }
+  .controls button {
+    padding: 10px 18px;
+    border: 1px solid currentColor;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
+  }
+  .controls label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .note {
+    font-size: 12px;
+    opacity: 0.75;
+  }
+  .reveal-case h2 {
+    margin-top: 50px;
+    font: 500 42px var(--serif);
+  }
 </style>

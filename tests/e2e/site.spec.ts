@@ -82,24 +82,80 @@ test.describe('DUPAMAN production experience', () => {
     const featured = page.locator('#projects .featured-project');
     await expect(featured).toContainText('Yam');
     await expect(featured).toContainText('LaChaim');
-    await expect(featured.locator('a[href="https://yam-lachaim.vercel.app/"]')).toHaveCount(2);
+    await expect(featured.locator('a[href="https://tusbaai.com/"]')).toHaveCount(2);
   });
 
-  test('project filters update cards, pressed state and a live region', async ({ page }) => {
+  test('the six gallery gateways lead to their selected collections', async ({ page }) => {
     await page.goto('/');
     await settleIntro(page);
 
-    const cards = page.locator('[data-project-card]');
-    await expect(cards).toHaveCount(12);
-    const aiFilter = page.locator('[data-project-filters] [data-filter="ai"]');
-    await aiFilter.click();
-    await expect(aiFilter).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-project-card]:visible')).toHaveCount(2);
-    await expect(page.locator('[data-filter-status]')).toContainText('2 projects shown');
+    const names = [
+      'Digital Experiences',
+      'AI Products',
+      'Brand Worlds',
+      'Motion & Visual Art',
+      'Immersive Worlds',
+      'Experimental Lab',
+    ];
+    const gates = page.locator('.gallery-gate');
+    await expect(gates).toHaveCount(6);
+    for (const name of names) {
+      await expect(gates.filter({ has: page.getByRole('heading', { name }) })).toHaveCount(1);
+    }
+    await expect(page.locator('#collection-experiences')).toContainText('Yam LaChaim');
+    await expect(page.locator('#collection-brand-worlds')).toContainText('DOPAMINT');
+    await expect(page.locator('#collection-lab')).toContainText('REVEAL');
+    await expect(page.locator('[data-project-card]')).toHaveCount(0);
+  });
 
-    await page.locator('[data-project-filters] [data-filter="all"]').click();
-    await expect(page.locator('[data-project-card]:visible')).toHaveCount(12);
-    await expect(page.locator('[data-filter-status]')).toContainText('12 projects shown');
+  test('REVEAL 2028 keeps the matte artwork discoverable by pointer, keyboard and control', async ({
+    page,
+  }) => {
+    await page.goto('/work/reveal/');
+    await settleIntro(page);
+
+    const stage = page.locator('.reveal-stage');
+    const matte = page.locator('.matte');
+    const toggle = page.locator('[data-reveal-toggle]');
+    const size = page.locator('[data-reveal-size]');
+    await expect(page.getByRole('heading', { name: /REVEAL 2028/ })).toBeVisible();
+    await expect(stage).toHaveAttribute('tabindex', '0');
+    await expect(page.locator('.reveal-stage img')).toHaveAttribute(
+      'alt',
+      /Original landscape artwork/,
+    );
+
+    await stage.hover({ position: { x: 120, y: 110 } });
+    const pointerPosition = await stage.evaluate((element) => {
+      const styles = getComputedStyle(element);
+      return {
+        x: Number.parseFloat(styles.getPropertyValue('--x')),
+        y: Number.parseFloat(styles.getPropertyValue('--y')),
+      };
+    });
+    expect(pointerPosition.x).toBeCloseTo(120, 0);
+    expect(pointerPosition.y).toBeCloseTo(110, 0);
+    await stage.focus();
+    await page.keyboard.press('ArrowRight');
+    const keyboardX = await stage.evaluate((element) => element.clientWidth / 2 + 24);
+    const actualKeyboardX = await stage.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).getPropertyValue('--x')),
+    );
+    expect(actualKeyboardX).toBeCloseTo(keyboardX, 0);
+    await size.evaluate((input: HTMLInputElement) => {
+      input.value = '160';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(stage).toHaveCSS('--r', '160px');
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toHaveText('Hide artwork');
+    await expect(stage).toHaveClass(/full/);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(stage).not.toHaveClass(/full/);
+    await expect(matte).toBeAttached();
   });
 
   test('enquiry form validates and delivers a structured payload', async ({ page }) => {
@@ -322,7 +378,12 @@ test.describe('DUPAMAN production experience', () => {
         (violation) => violation.impact === 'serious' || violation.impact === 'critical',
       );
       expect(
-        serious.map((violation) => `${violation.id}: ${violation.help}`),
+        serious.map(
+          (violation) =>
+            `${violation.id}: ${violation.help} — ${violation.nodes
+              .map((node) => `${node.target.join(' ')} (${node.failureSummary || 'no details'})`)
+              .join('; ')}`,
+        ),
         `${path} accessibility`,
       ).toEqual([]);
     }

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
@@ -36,5 +37,8 @@ export default defineConfig({
   ],
   security: {
     checkOrigin: true,
+  },
+  vite: {
+    tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)),
   },
 });
