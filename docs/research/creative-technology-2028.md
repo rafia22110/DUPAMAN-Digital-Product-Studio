@@ -469,18 +469,18 @@ Antigravity הוא סביבת פיתוח מבוססת סוכנים; שם הסב�
 
 הרשימה מבוססת על פרויקטים הנראים ב־[DUPAMAN Digital Product Studio](https://github.com/rafia22110/DUPAMAN-Digital-Product-Studio) ועל ה־portfolio index המקומי. היא אינה הוראה לשנות אותם כעת.
 
-| פרויקט קיים | דפוס שכדאי לחקור | MVP מחקרי אפשרי | מורכבות | ערך פורטפוליו |
-|---|---|---|---|---|
-| **DOPAMINT** | Open Design + Lazyweb + Hyper Shots + תצוגת מוצר תלת־ממדית | לבחור קונספט אחד, לבנות story board ו־3 וריאציות אריזה; בהמשך GLB מסתובב או hotspots במסך נפרד | בינונית–גבוהה | גבוה: product design, packaging, motion, תהליך החלטה |
-| **Zume Metaverse Classroom** | עולמות תלת־ממד/עיר מיניאטורית + גן חקר | סצנה אחת עם avatar, 3 אינטראקציות ותוכן לימודי | גבוהה | גבוה מאוד: immersive learning; GIF/וידאו ברור |
-| **Sukkah Geometry** | Three.js, zoom מרמת צורה למרכיבים, פיזיקה/שרשרת תגובות | משימה אחת הממחישה צורה/מדידה דרך שינוי פרמטר או פירוק שכבות | בינונית–גבוהה | גבוה: קונספט חינוכי מוחשי עם דמו אינטראקטיבי |
-| **Root Relay Dictionary** | מורה שפה offline-first, audio/mini-game, חיווי Lottie | מצב “מילה→הגייה→משחק קצר” בנתיב ניסוי, בלי XR | בינונית | גבוה: ערך משתמש מובן וקל להדגמה |
-| **Kaitana Pesach** | side-scroller/quest + תיעוד מקורות לסיפור | מקטע משימה אחד עם דמות מקורית, פעולה אחת וחיווי התקדמות | בינונית | גבוה: משחקיות חינוכית ורשתות |
-| **Maestro AI & Agent Games** | פינג־פונג AI, orchestrated agents, video walkthrough | משחקון AI קצר או הדמיית agent workflow, מבודד משירות production | בינונית–גבוהה | גבוה: אינטראקציה מול סוכן ומדידת תוצאה |
-| **HERMES Agentic OS** | Codebase Memory MCP, Ralph/loop stack, approvals | תצוגת workflow מדומה עם states, reviewer ו־human release | בינונית | גבוה: תכנון מערכת, שקיפות ו־trust UX |
-| **Yam LaChaim** | מפות timeline, סרט תיעודי עם מקורות | סיפור מקום אחד עם 3–5 נקודות ציר זמן ומקורות | גבוהה | גבוה: data storytelling, תרבות ותוכן |
-| **Concerned Citizens** | historical map/storytelling | שכבת שינוי מקומי עם מקורות ציבוריים ו־timeline | בינונית–גבוהה | גבוה: civic tech והסבר תופעה |
-| **Kol U’Mabat AAC 3D** | אנימציות עדינות, מצבי פעולה נגישים, product shots | micro-animation אופציונלית עם reduced motion ו־feedback קולי | בינונית | גבוה אם נגישות מובילה את ההדגמה |
+| פרויקט קיים                  | דפוס שכדאי לחקור                                           | MVP מחקרי אפשרי                                                                                | מורכבות       | ערך פורטפוליו                                        |
+| ---------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------- |
+| **DOPAMINT**                 | Open Design + Lazyweb + Hyper Shots + תצוגת מוצר תלת־ממדית | לבחור קונספט אחד, לבנות story board ו־3 וריאציות אריזה; בהמשך GLB מסתובב או hotspots במסך נפרד | בינונית–גבוהה | גבוה: product design, packaging, motion, תהליך החלטה |
+| **Zume Metaverse Classroom** | עולמות תלת־ממד/עיר מיניאטורית + גן חקר                     | סצנה אחת עם avatar, 3 אינטראקציות ותוכן לימודי                                                 | גבוהה         | גבוה מאוד: immersive learning; GIF/וידאו ברור        |
+| **Sukkah Geometry**          | Three.js, zoom מרמת צורה למרכיבים, פיזיקה/שרשרת תגובות     | משימה אחת הממחישה צורה/מדידה דרך שינוי פרמטר או פירוק שכבות                                    | בינונית–גבוהה | גבוה: קונספט חינוכי מוחשי עם דמו אינטראקטיבי         |
+| **Root Relay Dictionary**    | מורה שפה offline-first, audio/mini-game, חיווי Lottie      | מצב “מילה→הגייה→משחק קצר” בנתיב ניסוי, בלי XR                                                  | בינונית       | גבוה: ערך משתמש מובן וקל להדגמה                      |
+| **Kaitana Pesach**           | side-scroller/quest + תיעוד מקורות לסיפור                  | מקטע משימה אחד עם דמות מקורית, פעולה אחת וחיווי התקדמות                                        | בינונית       | גבוה: משחקיות חינוכית ורשתות                         |
+| **Maestro AI & Agent Games** | פינג־פונג AI, orchestrated agents, video walkthrough       | משחקון AI קצר או הדמיית agent workflow, מבודד משירות production                                | בינונית–גבוהה | גבוה: אינטראקציה מול סוכן ומדידת תוצאה               |
+| **HERMES Agentic OS**        | Codebase Memory MCP, Ralph/loop stack, approvals           | תצוגת workflow מדומה עם states, reviewer ו־human release                                       | בינונית       | גבוה: תכנון מערכת, שקיפות ו־trust UX                 |
+| **Yam LaChaim**              | מפות timeline, סרט תיעודי עם מקורות                        | סיפור מקום אחד עם 3–5 נקודות ציר זמן ומקורות                                                   | גבוהה         | גבוה: data storytelling, תרבות ותוכן                 |
+| **Concerned Citizens**       | historical map/storytelling                                | שכבת שינוי מקומי עם מקורות ציבוריים ו־timeline                                                 | בינונית–גבוהה | גבוה: civic tech והסבר תופעה                         |
+| **Kol U’Mabat AAC 3D**       | אנימציות עדינות, מצבי פעולה נגישים, product shots          | micro-animation אופציונלית עם reduced motion ו־feedback קולי                                   | בינונית       | גבוה אם נגישות מובילה את ההדגמה                      |
 
 ## סדר עדיפויות מומלץ לפיתוח תיק העבודות
 
