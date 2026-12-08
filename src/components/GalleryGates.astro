@@ -54,10 +54,8 @@ const gates = [
 </script>
 <style is:global>
 .gallery-gates .gate-link{display:block;text-decoration:none;color:inherit}
-.gallery-gates .card-visual{background:#171c18!important}
-.gallery-gates .card-visual::before,.gallery-gates .card-visual::after{z-index:1;pointer-events:none}
 .gallery-gates .card-no,.gallery-gates .card-label{z-index:4;pointer-events:none}
-.gallery-gates .card-emblem{overflow:hidden;border-radius:48% 48% 0 0;--gx:50%;--gy:50%}
+.gallery-gates .card-emblem{overflow:hidden;background:#171c18;border-radius:48% 48% 0 0;--gx:50%;--gy:50%}
 .gallery-gates .gate-preview{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .65s ease;mask-image:radial-gradient(circle at var(--gx) var(--gy),#000 0%,#000 32%,transparent 84%);pointer-events:none}
 .gallery-gates .gate-preview img{width:100%;height:100%;object-fit:cover}
 .gallery-gates .gate-link:hover .gate-preview,.gallery-gates .gate-link:focus-visible .gate-preview{opacity:1}
