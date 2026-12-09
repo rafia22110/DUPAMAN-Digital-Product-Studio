@@ -500,13 +500,47 @@
 .featured-art::before {
   position: absolute;
   inset: 22px;
+  z-index: 3;
   border: 1px solid rgba(215, 189, 138, 0.47);
   border-radius: 48% 48% 0 0;
   content: '';
+  pointer-events: none;
+}
+
+.featured-site-reflection {
+  position: absolute;
+  inset: 22px;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 48% 48% 0 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 48%, #000 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 48%, #000 38%, transparent 100%);
+}
+
+.featured-site-reflection img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  opacity: 0.26;
+  filter: sepia(0.22) contrast(1.08);
+  mix-blend-mode: luminosity;
+  transform: scale(1.01);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-art:hover .featured-site-reflection img,
+.featured-art:focus-visible .featured-site-reflection img {
+  opacity: 0.46;
+  transform: scale(1.04);
 }
 
 .sea-orbit {
   position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 700px;
   animation: sea-float 8s ease-in-out infinite;
@@ -521,6 +555,7 @@
 .art-index,
 .art-caption {
   position: absolute;
+  z-index: 4;
   color: #e5d4ae;
   font: 11px var(--mono);
   letter-spacing: 0.14em;
