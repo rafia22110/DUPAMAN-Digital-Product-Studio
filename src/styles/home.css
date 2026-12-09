@@ -520,22 +520,22 @@
 
 .featured-site-reflection img {
   width: 100%;
-  height: 100%;
+  height: 112%;
   object-fit: cover;
-  object-position: center 46%;
-  opacity: 0.26;
-  filter: sepia(0.22) contrast(1.08);
-  mix-blend-mode: luminosity;
-  transform: scale(1.01);
+  object-position: center top;
+  opacity: 0.48;
+  filter: brightness(1.32) contrast(1.08) sepia(0.16);
+  mix-blend-mode: screen;
+  transform: translateY(0) scale(1.01);
   transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .featured-art:hover .featured-site-reflection img,
 .featured-art:focus-visible .featured-site-reflection img {
-  opacity: 0.46;
-  transform: scale(1.04);
+  opacity: 0.78;
+  transform: translateY(-6%) scale(1.04);
 }
 
 .sea-orbit {
