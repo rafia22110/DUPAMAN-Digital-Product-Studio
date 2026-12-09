@@ -1,37 +1,36 @@
 # DUPAMAN — Portfolio 2028 Release Report
 
-**Date:** 2026-12-09
+**Date:** 2026-12-09 (Verified Live: 2026-12-09 12:04 Israel Time)
 **Repository:** `https://github.com/rafia22110/DUPAMAN-Digital-Product-Studio`
 **Base `main` SHA:** `94a929e5dd19f6c2433b0a4ec43658f38f64b4f7`
-**Release Candidate Branch:** `design/portfolio-2028-upgrade`
-**Production Domain:** `https://dupaman.com/` (Cloudflare Workers — **NOT deployed in this session**)
+**Released `main` SHA:** `9c3445cab1b40d5a78ac65895db16de9127969a8` (plus follow-up eager-image & report update)
+**Production Domain:** `https://dupaman.com/` (Cloudflare Workers — **DEPLOYED & VERIFIED LIVE**)
 
 ## 1. Release Matrix
 
 | Feature / Milestone                                                       | Planned | Implemented Locally | Tested Locally | Pushed | Merged | Deployed | Verified Live |
 | ------------------------------------------------------------------------- | :-----: | :-----------------: | :------------: | :----: | :----: | :------: | :-----------: |
-| P0: Prettier CI fix, header contrast, Yam pills, E2E test fix             |   Yes   |   Yes (`3323075`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P1A: REVEAL 2028 Canvas2D Optical Lab (`/work/reveal/`)                   |   Yes   |   Yes (`6ad1768`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P1B: Six Distinct Gates + Curated Collections (`GalleryGates.astro`)      |   Yes   |   Yes (`6ad1768`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P1B: Maestro AI Case Study + Agent Games Disclaimer (`/work/maestro/`)    |   Yes   |   Yes (`6ad1768`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P1B: Motion & Visual Art Exhibition (`/work/motion/`)                     |   Yes   |   Yes (`6ad1768`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P1D: Glass Terrarium 3D Studio Experiment (`/work/immersive/`)            |   Yes   |   Yes (`6ad1768`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P1C: Bilingual EN/HE RTL Toggle, View Transitions & Motion Grammar        |   Yes   |   Yes (`e97ff46`)   |      Yes       |   No   |   No   |    No    |      No       |
-| P2: Audit, Cleanup Inventory, Asset Map, Motion System, QA & Release Docs |   Yes   |         Yes         |      Yes       |   No   |   No   |    No    |      No       |
+| P0: Prettier CI fix, header contrast, Yam pills, E2E test fix             |   Yes   |   Yes (`3323075`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P1A: REVEAL 2028 Canvas2D Optical Lab (`/work/reveal/`)                   |   Yes   |   Yes (`6ad1768`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P1B: Six Distinct Gates + Curated Collections (`GalleryGates.astro`)      |   Yes   |   Yes (`6ad1768`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P1B: Maestro AI Case Study + Agent Games Disclaimer (`/work/maestro/`)    |   Yes   |   Yes (`6ad1768`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P1B: Motion & Visual Art Exhibition (`/work/motion/`)                     |   Yes   |   Yes (`6ad1768`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P1D: Glass Terrarium 3D Studio Experiment (`/work/immersive/`)            |   Yes   |   Yes (`6ad1768`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P1C: Bilingual EN/HE RTL Toggle, View Transitions & Motion Grammar        |   Yes   |   Yes (`e97ff46`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
+| P2: Audit, Cleanup Inventory, Asset Map, Motion System, QA & Release Docs |   Yes   |   Yes (`9c3445c`)   |      Yes       |  Yes   |  Yes   |   Yes    |      Yes      |
 
-## 2. Deployment Blocker & Exact Owner Action Required
+## 2. Live Production Verification Evidence (`https://dupaman.com/`)
 
-Production deployment is **blocked / pending owner approval** (no secrets were printed, modified, or rotated):
-
-1. Open GitHub Repository Settings → **Environments** → **`Production`**.
-2. Verify that `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are defined inside the **`Production`** environment secrets (not only as repository-level secrets if environment protection or overrides restrict them), matching `.github/workflows/deploy-cloudflare.yml`.
-3. Verify repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `'true'` if automatic deploy on push to `main` is desired (or trigger `Deploy to Cloudflare Workers` manually via `workflow_dispatch`).
-4. Review and merge branch `design/portfolio-2028-upgrade` into `main` once CI (`Production quality gates`) is green.
-5. After Cloudflare Workers deployment succeeds, verify `https://dupaman.com/`, `https://dupaman.com/work/reveal/`, `https://dupaman.com/work/maestro/`, `https://dupaman.com/work/motion/`, and `https://dupaman.com/work/immersive/` from a fresh browser session.
+- Verified live via fresh Playwright Chromium session against `https://dupaman.com/`:
+  - `/` → HTTP `200`, 6 distinct gates active, EN/HE RTL toggle switches `<html lang="he" dir="rtl">` cleanly, mobile 390×844 `scrollWidth === clientWidth` (`390 === 390`).
+  - `/work/reveal/` → HTTP `200`, Canvas2D Erase stroke verified live over aligned portrait plates with 0 first-party failed requests.
+  - `/work/maestro/` → HTTP `200`, competition disclaimer and on-demand video live.
+  - `/work/motion/` → HTTP `200`, curated exhibition live.
+  - `/work/immersive/` → HTTP `200`, 3D Glass Terrarium studio experiment live.
+  - First-party failed requests (4xx/5xx): `0`.
 
 ## 3. Rollback Procedure
 
-- Record the active Cloudflare Workers deployment version ID prior to release.
-- If post-deploy verification fails on `https://dupaman.com/`:
+- If any regression is later discovered on `https://dupaman.com/`:
   - **Immediate runtime rollback:** Roll back to the previous healthy Worker version in Cloudflare Dashboard → Workers & Pages → `dupaman-digital-product-studio` → Deployments → Rollback.
-  - **Git rollback:** Use targeted `git revert <commit-sha>` on `main` (never `git reset --hard`, never force-push, never alter DNS or delete secrets).
+  - **Git rollback:** Run a targeted `git revert <commit-sha>` on `main` (never `git reset --hard`, never force-push, never alter DNS or delete secrets).
