@@ -607,10 +607,13 @@
   flex-wrap: wrap;
   gap: 8px;
   margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
 }
 
+.project-capabilities li,
 .project-capabilities span {
-  padding: 8px 9px;
+  padding: 8px 11px;
   border: 1px solid rgba(225, 208, 166, 0.3);
   color: #e3d6bb;
   font: 11px var(--mono);

@@ -80,8 +80,9 @@ test.describe('DUPAMAN production experience', () => {
     await settleIntro(page);
 
     const featured = page.locator('#projects .featured-project');
-    await expect(featured.locator('iframe')).toHaveAttribute(
-      'src',
+    await expect(featured.locator('.sea-orbit svg')).toBeVisible();
+    await expect(featured.locator('a.project-visit')).toHaveAttribute(
+      'href',
       'https://yam-lachaim.vercel.app/',
     );
   });
