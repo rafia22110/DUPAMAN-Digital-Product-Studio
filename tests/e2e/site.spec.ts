@@ -155,6 +155,7 @@ test.describe('DUPAMAN production experience', () => {
       'aria-pressed',
       'true',
     );
+    await canvas.focus();
     await page.keyboard.press('Space');
     await expect(status).toContainText(/Painted/i);
 

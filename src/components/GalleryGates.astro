@@ -154,14 +154,14 @@ const gates = [
                     class="scene-art lab-color"
                     src="/visuals/reveal/portrait-color.webp"
                     alt=""
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <img
                     class="scene-art lab-matte"
                     src="/visuals/reveal/portrait-matte.webp"
                     alt=""
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <div class="lab-eye-glint" />
@@ -659,6 +659,19 @@ const gates = [
 
   .gallery-gates .lab-matte {
     opacity: 1;
+    filter: brightness(1.22) contrast(1.06);
+    mask-image: radial-gradient(
+      ellipse 44% 16% at 50% 34%,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.88) 60%,
+      #000 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 44% 16% at 50% 34%,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.88) 60%,
+      #000 100%
+    );
     transition: opacity 0.45s ease;
   }
 
@@ -717,7 +730,7 @@ const gates = [
   .collection-kicker {
     font: 11px var(--mono);
     letter-spacing: 0.1em;
-    color: #5e6d61;
+    color: #3d4c41;
     margin: 0 0 10px;
   }
 
