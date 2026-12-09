@@ -10,13 +10,13 @@ const year = new Date().getFullYear();
     <Image src={logo} width={96} height={96} densities={[1, 2]} alt="" class="brand-image" />
     <span>DUPAMAN<sup>®</sup></span>
   </a>
-  <p>INDEPENDENT IN SPIRIT · INTERNATIONAL IN OUTLOOK</p>
+  <p data-i18n="footer.tagline">INDEPENDENT IN SPIRIT · INTERNATIONAL IN OUTLOOK</p>
   <div class="footer-links">
     <a href="https://github.com/rafia22110" target="_blank" rel="noreferrer">GitHub ↗</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/quote/">Work order</a>
-    <a href="/login">Client access</a>
+    <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+    <a href="/quote/" data-i18n="footer.quote">Work order</a>
+    <a href="/login" data-i18n="footer.login">Client access</a>
   </div>
   <span>© {year} DUPAMAN</span>
-  <a class="back-to-top" href="#main-content">BACK TO THE TOP ↑</a>
+  <a class="back-to-top" href="#main-content" data-i18n="footer.top">BACK TO THE TOP ↑</a>
 </footer>

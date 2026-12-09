@@ -75,7 +75,7 @@ function drawCover(
 export function initRevealLab(root: HTMLElement): () => void {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-reveal-canvas]');
   const stageWrap = root.querySelector<HTMLElement>('[data-reveal-stage]');
-  const pairSelect = root.querySelector<HTMLSelectElement>('[data-reveal-pair]');
+  const pairSelect = root.querySelector('[data-reveal-pair]') as HTMLSelectElement | null;
   const sizeInput = root.querySelector<HTMLInputElement>('[data-reveal-size]');
   const sizeOutput = root.querySelector<HTMLElement>('[data-reveal-size-value]');
   const modeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-reveal-mode]'));

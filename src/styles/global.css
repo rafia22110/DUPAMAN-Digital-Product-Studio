@@ -1,3 +1,7 @@
+@view-transition {
+  navigation: auto;
+}
+
 :root {
   --paper: #f1eadb;
   --paper-deep: #e5dfce;
@@ -11,8 +15,12 @@
   --line: rgba(37, 57, 44, 0.22);
   --glass: rgba(241, 234, 219, 0.09);
   --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Manrope', Arial, sans-serif;
+  --sans: 'Manrope', 'Segoe UI', Arial, sans-serif;
   --mono: 'DM Mono', monospace;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 200ms;
+  --dur-hover: 340ms;
+  --dur-reveal: 720ms;
   --page-x: clamp(1.25rem, 6vw, 6rem);
   --header-height: 88px;
   color-scheme: light;
@@ -229,6 +237,38 @@ body[data-page='default'] .site-header {
   transform-origin: left;
 }
 
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid rgba(228, 201, 142, 0.55);
+  background: rgba(16, 40, 32, 0.35);
+  color: var(--paper);
+  cursor: pointer;
+  font: 11px var(--mono);
+  letter-spacing: 0.08em;
+  transition:
+    background var(--dur-micro) ease,
+    color var(--dur-micro) ease,
+    border-color var(--dur-micro) ease;
+}
+
+.lang-toggle:hover,
+.lang-toggle[aria-pressed='true'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
 .header-cta {
   padding: 12px 0;
   border-bottom: 1px solid var(--gold);
@@ -391,6 +431,22 @@ body[data-page='default'] .site-header {
   letter-spacing: 0.1em;
   text-decoration: none;
   text-transform: uppercase;
+  transition: border-color var(--dur-micro) ease;
+}
+
+.text-link span,
+.underlink span,
+.project-visit b {
+  transition: transform var(--dur-micro) var(--ease-soft);
+}
+
+.text-link:hover span,
+.text-link:focus-visible span,
+.underlink:hover span,
+.underlink:focus-visible span,
+.project-visit:hover b,
+.project-visit:focus-visible b {
+  transform: translateX(4px);
 }
 
 .button {
@@ -735,10 +791,20 @@ body[data-page='default'] .site-header {
   }
 
   .site-header {
-    grid-template-columns: 1fr auto;
-    gap: 10px 16px;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px 12px;
     padding-top: 12px;
     padding-bottom: 12px;
+  }
+
+  .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .lang-toggle {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .brand {
@@ -767,7 +833,7 @@ body[data-page='default'] .site-header {
 
   .js .menu-toggle {
     display: block;
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
   }
 
@@ -884,4 +950,35 @@ body[data-page='default'] .site-header {
 .legal-hero .eyebrow,
 .dopamint-page .eyebrow {
   color: var(--gold-light);
+}
+
+/* Hebrew RTL typographic & directional adaptation */
+[dir='rtl'] body {
+  font-family: 'Heebo', 'Assistant', 'Segoe UI', Arial, sans-serif;
+}
+
+[dir='rtl'] .eyebrow,
+[dir='rtl'] .section-meta,
+[dir='rtl'] .site-header nav a,
+[dir='rtl'] .header-cta,
+[dir='rtl'] .footer-links a,
+[dir='rtl'] .text-link,
+[dir='rtl'] .button,
+[dir='rtl'] .underlink,
+[dir='rtl'] .collection-kicker,
+[dir='rtl'] .card-label,
+[dir='rtl'] .display-title,
+[dir='rtl'] .hero h1 {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[dir='rtl'] .progress span {
+  transform-origin: right;
+}
+
+[dir='rtl'] .text-link:hover span,
+[dir='rtl'] .underlink:hover span,
+[dir='rtl'] .project-visit:hover b {
+  transform: translateX(-4px);
 }

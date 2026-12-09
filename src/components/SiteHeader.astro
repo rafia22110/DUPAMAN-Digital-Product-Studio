@@ -21,13 +21,24 @@ import logo from '../assets/brand/dupaman-logo-v2.jpg';
   </button>
 
   <nav id="primary-navigation" aria-label="Primary" data-navigation>
-    <a href="/#studio">Vision</a>
-    <a href="/#work">Disciplines</a>
-    <a href="/#projects">Projects</a>
-    <a href="/#atelier">Atelier</a>
-    <a href="/#about">Rafael</a>
-    <a href="/account">Template library</a>
+    <a href="/#studio" data-i18n="nav.vision">Vision</a>
+    <a href="/#work" data-i18n="nav.disciplines">Disciplines</a>
+    <a href="/#projects" data-i18n="nav.projects">Projects</a>
+    <a href="/#atelier" data-i18n="nav.atelier">Atelier</a>
+    <a href="/#about" data-i18n="nav.rafael">Rafael</a>
+    <a href="/account" data-i18n="nav.templates">Template library</a>
   </nav>
 
-  <a class="header-cta" href="/#contact">Commission a project <b>↗</b></a>
+  <div class="header-actions">
+    <button
+      type="button"
+      class="lang-toggle"
+      data-lang-toggle
+      aria-pressed="false"
+      aria-label="החלפת שפה לעברית"
+    >
+      עב
+    </button>
+    <a class="header-cta" href="/#contact" data-i18n="nav.cta">Commission a project <b>↗</b></a>
+  </div>
 </header>

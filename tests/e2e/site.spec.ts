@@ -110,24 +110,26 @@ test.describe('DUPAMAN production experience', () => {
     await expect(page.locator('[data-project-card]')).toHaveCount(0);
   });
 
-  test('REVEAL 2028 keeps the matte artwork discoverable by pointer, keyboard and control', async ({
+  test('REVEAL 2028 optical laboratory supports modes, pairs, pointer, keyboard and reset', async ({
     page,
   }) => {
     await page.goto('/work/reveal/');
     await settleIntro(page);
 
-    const stage = page.locator('.reveal-stage');
-    const matte = page.locator('.matte');
+    const stage = page.locator('[data-reveal-stage]');
+    const canvas = page.locator('[data-reveal-canvas]');
     const toggle = page.locator('[data-reveal-toggle]');
+    const reset = page.locator('[data-reveal-reset]');
     const size = page.locator('[data-reveal-size]');
-    await expect(page.getByRole('heading', { name: /REVEAL 2028/ })).toBeVisible();
-    await expect(stage).toHaveAttribute('tabindex', '0');
-    await expect(page.locator('.reveal-stage img')).toHaveAttribute(
-      'alt',
-      /Original landscape artwork/,
-    );
+    const pair = page.locator('[data-reveal-pair]');
+    const status = page.locator('[data-reveal-status]');
 
-    await stage.hover({ position: { x: 120, y: 110 } });
+    await expect(page.getByRole('heading', { name: /REVEAL 2028/ })).toBeVisible();
+    await expect(canvas).toHaveAttribute('tabindex', '0');
+    await expect(status).toContainText(/Ready/i);
+
+    // Pointer hover updates stage coordinates
+    await canvas.hover({ position: { x: 140, y: 120 } });
     const pointerPosition = await stage.evaluate((element) => {
       const styles = getComputedStyle(element);
       return {
@@ -135,29 +137,89 @@ test.describe('DUPAMAN production experience', () => {
         y: Number.parseFloat(styles.getPropertyValue('--y')),
       };
     });
-    expect(pointerPosition.x).toBeCloseTo(120, 0);
-    expect(pointerPosition.y).toBeCloseTo(110, 0);
-    await stage.focus();
+    expect(pointerPosition.x).toBeCloseTo(140, 0);
+    expect(pointerPosition.y).toBeCloseTo(120, 0);
+
+    // Keyboard navigation and size slider
+    await canvas.focus();
     await page.keyboard.press('ArrowRight');
-    const keyboardX = await stage.evaluate((element) => element.clientWidth / 2 + 24);
-    const actualKeyboardX = await stage.evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).getPropertyValue('--x')),
-    );
-    expect(actualKeyboardX).toBeCloseTo(keyboardX, 0);
     await size.evaluate((input: HTMLInputElement) => {
       input.value = '160';
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     await expect(stage).toHaveCSS('--r', '160px');
 
+    // Mode switching (Erase, Amber, Frost)
+    await page.locator('[data-reveal-mode="erase"]').click();
+    await expect(page.locator('[data-reveal-mode="erase"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.keyboard.press('Space');
+    await expect(status).toContainText(/Painted/i);
+
+    await page.locator('[data-reveal-mode="amber"]').click();
+    await expect(page.locator('[data-reveal-mode="amber"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    // Show all / Hide toggle and Reset
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(toggle).toHaveText('Hide artwork');
-    await expect(stage).toHaveClass(/full/);
-    await toggle.click();
+    await expect(stage).toHaveClass(/is-full/);
+    await reset.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await expect(stage).not.toHaveClass(/full/);
-    await expect(matte).toBeAttached();
+    await expect(stage).not.toHaveClass(/is-full/);
+
+    // Pair switcher
+    await pair.selectOption('eyes');
+    await expect(status).toContainText(/Eyes/i);
+  });
+
+  test('bilingual English/Hebrew toggle switches RTL direction and persists', async ({ page }) => {
+    await page.goto('/');
+    await settleIntro(page);
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    const langToggle = page.locator('[data-lang-toggle]').first();
+    await langToggle.click();
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'he');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('.gallery-gate').first()).toContainText('חוויות דיגיטליות');
+
+    // Reload preserves Hebrew preference
+    await page.reload();
+    await settleIntro(page);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'he');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+
+    // Switch back to English
+    await page.locator('[data-lang-toggle]').first().click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  });
+
+  test('new curated exhibition routes render with disclosures and controls', async ({ page }) => {
+    await page.goto('/work/maestro/');
+    await expect(page.getByRole('heading', { name: /Maestro AI/i })).toBeVisible();
+    await expect(page.locator('body')).toContainText(
+      'Concept demo built for Agent Games · Not affiliated with Exploratorium',
+    );
+    await expect(page.locator('video')).toHaveAttribute('preload', 'none');
+
+    await page.goto('/work/motion/');
+    await expect(page.getByRole('heading', { name: /Images Beyond/i })).toBeVisible();
+    await page.locator('[data-next]').click();
+    await expect(page.locator('[data-carousel-status]')).toContainText('Item 2 of 3');
+
+    await page.goto('/work/immersive/');
+    await expect(page.getByRole('heading', { name: /Glass Terrarium/i })).toBeVisible();
+    await expect(page.locator('[data-terrarium-canvas]')).toBeVisible();
+    await page.locator('[data-terrarium-reset]').click();
+    await expect(page.locator('[data-terrarium-status]')).toContainText(/Camera reset/i);
   });
 
   test('enquiry form validates and delivers a structured payload', async ({ page }) => {

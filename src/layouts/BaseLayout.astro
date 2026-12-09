@@ -105,6 +105,11 @@ const structuredData = {
         ) {
           document.documentElement.classList.add('loader-active');
         }
+        const savedLang = localStorage.getItem('dupaman-lang');
+        if (savedLang === 'he') {
+          document.documentElement.lang = 'he';
+          document.documentElement.dir = 'rtl';
+        }
       } catch {}
     </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -119,14 +124,22 @@ const structuredData = {
     </main>
     <SiteFooter />
     <script>
+      import { initI18n } from '../scripts/i18n';
       import { initWaveLoader } from '../scripts/loader';
       import { initNavigation } from '../scripts/navigation';
 
       initWaveLoader();
       let cleanupNavigation = initNavigation();
-      window.addEventListener('pagehide', () => cleanupNavigation());
+      let cleanupI18n = initI18n();
+      window.addEventListener('pagehide', () => {
+        cleanupNavigation();
+        cleanupI18n();
+      });
       window.addEventListener('pageshow', (event) => {
-        if (event.persisted) cleanupNavigation = initNavigation();
+        if (event.persisted) {
+          cleanupNavigation = initNavigation();
+          cleanupI18n = initI18n();
+        }
       });
     </script>
   </body>
