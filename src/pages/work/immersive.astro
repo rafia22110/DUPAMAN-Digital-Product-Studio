@@ -1,0 +1,236 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Immersive Worlds — Glass Terrarium Studio Experiment | DUPAMAN"
+  description="Small worlds, endless discovery. A compact, interactive 3D-projected miniature atelier terrarium built as a DUPAMAN studio experiment."
+  page="work"
+  bodyClass="case-dark-page"
+  type="article"
+>
+  <article class="immersive-shell" data-terrarium-root>
+    <header class="immersive-header">
+      <a class="back-link" href="/#collection-immersive">← THE GALLERY</a>
+      <p class="eyebrow">IMMERSIVE WORLDS / STUDIO EXPERIMENT · 2028</p>
+      <h1>Glass <em>Terrarium.</em></h1>
+      <p class="immersive-lead">
+        Small worlds, endless discovery. Drag inside the bell jar or use arrow keys to orbit this
+        compact procedural miniature atelier and its luminous brass loop.
+      </p>
+    </header>
+
+    <section class="terrarium-panel" aria-label="Interactive 3D miniature terrarium study">
+      <div class="terrarium-toolbar">
+        <span class="exp-badge">STUDIO EXPERIMENT · PROCEDURAL 3D PROJECTION</span>
+        <div class="terrarium-actions">
+          <button type="button" class="ctrl-btn" data-terrarium-pause aria-pressed="false">
+            Pause orbit
+          </button>
+          <button type="button" class="ctrl-btn" data-terrarium-reset>Reset camera</button>
+        </div>
+      </div>
+
+      <div class="terrarium-stage">
+        <canvas
+          data-terrarium-canvas
+          tabindex="0"
+          aria-label="Interactive 3D miniature glass terrarium. Drag or press arrow keys to orbit the camera."
+        ></canvas>
+      </div>
+
+      <div class="terrarium-foot">
+        <p role="status" aria-live="polite" data-terrarium-status>
+          Drag or use Arrow keys to orbit camera. Reduced motion pauses automatic orbit by default.
+        </p>
+      </div>
+    </section>
+
+    <section class="immersive-notes">
+      <div>
+        <p class="notes-kicker">WHY A COMPACT STUDY</p>
+        <h2>Real geometry, zero bloat.</h2>
+      </div>
+      <div>
+        <p>
+          Inspired by macro architectural dioramas and miniature glass-case worlds, this studio
+          experiment runs on a lightweight custom 3D projection loop that loads only on this route,
+          pauses automatically when hidden, and honors reduced-motion preferences without shipping
+          megabytes of unused 3D runtime to the homepage.
+        </p>
+        <div class="immersive-links">
+          <a class="text-link" href="/work/reveal/">Explore REVEAL 2028 Lab ↗</a>
+          <a class="text-link" href="/work/maestro/">Maestro AI Concept ↗</a>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import { initImmersiveTerrarium } from '../../scripts/immersive-terrarium';
+
+    const root = document.querySelector<HTMLElement>('[data-terrarium-root]');
+    const cleanup = root ? initImmersiveTerrarium(root) : () => {};
+    window.addEventListener('pagehide', () => cleanup());
+  </script>
+</BaseLayout>
+
+<style>
+  :global(body.case-dark-page) {
+    background: #101112;
+    color: #eee9df;
+  }
+
+  .immersive-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px var(--page-x) 104px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(185, 152, 101, 0.5);
+    color: #d4b582;
+    font: 11px var(--mono);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+  }
+
+  .immersive-header .eyebrow {
+    margin: 34px 0 14px;
+    color: #8ebaa5;
+  }
+
+  .immersive-header h1 {
+    margin: 0 0 18px;
+    font: 500 clamp(52px, 9vw, 112px) / 0.88 var(--serif);
+    letter-spacing: -0.04em;
+  }
+
+  .immersive-header h1 em {
+    color: #9dc8b2;
+    font-weight: 400;
+  }
+
+  .immersive-lead {
+    max-width: 640px;
+    margin: 0 0 36px;
+    color: #bdb8ae;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .terrarium-panel {
+    padding: clamp(16px, 3vw, 26px);
+    border: 1px solid rgba(142, 186, 165, 0.34);
+    background: #141716;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+  }
+
+  .terrarium-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .exp-badge {
+    padding: 5px 10px;
+    border: 1px solid rgba(157, 200, 178, 0.45);
+    color: #b7dcc8;
+    font: 10px var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  .terrarium-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .ctrl-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid rgba(185, 152, 101, 0.45);
+    background: #1b1e1d;
+    color: #eee9df;
+    cursor: pointer;
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ctrl-btn[aria-pressed='true'] {
+    background: #d4b582;
+    color: #101112;
+  }
+
+  .terrarium-stage {
+    overflow: hidden;
+    border: 1px solid rgba(185, 152, 101, 0.34);
+    background: #0a0d0c;
+  }
+
+  .terrarium-stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .terrarium-stage canvas:active {
+    cursor: grabbing;
+  }
+
+  .terrarium-foot p {
+    margin: 14px 0 0;
+    color: #a9a6a0;
+    font: 11px var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .immersive-notes {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(185, 152, 101, 0.22);
+  }
+
+  .notes-kicker {
+    margin: 0 0 10px;
+    color: #b99865;
+    font: 11px var(--mono);
+    letter-spacing: 0.14em;
+  }
+
+  .immersive-notes h2 {
+    margin: 0;
+    font: 500 clamp(34px, 4.5vw, 52px) / 0.98 var(--serif);
+  }
+
+  .immersive-notes p {
+    margin: 0 0 18px;
+    color: #bab6ae;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .immersive-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  @media (max-width: 760px) {
+    .immersive-notes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

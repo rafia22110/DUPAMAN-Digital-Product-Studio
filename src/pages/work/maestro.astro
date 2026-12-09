@@ -1,0 +1,237 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Maestro AI — AI Products Concept Demo | DUPAMAN"
+  description="An AI event-planning concept that turns conversation into an event brief. Concept demo built for Agent Games · Not affiliated with Exploratorium."
+  image="/visuals/ai/maestro-disclaimer.png"
+  page="work"
+  bodyClass="case-dark-page"
+  type="article"
+>
+  <article class="case-shell">
+    <header class="case-header">
+      <a class="back-link" href="/#collection-ai-products" data-i18n="case.back">← THE GALLERY</a>
+      <p class="eyebrow" data-i18n="maestro.kicker">AI PRODUCTS / CONCEPT DEMO · AGENT GAMES</p>
+      <h1>Maestro <em>AI.</em></h1>
+      <p class="case-lead" data-i18n="maestro.lead">
+        An AI event-planning concept that turns conversation into an event brief.
+      </p>
+      <div class="disclaimer-banner" role="note" aria-label="Competition disclosure">
+        <span class="badge">CONCEPT DEMO</span>
+        <p>Concept demo built for Agent Games · Not affiliated with Exploratorium</p>
+      </div>
+    </header>
+
+    <section class="media-stage" aria-label="Maestro AI 45-second competition demonstration">
+      <div class="stage-frame">
+        <video
+          controls
+          preload="none"
+          muted
+          playsinline
+          poster="/visuals/ai/maestro-disclaimer.png"
+          width="1280"
+          height="720"
+          aria-label="Maestro AI 45-second concept walkthrough video"
+        >
+          <source src="/visuals/ai/maestro-45s.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+      <p class="media-caption" data-i18n="maestro.caption">
+        45-second recorded walkthrough · Muted by default, loads on explicit playback · Concept demo
+        built for Agent Games · Not affiliated with Exploratorium.
+      </p>
+    </section>
+
+    <section class="case-grid" aria-label="Maestro AI design rationale">
+      <div class="case-card">
+        <p class="card-kicker">01 / PURPOSE &amp; PROBLEM</p>
+        <h2>From open conversation to structured operations.</h2>
+        <p>
+          Event organizers juggle venue constraints, guest counts, timing and catering across
+          scattered threads. Maestro AI explores how a conversational concierge can translate
+          natural dialogue into a clear, actionable event brief without hiding human approval.
+        </p>
+      </div>
+
+      <div class="case-card">
+        <p class="card-kicker">02 / INTERFACE DIRECTION</p>
+        <h2>Restrained optical clarity over noisy dashboards.</h2>
+        <p>
+          Instead of speculative telemetry or synthetic metrics, the interface prioritizes readable
+          state transitions, transparent disclaimer framing, and direct handoff from dialogue into
+          an editable brief.
+        </p>
+      </div>
+
+      <div class="case-card">
+        <p class="card-kicker">03 / STATUS &amp; PROVENANCE</p>
+        <h2>Competition concept, disclosed honestly.</h2>
+        <p>
+          Maestro AI is presented as a recorded competition concept demo built for Agent Games and
+          is not affiliated with Exploratorium. External live demo availability is maintained
+          separately from this static portfolio.
+        </p>
+        <div class="case-actions">
+          <a
+            class="button"
+            href="https://bayfront-events-os.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit concept site <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="/work/reveal/">
+            Next: REVEAL 2028 Lab <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  :global(body.case-dark-page) {
+    background: #101112;
+    color: #eee9df;
+  }
+
+  .case-shell {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 64px var(--page-x) 104px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(185, 152, 101, 0.5);
+    color: #d4b582;
+    font: 11px var(--mono);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+  }
+
+  .case-header .eyebrow {
+    margin: 34px 0 14px;
+    color: #b79de8;
+  }
+
+  .case-header h1 {
+    margin: 0 0 18px;
+    font: 500 clamp(54px, 9vw, 116px) / 0.88 var(--serif);
+    letter-spacing: -0.04em;
+  }
+
+  .case-header h1 em {
+    color: #c8b2f2;
+    font-weight: 400;
+  }
+
+  .case-lead {
+    max-width: 640px;
+    margin: 0 0 26px;
+    color: #c2beb6;
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.6;
+  }
+
+  .disclaimer-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    padding: 14px 18px;
+    border: 1px solid rgba(183, 157, 232, 0.42);
+    background: rgba(154, 122, 224, 0.09);
+    margin-bottom: 36px;
+  }
+
+  .disclaimer-banner .badge {
+    padding: 4px 9px;
+    border: 1px solid rgba(200, 178, 242, 0.55);
+    color: #e4d8ff;
+    font: 10px var(--mono);
+    letter-spacing: 0.12em;
+  }
+
+  .disclaimer-banner p {
+    margin: 0;
+    color: #e9e4f5;
+    font-size: 13px;
+  }
+
+  .stage-frame {
+    overflow: hidden;
+    border: 1px solid rgba(183, 157, 232, 0.36);
+    background: #08080a;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+  }
+
+  .stage-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #08080a;
+  }
+
+  .media-caption {
+    margin: 14px 0 0;
+    color: #9e9b94;
+    font: 11px/1.6 var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .case-card {
+    padding: 26px;
+    border: 1px solid rgba(185, 152, 101, 0.24);
+    background: #161719;
+  }
+
+  .card-kicker {
+    margin: 0 0 12px;
+    color: #b99865;
+    font: 11px var(--mono);
+    letter-spacing: 0.12em;
+  }
+
+  .case-card h2 {
+    margin: 0 0 12px;
+    font: 500 26px/1.15 var(--serif);
+    color: #eee9df;
+  }
+
+  .case-card p {
+    margin: 0;
+    color: #bab6ae;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    margin-top: 22px;
+  }
+
+  @media (max-width: 900px) {
+    .case-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

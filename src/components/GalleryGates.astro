@@ -1,45 +1,55 @@
 ---
 import { Image } from 'astro:assets';
 import brandCover from '../assets/dopamint/originals/01-atelier-reserve.jpg';
+
 const gates = [
   {
     id: 'experiences',
     name: 'Digital Experiences',
     description: 'Websites that invite you inside.',
-    glyph: '❧',
-    cover: '/visuals/ornate-glass-atelier.svg',
+    accent: 'champagne',
+    href: '#collection-experiences',
+    directHref: '#projects',
   },
   {
     id: 'ai-products',
     name: 'AI Products',
-    description: 'Interfaces for intelligent products.',
-    glyph: '✳',
-    cover: '/visuals/oculoflow-preview.svg',
+    description: 'Intelligence, made tangible.',
+    accent: 'violet',
+    href: '#collection-ai-products',
+    directHref: '/work/maestro/',
   },
   {
     id: 'brand-worlds',
     name: 'Brand Worlds',
-    description: 'Identities, packaging and campaigns.',
-    glyph: '✿',
+    description: 'Identity you can feel.',
+    accent: 'amber',
+    href: '#collection-brand-worlds',
+    directHref: '/projects/dopamint/',
   },
   {
     id: 'motion',
     name: 'Motion & Visual Art',
-    description: 'Moving images and visual storytelling.',
-    glyph: '✺',
+    description: 'Images that move beyond the frame.',
+    accent: 'iridescent',
+    href: '#collection-motion',
+    directHref: '/work/motion/',
   },
   {
     id: 'immersive',
     name: 'Immersive Worlds',
-    description: 'Spatial art, games and miniature worlds.',
-    glyph: '◇',
+    description: 'Small worlds, endless discovery.',
+    accent: 'copper',
+    href: '#collection-immersive',
+    directHref: '/work/immersive/',
   },
   {
     id: 'lab',
     name: 'Experimental Lab',
-    description: 'New ways to experience the digital world.',
-    glyph: '◎',
-    cover: '/visuals/reveal-original-landscape.svg',
+    description: 'Discover what lies beneath.',
+    accent: 'pigment',
+    href: '#collection-lab',
+    directHref: '/work/reveal/',
   },
 ];
 ---
@@ -47,78 +57,125 @@ const gates = [
 <div class="gallery-gates work-grid">
   {
     gates.map((gate, i) => (
-      <article class="work-card gallery-gate">
-        <a class="gate-link" href={'#collection-' + gate.id} aria-label={'Explore ' + gate.name}>
+      <article class="work-card gallery-gate" data-gate={gate.id}>
+        <a
+          class="gate-link"
+          href={gate.href}
+          aria-label={`Explore ${gate.name}`}
+          data-gate-interactive
+        >
           <div class="card-visual">
             <span class="card-no">{String(i + 1).padStart(2, '0')} / 06</span>
-            <div class="card-emblem">
-              <div class="gate-preview" aria-hidden="true">
-                {gate.cover && <img src={gate.cover} alt="" loading="lazy" decoding="async" />}
-                {gate.id === 'brand-worlds' && (
-                  <Image src={brandCover} alt="" width={640} format="webp" loading="lazy" />
-                )}
-                {gate.id === 'motion' && (
-                  <div class="motion-study">
-                    <i />
-                    <i />
-                    <i />
+            <div class="card-emblem" data-gate-emblem={gate.id}>
+              {gate.id === 'experiences' && (
+                <div class="gate-scene scene-experiences" aria-hidden="true">
+                  <img
+                    class="scene-art"
+                    src="/visuals/ornate-glass-atelier.svg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="glass-corridor" />
+                  <div class="glass-sheen" />
+                </div>
+              )}
+
+              {gate.id === 'ai-products' && (
+                <div class="gate-scene scene-ai" aria-hidden="true">
+                  <img
+                    class="scene-art"
+                    src="/visuals/ai/maestro-disclaimer.png"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="ai-veil" />
+                  <div class="ai-scan-band" />
+                </div>
+              )}
+
+              {gate.id === 'brand-worlds' && (
+                <div class="gate-scene scene-brand" aria-hidden="true">
+                  <Image
+                    class="scene-art"
+                    src={brandCover}
+                    alt=""
+                    width={640}
+                    format="webp"
+                    loading="lazy"
+                  />
+                  <div class="amber-spotlight" />
+                </div>
+              )}
+
+              {gate.id === 'motion' && (
+                <div class="gate-scene scene-motion" aria-hidden="true">
+                  <img
+                    class="scene-art motion-plate-a"
+                    src="/visuals/motion/closed-book.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    class="scene-art motion-plate-b"
+                    src="/visuals/motion/open-book.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="motion-iridescence" />
+                </div>
+              )}
+
+              {gate.id === 'immersive' && (
+                <div class="gate-scene scene-immersive" aria-hidden="true">
+                  <div class="diorama-sky" />
+                  <div class="diorama-plane plane-back">
+                    <span class="tower t1" />
+                    <span class="tower t2" />
+                    <span class="tower t3" />
                   </div>
-                )}
-                {gate.id === 'immersive' && (
-                  <div class="mini-world">
-                    <svg viewBox="0 0 320 240" aria-hidden="true">
-                      <path d="M160 35 300 110 160 190 20 110Z" fill="#405f51" stroke="#a99b75" />
-                      <path d="M20 110 160 190 160 210 20 130Z" fill="#152e2a" />
-                      <path d="M160 190 300 110 300 130 160 210Z" fill="#254a40" />
-                      {Array.from({ length: 18 }, (_, j) => {
-                        const x = 64 + (j % 6) * 33 + (Math.floor(j / 6) % 2) * 8,
-                          y = 76 + Math.floor(j / 6) * 28 + (j % 6) * 5,
-                          h = 12 + ((j * 19) % 53);
-                        return (
-                          <g transform={'translate(' + x + ' ' + (y - h) + ')'}>
-                            <path
-                              d={'M0 9 13 2 26 9 13 17Z'}
-                              fill={j % 3 === 0 ? '#d9b57b' : '#b7c8ab'}
-                            />
-                            <path
-                              d={'M0 9 13 17 13 ' + (17 + h) + ' 0 ' + (9 + h) + 'Z'}
-                              fill="#446c65"
-                            />
-                            <path
-                              d={'M13 17 26 9 26 ' + (9 + h) + ' 13 ' + (17 + h) + 'Z'}
-                              fill={j % 3 === 0 ? '#957c54' : '#789a87'}
-                            />
-                          </g>
-                        );
-                      })}
-                      <path
-                        d="M65 137 160 187 251 135"
-                        stroke="#ebc780"
-                        stroke-width="2"
-                        fill="none"
-                        stroke-dasharray="5 7"
-                        class="mini-path"
-                      />
-                      <circle cx="160" cy="190" r="3" fill="#ffe6ac" class="mini-light" />
-                    </svg>
-                    <span>STUDIO VISUAL STUDY</span>
+                  <div class="diorama-plane plane-mid">
+                    <span class="tower t4" />
+                    <span class="tower t5" />
                   </div>
-                )}
-              </div>
-              <>
-                <span class="gate-glyph">{gate.glyph}</span>
-                <i />
-                <b />
-              </>
+                  <div class="diorama-rail">
+                    <span class="rail-beacon" />
+                  </div>
+                  <div class="diorama-glass" />
+                </div>
+              )}
+
+              {gate.id === 'lab' && (
+                <div class="gate-scene scene-lab" aria-hidden="true">
+                  <img
+                    class="scene-art lab-color"
+                    src="/visuals/reveal/portrait-color.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    class="scene-art lab-matte"
+                    src="/visuals/reveal/portrait-matte.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="lab-eye-glint" />
+                </div>
+              )}
             </div>
-            <span class="card-label">EXPLORE ↗</span>
+            <span class="card-label" data-i18n="gates.explore">
+              EXPLORE ↗
+            </span>
           </div>
           <div class="card-copy">
             <div>
-              <>
-                <h3>{gate.name}</h3>
-                <p>{gate.description}</p>
-              </>
+              <h3 data-i18n={`gates.${gate.id}.name`}>{gate.name}</h3>
+              <p data-i18n={`gates.${gate.id}.subtitle`}>{gate.description}</p>
             </div>
           </div>
         </a>
@@ -126,186 +183,602 @@ const gates = [
     ))
   }
 </div>
+
 <div class="collections" aria-label="Selected collections">
-  {
-    gates.map((gate) => (
-      <section class="collection" id={'collection-' + gate.id}>
-        <p class="collection-kicker">SELECTED WORKS / {gate.name}</p>
-        {gate.id === 'experiences' ? (
-          <a href="#projects">Yam LaChaim — flagship project ↗</a>
-        ) : gate.id === 'brand-worlds' ? (
-          <a href="/projects/dopamint/">DOPAMINT — original identity collection ↗</a>
-        ) : gate.id === 'lab' ? (
-          <a href="/work/reveal/">REVEAL — interaction study ↗</a>
-        ) : (
-          <p class="collection-empty">
-            Collection in preparation. New work will appear here once selected and reviewed.
-          </p>
-        )}
-      </section>
-    ))
-  }
+  <section class="collection" id="collection-experiences">
+    <p class="collection-kicker" data-i18n="collections.experiences.kicker">
+      01 · DIGITAL EXPERIENCES
+    </p>
+    <div class="collection-entries">
+      <a class="collection-primary" href="#projects" data-i18n="collections.experiences.yam">
+        Yam LaChaim — Flagship community platform ↗
+      </a>
+      <span class="collection-sub">
+        <a href="https://aegis-private-seven.vercel.app/" target="_blank" rel="noreferrer">
+          Aegis Mirror (Alpha) ↗
+        </a>
+        <a href="https://taupe-genie-61548b.netlify.app/" target="_blank" rel="noreferrer">
+          MT-Security Israel ↗
+        </a>
+      </span>
+    </div>
+  </section>
+
+  <section class="collection" id="collection-ai-products">
+    <p class="collection-kicker" data-i18n="collections.ai.kicker">02 · AI PRODUCTS</p>
+    <div class="collection-entries">
+      <a class="collection-primary" href="/work/maestro/" data-i18n="collections.ai.maestro">
+        Maestro AI — Conversational event-planning concept ↗
+      </a>
+      <span class="collection-note">
+        Concept demo built for Agent Games · Not affiliated with Exploratorium
+      </span>
+    </div>
+  </section>
+
+  <section class="collection" id="collection-brand-worlds">
+    <p class="collection-kicker" data-i18n="collections.brand.kicker">03 · BRAND WORLDS</p>
+    <div class="collection-entries">
+      <a
+        class="collection-primary"
+        href="/projects/dopamint/"
+        data-i18n="collections.brand.dopamint"
+      >
+        DOPAMINT — Original botanical identity &amp; packaging collection ↗
+      </a>
+      <span class="collection-note">9 original AI-assisted product directions</span>
+    </div>
+  </section>
+
+  <section class="collection" id="collection-motion">
+    <p class="collection-kicker" data-i18n="collections.motion.kicker">
+      04 · MOTION &amp; VISUAL ART
+    </p>
+    <div class="collection-entries">
+      <a class="collection-primary" href="/work/motion/" data-i18n="collections.motion.exhibition">
+        Obsidian Volumes — Curated visual art exhibition ↗
+      </a>
+      <span class="collection-note">Book studies &amp; optical plates</span>
+    </div>
+  </section>
+
+  <section class="collection" id="collection-immersive">
+    <p class="collection-kicker" data-i18n="collections.immersive.kicker">05 · IMMERSIVE WORLDS</p>
+    <div class="collection-entries">
+      <a class="collection-primary" href="/work/immersive/" data-i18n="collections.immersive.study">
+        Glass Terrarium — Playable 3D miniature studio experiment ↗
+      </a>
+      <span class="collection-note">Studio experiment · Interactive camera orbit</span>
+    </div>
+  </section>
+
+  <section class="collection" id="collection-lab">
+    <p class="collection-kicker" data-i18n="collections.lab.kicker">06 · EXPERIMENTAL LAB</p>
+    <div class="collection-entries">
+      <a class="collection-primary" href="/work/reveal/" data-i18n="collections.lab.reveal">
+        REVEAL 2028 — Interactive optical laboratory ↗
+      </a>
+      <span class="collection-note">Dual-plate portrait · Lens, Erase, Amber &amp; Frost modes</span
+      >
+    </div>
+  </section>
 </div>
+
 <script>
-  document.querySelectorAll<HTMLElement>('.gallery-gate .card-emblem').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--gx', e.clientX - r.left + 'px');
-      el.style.setProperty('--gy', e.clientY - r.top + 'px');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    document.querySelectorAll<HTMLElement>('[data-gate-emblem]').forEach((emblem) => {
+      const link = emblem.closest<HTMLElement>('[data-gate-interactive]');
+      if (!link) return;
+
+      link.addEventListener('pointermove', (e) => {
+        const rect = emblem.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const nx = (x / rect.width - 0.5) * 2; // -1..1
+        const ny = (y / rect.height - 0.5) * 2; // -1..1
+
+        emblem.style.setProperty('--gx', `${Math.round(x)}px`);
+        emblem.style.setProperty('--gy', `${Math.round(y)}px`);
+        emblem.style.setProperty('--nx', nx.toFixed(3));
+        emblem.style.setProperty('--ny', ny.toFixed(3));
+      });
+
+      link.addEventListener('pointerleave', () => {
+        emblem.style.setProperty('--nx', '0');
+        emblem.style.setProperty('--ny', '0');
+      });
     });
-  });
+  }
 </script>
+
 <style is:global>
   .gallery-gates .gate-link {
     display: block;
     text-decoration: none;
     color: inherit;
   }
+
   .gallery-gates .card-no,
   .gallery-gates .card-label {
     z-index: 4;
     pointer-events: none;
   }
+
   .gallery-gates .card-emblem {
+    position: relative;
     overflow: hidden;
-    background: #171c18;
+    background: #101112;
+    border: 1px solid rgba(228, 201, 142, 0.36);
     border-radius: 48% 48% 0 0;
+    box-shadow:
+      0 14px 32px rgba(10, 18, 15, 0.36),
+      inset 0 0 28px rgba(0, 0, 0, 0.45);
     --gx: 50%;
-    --gy: 50%;
+    --gy: 45%;
+    --nx: 0;
+    --ny: 0;
   }
-  .gallery-gates .gate-preview {
+
+  .gallery-gates .gate-scene {
     position: absolute;
     inset: 0;
-    z-index: 0;
-    opacity: 0;
-    transition: opacity 0.65s ease;
-    mask-image: radial-gradient(circle at var(--gx) var(--gy), #000 0%, #000 32%, transparent 84%);
-    pointer-events: none;
+    overflow: hidden;
   }
-  .gallery-gates .gate-preview img {
+
+  .gallery-gates .scene-art {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
-  .gallery-gates .gate-link:hover .gate-preview,
-  .gallery-gates .gate-link:focus-visible .gate-preview {
+
+  /* 01 — Digital Experiences: Perspective champagne/steel glass tilt */
+  .gallery-gates .scene-experiences {
+    background: #121c18;
+    perspective: 700px;
+  }
+
+  .gallery-gates .scene-experiences .scene-art {
+    opacity: 0.72;
+    transform: scale(1.08) translate3d(calc(var(--nx) * -6px), calc(var(--ny) * -6px), 0)
+      rotateY(calc(var(--nx) * 5deg)) rotateX(calc(var(--ny) * -4deg));
+    transition:
+      opacity 0.4s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .gate-link:hover .scene-experiences .scene-art,
+  .gallery-gates .gate-link:focus-visible .scene-experiences .scene-art {
+    opacity: 0.96;
+  }
+
+  .gallery-gates .glass-corridor {
+    position: absolute;
+    inset: 10% 14% 0;
+    border: 1px solid rgba(235, 224, 201, 0.32);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0;
+    transform: translate3d(calc(var(--nx) * 4px), calc(var(--ny) * 3px), 0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .gallery-gates .glass-sheen {
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(
+      118deg,
+      transparent 38%,
+      rgba(240, 232, 214, 0.28) 50%,
+      transparent 62%
+    );
+    transform: translateX(-65%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .gallery-gates .gate-link:hover .glass-sheen,
+  .gallery-gates .gate-link:focus-visible .glass-sheen {
+    transform: translateX(55%);
+  }
+
+  /* 02 — AI Products: Restrained ultraviolet optical scan */
+  .gallery-gates .scene-ai {
+    background: #14121b;
+  }
+
+  .gallery-gates .scene-ai .scene-art {
+    opacity: 0.62;
+    filter: saturate(0.75) contrast(1.06);
+    transform: scale(1.05);
+    transition:
+      opacity 0.38s ease,
+      filter 0.38s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .gate-link:hover .scene-ai .scene-art,
+  .gallery-gates .gate-link:focus-visible .scene-ai .scene-art {
+    opacity: 0.94;
+    filter: saturate(1) contrast(1.08);
+    transform: scale(1.09);
+  }
+
+  .gallery-gates .ai-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 14, 24, 0.25), rgba(20, 14, 34, 0.58));
+    pointer-events: none;
+  }
+
+  .gallery-gates .ai-scan-band {
+    position: absolute;
+    inset: 0 -20%;
+    height: 32%;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(167, 134, 240, 0.28) 48%,
+      rgba(220, 206, 255, 0.65) 50%,
+      rgba(167, 134, 240, 0.22) 54%,
+      transparent 100%
+    );
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .gallery-gates .gate-link:hover .ai-scan-band,
+  .gallery-gates .gate-link:focus-visible .ai-scan-band {
+    opacity: 1;
+    animation: ai-optical-scan 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes ai-optical-scan {
+    0% {
+      transform: translateY(-90%);
+    }
+    100% {
+      transform: translateY(340%);
+    }
+  }
+
+  /* 03 — Brand Worlds: Amber sculptural spotlight */
+  .gallery-gates .scene-brand {
+    background: #1a120d;
+  }
+
+  .gallery-gates .scene-brand .scene-art {
+    opacity: 0.78;
+    transform: scale(1.03) translate3d(calc(var(--nx) * -4px), calc(var(--ny) * -4px), 0);
+    transition:
+      opacity 0.4s ease,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .gate-link:hover .scene-brand .scene-art,
+  .gallery-gates .gate-link:focus-visible .scene-brand .scene-art {
+    opacity: 1;
+    transform: scale(1.08) translate3d(calc(var(--nx) * -5px), calc(var(--ny) * -5px), 0);
+  }
+
+  .gallery-gates .amber-spotlight {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle 110px at var(--gx) var(--gy),
+      rgba(235, 166, 62, 0.34),
+      rgba(16, 12, 8, 0.48) 72%
+    );
+    mix-blend-mode: screen;
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .gallery-gates .gate-link:hover .amber-spotlight,
+  .gallery-gates .gate-link:focus-visible .amber-spotlight {
+    opacity: 0.92;
+  }
+
+  /* 04 — Motion & Visual Art: Obsidian book cross-dissolve & traveling light */
+  .gallery-gates .scene-motion {
+    background: #0d0e10;
+  }
+
+  .gallery-gates .motion-plate-a {
+    opacity: 0.88;
+    transition:
+      opacity 0.55s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .motion-plate-b {
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 0.55s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .gate-link:hover .motion-plate-a,
+  .gallery-gates .gate-link:focus-visible .motion-plate-a {
+    opacity: 0.15;
+    transform: scale(1.04);
+  }
+
+  .gallery-gates .gate-link:hover .motion-plate-b,
+  .gallery-gates .gate-link:focus-visible .motion-plate-b {
+    opacity: 0.96;
+    transform: scale(1);
+  }
+
+  .gallery-gates .motion-iridescence {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle 95px at var(--gx) var(--gy),
+      rgba(224, 178, 198, 0.26),
+      rgba(130, 178, 224, 0.12) 48%,
+      transparent 78%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .gallery-gates .gate-link:hover .motion-iridescence,
+  .gallery-gates .gate-link:focus-visible .motion-iridescence {
     opacity: 1;
   }
-  .gallery-gates .gate-link:hover .gate-glyph,
-  .gallery-gates .gate-link:focus-visible .gate-glyph {
-    opacity: 0.18;
+
+  /* 05 — Immersive Worlds: Layered moss/teal/copper glass diorama */
+  .gallery-gates .scene-immersive {
+    background: radial-gradient(ellipse at 50% 35%, #274b40, #0d1a16 78%);
   }
-  .gallery-gates .gate-glyph {
-    transition: opacity 0.6s ease;
+
+  .gallery-gates .diorama-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 28%, rgba(228, 201, 142, 0.24), transparent 62%);
   }
-  .gallery-gates .card-emblem > i,
-  .gallery-gates .card-emblem > b {
+
+  .gallery-gates .diorama-plane {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .plane-back {
+    transform: translate3d(calc(var(--nx) * -4px), calc(var(--ny) * -3px), 0);
+  }
+
+  .gallery-gates .plane-mid {
+    transform: translate3d(calc(var(--nx) * 6px), calc(var(--ny) * 4px), 0);
+  }
+
+  .gallery-gates .tower {
+    position: absolute;
+    bottom: 22%;
+    background: linear-gradient(180deg, #2d5c4e 0%, #132a23 100%);
+    border-top: 2px solid #d4b582;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  }
+
+  .gallery-gates .tower::after {
+    content: '';
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: #ffe1a3;
+    box-shadow: 0 0 12px rgba(255, 225, 163, 0.85);
+  }
+
+  .gallery-gates .t1 {
+    left: 18%;
+    width: 22px;
+    height: 44%;
+  }
+  .gallery-gates .t2 {
+    left: 42%;
+    width: 28px;
+    height: 58%;
+  }
+  .gallery-gates .t3 {
+    right: 18%;
+    width: 24px;
+    height: 40%;
+  }
+  .gallery-gates .t4 {
+    left: 28%;
+    width: 24px;
+    height: 36%;
+    bottom: 18%;
+    background: linear-gradient(180deg, #3c7361 0%, #19362d 100%);
+  }
+  .gallery-gates .t5 {
+    right: 28%;
+    width: 22px;
+    height: 32%;
+    bottom: 18%;
+    background: linear-gradient(180deg, #3c7361 0%, #19362d 100%);
+  }
+
+  .gallery-gates .diorama-rail {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 16%;
+    height: 18px;
+    border: 1px solid rgba(228, 201, 142, 0.52);
+    border-radius: 50%;
+  }
+
+  .gallery-gates .rail-beacon {
+    position: absolute;
+    top: -3px;
+    left: 48%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff2cc;
+    box-shadow: 0 0 14px #f5ce7a;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gallery-gates .gate-link:hover .rail-beacon,
+  .gallery-gates .gate-link:focus-visible .rail-beacon {
+    transform: translateX(26px);
+  }
+
+  .gallery-gates .diorama-glass {
+    position: absolute;
+    inset: 8% 10% 10%;
+    border: 1px solid rgba(228, 201, 142, 0.25);
+    border-radius: 50% 50% 4px 4px;
     pointer-events: none;
-    opacity: 0.5;
   }
+
+  /* 06 — Experimental Lab: Real REVEAL dual-plate portrait aperture */
+  .gallery-gates .scene-lab {
+    background: #0d0e0f;
+  }
+
+  .gallery-gates .lab-color {
+    opacity: 1;
+  }
+
+  .gallery-gates .lab-matte {
+    opacity: 1;
+    transition: opacity 0.45s ease;
+  }
+
+  .gallery-gates .gate-link:hover .lab-matte,
+  .gallery-gates .gate-link:focus-visible .lab-matte {
+    mask-image: radial-gradient(
+      circle 74px at var(--gx) var(--gy),
+      transparent 0%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.85) 78%,
+      #000 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle 74px at var(--gx) var(--gy),
+      transparent 0%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.85) 78%,
+      #000 100%
+    );
+  }
+
+  .gallery-gates .lab-eye-glint {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 56% 18% at 50% 34%,
+      rgba(228, 178, 108, 0.16),
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
   .gallery-gates .gate-link:focus-visible {
     outline: 2px solid #b99865;
     outline-offset: 4px;
   }
+
   .gallery-gates .card-copy h3 {
     color: inherit;
   }
-  .gallery-gates .mini-world {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    align-content: center;
-    background: radial-gradient(ellipse, #3d514a, #101715);
-    color: #ead8ad;
-  }
-  .gallery-gates .mini-world svg {
-    width: 100%;
-  }
-  .gallery-gates .mini-world span {
-    font: 8px var(--mono);
-    text-align: center;
-    letter-spacing: 0.1em;
-  }
-  .gallery-gates .mini-path {
-    animation: gate-flow 3s linear infinite;
-    animation-play-state: paused;
-  }
-  .gallery-gates .gate-link:hover .mini-path,
-  .gallery-gates .gate-link:focus-visible .mini-path {
-    animation-play-state: running;
-  }
-  @keyframes gate-flow {
-    to {
-      stroke-dashoffset: -36;
-    }
-  }
-  .gallery-gates .motion-study {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse, #617b69, #101715);
-    display: grid;
-    place-items: center;
-  }
-  .gallery-gates .motion-study i {
-    position: absolute;
-    width: 72%;
-    height: 28%;
-    border: 1px solid #d9c391;
-    border-radius: 50%;
-    animation: gate-turn 5s linear infinite;
-    animation-play-state: paused;
-  }
-  .gallery-gates .motion-study i:nth-child(2) {
-    animation-delay: -1.6s;
-  }
-  .gallery-gates .motion-study i:nth-child(3) {
-    animation-delay: -3.2s;
-  }
-  .gallery-gates .gate-link:hover .motion-study i,
-  .gallery-gates .gate-link:focus-visible .motion-study i {
-    animation-play-state: running;
-  }
-  @keyframes gate-turn {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(180deg);
-    }
-  }
+
+  /* Curated collection rows */
   .collections {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 16px;
-    margin-top: 36px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 18px 24px;
+    margin-top: 40px;
   }
+
   .collection {
     border-top: 1px solid var(--line);
     padding: 20px 0;
-    scroll-margin-top: 100px;
+    scroll-margin-top: 108px;
   }
+
   .collection-kicker {
     font: 11px var(--mono);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    color: #5e6d61;
     margin: 0 0 10px;
   }
-  .collection a {
-    color: inherit;
+
+  .collection-entries {
+    display: grid;
+    gap: 8px;
+  }
+
+  .collection-primary {
+    color: var(--ink);
+    font: 500 18px/1.35 var(--serif);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(189, 150, 91, 0.55);
+    padding-bottom: 4px;
+    width: fit-content;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .collection-primary:hover {
+    color: #6f4e1f;
+    border-color: var(--ink);
+  }
+
+  .collection-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font: 11px var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .collection-sub a {
+    color: #46534a;
     text-underline-offset: 4px;
   }
-  .collection-empty {
-    font-size: 13px;
-    color: #46534a;
+
+  .collection-note {
+    font-size: 12px;
+    color: #4f5e53;
+    line-height: 1.5;
   }
+
   @media (hover: none) {
-    .gallery-gates .gate-preview {
-      opacity: 0.7;
-      mask-image: none;
-    }
-    .gallery-gates .gate-glyph {
-      opacity: 0.3;
+    .gallery-gates .lab-matte {
+      mask-image: radial-gradient(
+        circle 58px at 50% 34%,
+        transparent 0%,
+        transparent 45%,
+        #000 88%
+      );
+      -webkit-mask-image: radial-gradient(
+        circle 58px at 50% 34%,
+        transparent 0%,
+        transparent 45%,
+        #000 88%
+      );
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     .gallery-gates * {
       animation: none !important;
