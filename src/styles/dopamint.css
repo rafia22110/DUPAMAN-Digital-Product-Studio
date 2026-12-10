@@ -527,13 +527,13 @@
   gap: 24px;
   margin: 28px 0 36px;
   padding: 24px;
-  border: 1px solid rgba(189, 150, 91, 0.32);
-  background: rgba(255, 252, 245, 0.6);
+  border: 1px solid rgba(212, 181, 130, 0.35);
+  background: #14221c;
 }
 
 .identity-kicker {
   margin: 0 0 12px;
-  color: #5c4928;
+  color: #e4c98e;
   font: 11px var(--mono);
   letter-spacing: 0.12em;
 }
@@ -547,22 +547,22 @@
 .swatch {
   display: inline-flex;
   align-items: flex-end;
-  min-width: 110px;
+  min-width: 116px;
   min-height: 54px;
   padding: 8px 10px;
-  border: 1px solid rgba(16, 40, 32, 0.2);
+  border: 1px solid rgba(241, 234, 219, 0.22);
   background: var(--sw);
-  color: #f4eedf;
+  color: var(--sw-fg, #f4eedf);
 }
 
 .swatch small {
-  font: 10px var(--mono);
+  font: 600 10px var(--mono);
   letter-spacing: 0.06em;
 }
 
 .identity-copy {
   margin: 0;
-  color: #36453a;
+  color: #e2dcd0;
   font-size: 14px;
   line-height: 1.75;
 }
