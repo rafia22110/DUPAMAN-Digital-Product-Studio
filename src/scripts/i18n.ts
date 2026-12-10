@@ -90,6 +90,7 @@ export const HEBREW_COPY: Record<string, string> = {
   'reveal.mode.erase': 'מחיקה',
   'reveal.mode.amber': 'זכוכית ענברית',
   'reveal.mode.frost': 'זכוכית חלבית',
+  'reveal.mode.violet': 'זכוכית סגולה',
   'reveal.action.undo': 'ביטול',
   'reveal.action.reset': 'איפוס',
   'reveal.prompt': 'הזיזו את העדשה. גלו את הצבע.',
@@ -102,12 +103,75 @@ export const HEBREW_COPY: Record<string, string> = {
   'reveal.notes.p2':
     'נבנה במלואו על גבי Canvas2D מקומי עם אינטרפולציית תנועה חלקה, שמירה על DPR מוגבל ואפס קריאות שרת או AI בזמן ריצה.',
 
-  // Maestro
+  // Maestro & AI Products
   'case.back': '← חזרה לגלריה',
   'maestro.kicker': 'מוצרי בינה מלאכותית / קונספט הדגמה · AGENT GAMES',
   'maestro.lead': 'קונספט לתכנון אירועים באמצעות שיחה עם בינה מלאכותית.',
   'maestro.caption':
     'הדגמה מוקלטת בת 45 שניות · מושתקת כברירת מחדל · Concept demo built for Agent Games · Not affiliated with Exploratorium.',
+
+  // Motion & Visual Art
+  'motion.kicker': 'תנועה ואמנות חזותית / תערוכה אוצרותית',
+  'motion.title': 'תמונות שחורגות מהמסגרת.',
+  'motion.lead':
+    'דממה, תנועת אור וכוריאוגרפיה של חומר. דפדפו בין הלוחות האצורים באמצעות כפתורים, החלקה או מקשי חצים, או פתחו כל לוח לתצוגה מלאה.',
+  'motion.prev': '→ הקודם',
+  'motion.next': 'הבא ←',
+  'motion.fit': 'קומפוזיציה מלאה',
+  'motion.inspect': 'תצוגה מוגדלת',
+  'motion.hint': 'השתמשו בחצים או החליקו אופקית · ללא מעבר אוטומטי',
+  'motion.p1.medium': 'מחקר אמנות חזותית · זכוכית מאט ונייר',
+  'motion.p1.title': 'כרך אובסידיאן — מבט סגור',
+  'motion.p1.caption': 'מחקר משטח מונוליטי מאופק הבוחן השתקפות אור בקצה ושקט לפני הפתיחה.',
+  'motion.p2.medium': 'מחקר אמנות חזותית · עיטורי כסף ודיו בוטני',
+  'motion.p2.title': 'כרך אובסידיאן — כפולה מעוטרת',
+  'motion.p2.caption':
+    'סוגרי כסף מעוטרים העוטפים קליגרפיה בוטנית כהה — המוטיב המוחשי שמעגן את שפת הארט נובו של DUPAMAN.',
+  'motion.p3.medium': 'לוח אופטי · צילום חשיפה כפולה',
+  'motion.p3.title': 'סף אור — מחקר עיניים',
+  'motion.p3.caption':
+    'מחקר תפיסתי עתיר ניגודיות המשמש במעבדת REVEAL 2028 לבחינת ספי תאורה עדינים.',
+  'motion.provenance':
+    'הערת מקור: מחקרים חזותיים אלו מוצגים כלוחות סטטיים ברזולוציה גבוהה. אין שימוש באודיו אוטומטי או בסרטוני סטוק.',
+  'motion.next.immersive': 'הבא: עולמות אימרסיביים ↗',
+  'motion.next.reveal': 'מעבדת REVEAL 2028 ↗',
+
+  // Immersive Worlds — Living Atelier in Glass
+  'immersive.kicker': 'עולמות אימרסיביים / ניסוי סטודיו פעיל · 2028',
+  'immersive.lead':
+    'עולמות קטנים, גילויים אינסופיים. סובבו את האטלייה המיניאטורי בתוך פעמון הזכוכית והפליז, התמקדו במבנים או עקבו אחר קרונית האור.',
+  'immersive.badge': 'ניסוי סטודיו · הקרנת תלת־ממד פרוצדורלית',
+  'immersive.reset': 'איפוס מצלמה',
+  'immersive.lm.overview': 'מבט־על',
+  'immersive.lm.conservatory': 'החממה מזכוכית',
+  'immersive.lm.foundry': 'יציקת האופטיקה',
+  'immersive.lm.pavilion': 'ביתן הטיפוגרפיה',
+  'immersive.lm.archive': 'בית הארכיון',
+  'immersive.lm.tram': 'מעקב קרונית',
+  'immersive.notes.kicker': 'אדריכלות וביצועים',
+  'immersive.notes.title': 'גאומטריה חיה, אפס משקל עודף.',
+  'immersive.notes.p1':
+    'בהשראת דיורמות אדריכליות ועולמות מיניאטוריים בזכוכית, ניסוי זה רץ על מנוע תלת־ממד מותאם שנטען אך ורק בעמוד זה. חמישה מבנים, עצי ברוש, פנסי רחוב, גשר פליז וקרונית אור מגיבים לסיבוב מצלמה ולתאורת קרבה.',
+  'immersive.notes.p2':
+    'הרינדור מושהה אוטומטית כשהלשונית מוסתרת או במצב תנועה מופחתת, וכל המשאבים מנוקים ביציאה מהעמוד.',
+  'immersive.next.reveal': 'למעבדת REVEAL 2028 ↗',
+  'immersive.next.experiences': 'חוויות דיגיטליות ↗',
+
+  // DOPAMINT Identity Strip
+  'dopamint.id.palette': '01 · מערכת צבע וחומר',
+  'dopamint.id.form': '02 · כיוון אריזה וטיפוגרפיה',
+  'dopamint.id.desc':
+    'טיפוגרפיית סריף עריכתית משולבת בעיטורים בוטניים מובלטים, קופסאות פח מט וטקסי טעם מקודדים בתבלינים. כל כרטיס נפתח לתצוגה מוגדלת ונגישה במקלדת.',
+
+  // Digital Experiences
+  'exp.kicker': 'חוויות דיגיטליות / תערוכת אתרים נבחרים',
+  'exp.title': 'אתרים שמזמינים אתכם להיכנס.',
+  'exp.lead':
+    'אוסף אצור של אתרים חיים ומערכות דיגיטליות — משולבים בצילומי ממשק אמיתיים, תגיות סטטוס שקופות וקישורים מאומתים.',
+  'exp.visit': 'פתיחת האתר החי ↗',
+  'exp.flagship.badge': 'מיזם דגל חי',
+  'exp.alpha.badge': 'אב־טיפוס אלפא',
+  'exp.live.badge': 'אתר חי',
 };
 
 const originals = new WeakMap<Element, string>();

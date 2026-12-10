@@ -5,6 +5,7 @@ const checkExternal = process.argv.includes('--external');
 const queue = [
   '/',
   '/projects/dopamint/',
+  '/work/experiences/',
   '/work/reveal/',
   '/work/maestro/',
   '/work/motion/',

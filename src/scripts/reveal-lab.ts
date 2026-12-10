@@ -1,4 +1,4 @@
-export type RevealMode = 'lens' | 'erase' | 'amber' | 'frost';
+export type RevealMode = 'lens' | 'erase' | 'amber' | 'frost' | 'violet';
 export type RevealPairId = 'portrait' | 'eyes' | 'landscape';
 
 interface RevealPairSpec {
@@ -257,7 +257,7 @@ export function initRevealLab(root: HTMLElement): () => void {
       ctx.restore();
     }
 
-    if (active && (mode === 'amber' || mode === 'frost')) {
+    if (active && (mode === 'amber' || mode === 'frost' || mode === 'violet')) {
       const lensR = r * 0.88;
       ctx.save();
       ctx.beginPath();
@@ -268,6 +268,9 @@ export function initRevealLab(root: HTMLElement): () => void {
         drawCover(ctx, baseImg, w, h);
         ctx.filter = 'none';
         ctx.fillStyle = 'rgba(205, 224, 255, 0.16)';
+        ctx.fillRect(pointerX - lensR, pointerY - lensR, lensR * 2, lensR * 2);
+      } else if (mode === 'violet') {
+        ctx.fillStyle = 'rgba(138, 92, 224, 0.24)';
         ctx.fillRect(pointerX - lensR, pointerY - lensR, lensR * 2, lensR * 2);
       } else {
         ctx.fillStyle = 'rgba(218, 140, 32, 0.28)';
@@ -280,7 +283,11 @@ export function initRevealLab(root: HTMLElement): () => void {
       ctx.beginPath();
       ctx.arc(pointerX, pointerY, lensR, 0, Math.PI * 2);
       ctx.strokeStyle =
-        mode === 'amber' ? 'rgba(235, 192, 114, 0.65)' : 'rgba(216, 232, 255, 0.55)';
+        mode === 'amber'
+          ? 'rgba(235, 192, 114, 0.65)'
+          : mode === 'violet'
+            ? 'rgba(196, 166, 255, 0.65)'
+            : 'rgba(216, 232, 255, 0.55)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.restore();
@@ -518,6 +525,7 @@ export function initRevealLab(root: HTMLElement): () => void {
       ],
       amber: ['Amber Glass optical filter active.', 'מסנן זכוכית ענברית פעיל.'],
       frost: ['Frosted Glass filter active.', 'מסנן זכוכית חלבית פעיל.'],
+      violet: ['Violet Optical Glass filter active.', 'מסנן זכוכית אולטרה־סגולה פעיל.'],
     };
     announce(modeNames[mode][0], modeNames[mode][1]);
   };

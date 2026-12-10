@@ -91,6 +91,54 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
     </section>
+
+    <section class="ai-companion-studies" aria-label="Additional AI product prototypes">
+      <div class="companion-head">
+        <p class="card-kicker">
+          ADDITIONAL RECOVERED PROTOTYPES · SIMULATION &amp; CONCEPT STUDIES
+        </p>
+        <h2>Applied AI Interfaces.</h2>
+      </div>
+      <div class="companion-grid">
+        <article class="companion-card">
+          <img
+            src="/visuals/ai/apex-clinic-sim.jpg"
+            alt="APEX AI Hebrew voice-agent clinic simulation interface"
+            width="1280"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="companion-body">
+            <span class="badge">SIMULATION PROTOTYPE · NO MEDICAL CLAIMS</span>
+            <h3>APEX AI — Conversational Clinic Simulation</h3>
+            <p>
+              Hebrew RTL real-time voice-agent UI study exploring natural interruption handling and
+              booking workflows with simulated clinic data. Microphone permissions are never
+              requested on load.
+            </p>
+          </div>
+        </article>
+        <article class="companion-card">
+          <img
+            src="/visuals/ai/alveare-concept.jpg"
+            alt="Alveare Bio-Oracle concept card study"
+            width="1280"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="companion-body">
+            <span class="badge">CONCEPT STUDY · VISUAL INTERFACE</span>
+            <h3>Alveare Bio-Oracle</h3>
+            <p>
+              Early venture concept exploring structured visual-AI card presentation and multi-agent
+              workflow framing. Presented strictly as a visual concept study, not a diagnostic tool.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
   </article>
 </BaseLayout>
 
@@ -229,8 +277,68 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     margin-top: 22px;
   }
 
+  .ai-companion-studies {
+    margin-top: 64px;
+    padding-top: 44px;
+    border-top: 1px solid rgba(183, 157, 232, 0.24);
+  }
+
+  .companion-head h2 {
+    margin: 0 0 28px;
+    font: 500 clamp(34px, 4.5vw, 52px) / 1 var(--serif);
+    color: #eee9df;
+  }
+
+  .companion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .companion-card {
+    border: 1px solid rgba(183, 157, 232, 0.28);
+    background: #161719;
+    overflow: hidden;
+  }
+
+  .companion-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(183, 157, 232, 0.2);
+  }
+
+  .companion-body {
+    padding: 22px;
+  }
+
+  .companion-body .badge {
+    display: inline-block;
+    padding: 4px 9px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(200, 178, 242, 0.45);
+    color: #d9c8ff;
+    font: 10px var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  .companion-body h3 {
+    margin: 0 0 10px;
+    font: 500 24px/1.2 var(--serif);
+    color: #eee9df;
+  }
+
+  .companion-body p {
+    margin: 0;
+    color: #bab6ae;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
   @media (max-width: 900px) {
-    .case-grid {
+    .case-grid,
+    .companion-grid {
       grid-template-columns: 1fr;
     }
   }

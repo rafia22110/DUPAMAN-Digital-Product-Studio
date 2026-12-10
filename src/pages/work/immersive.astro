@@ -4,44 +4,123 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Immersive Worlds — Glass Terrarium Studio Experiment | DUPAMAN"
-  description="Small worlds, endless discovery. A compact, interactive 3D-projected miniature atelier terrarium built as a DUPAMAN studio experiment."
+  title="Immersive Worlds — Living Atelier in Glass | DUPAMAN"
+  description="Small worlds, endless discovery. Explore an inhabited miniature architectural atelier inside a glass bell jar with real-time 3D camera orbit, glowing tramway, and landmark inspection."
   page="work"
   bodyClass="case-dark-page"
   type="article"
 >
   <article class="immersive-shell" data-terrarium-root>
     <header class="immersive-header">
-      <a class="back-link" href="/#collection-immersive">← THE GALLERY</a>
-      <p class="eyebrow">IMMERSIVE WORLDS / STUDIO EXPERIMENT · 2028</p>
+      <a class="back-link" href="/#collection-immersive" data-i18n="case.back">← THE GALLERY</a>
+      <p class="eyebrow" data-i18n="immersive.kicker">
+        IMMERSIVE WORLDS / PLAYABLE STUDIO EXPERIMENT · 2028
+      </p>
       <h1>Glass <em>Terrarium.</em></h1>
-      <p class="immersive-lead">
-        Small worlds, endless discovery. Drag inside the bell jar or use arrow keys to orbit this
-        compact procedural miniature atelier and its luminous brass loop.
+      <p class="immersive-lead" data-i18n="immersive.lead">
+        Small worlds, endless discovery. Orbit the miniature architectural atelier inside its brass
+        bell jar, inspect individual pavilions, or follow the luminous tram along its viaduct loop.
       </p>
     </header>
 
-    <section class="terrarium-panel" aria-label="Interactive 3D miniature terrarium study">
+    <section class="terrarium-panel" aria-label="Interactive 3D miniature atelier terrarium">
       <div class="terrarium-toolbar">
-        <span class="exp-badge">STUDIO EXPERIMENT · PROCEDURAL 3D PROJECTION</span>
+        <div class="toolbar-meta">
+          <span class="exp-badge" data-i18n="immersive.badge">
+            STUDIO EXPERIMENT · PROCEDURAL 3D PROJECTION
+          </span>
+          <span class="fps-pill" data-terrarium-fps aria-hidden="true">60 FPS</span>
+        </div>
         <div class="terrarium-actions">
+          <button type="button" class="ctrl-btn" data-terrarium-zoom-in aria-label="Zoom in">
+            +
+          </button>
+          <button type="button" class="ctrl-btn" data-terrarium-zoom-out aria-label="Zoom out">
+            −
+          </button>
           <button type="button" class="ctrl-btn" data-terrarium-pause aria-pressed="false">
             Pause orbit
           </button>
-          <button type="button" class="ctrl-btn" data-terrarium-reset>Reset camera</button>
+          <button type="button" class="ctrl-btn" data-terrarium-reset data-i18n="immersive.reset">
+            Reset camera
+          </button>
         </div>
+      </div>
+
+      <div class="landmark-bar" role="group" aria-label="Select architectural landmark to inspect">
+        <button
+          type="button"
+          class="landmark-btn"
+          data-terrarium-focus="overview"
+          aria-pressed="true"
+          data-i18n="immersive.lm.overview"
+        >
+          Overview
+        </button>
+        <button
+          type="button"
+          class="landmark-btn"
+          data-terrarium-focus="conservatory"
+          aria-pressed="false"
+          data-i18n="immersive.lm.conservatory"
+        >
+          Glass Conservatory
+        </button>
+        <button
+          type="button"
+          class="landmark-btn"
+          data-terrarium-focus="foundry"
+          aria-pressed="false"
+          data-i18n="immersive.lm.foundry"
+        >
+          Optical Foundry
+        </button>
+        <button
+          type="button"
+          class="landmark-btn"
+          data-terrarium-focus="pavilion"
+          aria-pressed="false"
+          data-i18n="immersive.lm.pavilion"
+        >
+          Typography Pavilion
+        </button>
+        <button
+          type="button"
+          class="landmark-btn"
+          data-terrarium-focus="archive"
+          aria-pressed="false"
+          data-i18n="immersive.lm.archive"
+        >
+          Archive House
+        </button>
+        <button
+          type="button"
+          class="landmark-btn"
+          data-terrarium-focus="tram"
+          aria-pressed="false"
+          data-i18n="immersive.lm.tram"
+        >
+          Follow Tram
+        </button>
       </div>
 
       <div class="terrarium-stage">
         <canvas
           data-terrarium-canvas
           tabindex="0"
-          aria-label="Interactive 3D miniature glass terrarium. Drag or press arrow keys to orbit the camera."
+          aria-label="Interactive 3D miniature glass terrarium. Drag or press arrow keys to orbit; press plus or minus to zoom."
         ></canvas>
       </div>
 
-      <div class="terrarium-foot">
-        <p role="status" aria-live="polite" data-terrarium-status>
+      <div class="terrarium-inspect">
+        <div>
+          <strong data-inspect-title>Overview · Atelier in Glass</strong>
+          <p data-inspect-desc>
+            Drag to orbit the glass bell jar, or select any architectural landmark to inspect its
+            craft.
+          </p>
+        </div>
+        <p class="terrarium-status" role="status" aria-live="polite" data-terrarium-status>
           Drag or use Arrow keys to orbit camera. Reduced motion pauses automatic orbit by default.
         </p>
       </div>
@@ -49,19 +128,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <section class="immersive-notes">
       <div>
-        <p class="notes-kicker">WHY A COMPACT STUDY</p>
-        <h2>Real geometry, zero bloat.</h2>
+        <p class="notes-kicker" data-i18n="immersive.notes.kicker">
+          ARCHITECTURE &amp; PERFORMANCE
+        </p>
+        <h2 data-i18n="immersive.notes.title">Inhabited geometry, zero site bloat.</h2>
       </div>
       <div>
-        <p>
+        <p data-i18n="immersive.notes.p1">
           Inspired by macro architectural dioramas and miniature glass-case worlds, this studio
-          experiment runs on a lightweight custom 3D projection loop that loads only on this route,
-          pauses automatically when hidden, and honors reduced-motion preferences without shipping
-          megabytes of unused 3D runtime to the homepage.
+          experiment runs on a custom real-time 3D perspective engine loaded strictly on this route.
+          Five authored buildings, cypress trees, street lanterns, a brass viaduct arch, and an
+          orbiting luminous tram respond to camera orbit and proximity lighting.
+        </p>
+        <p data-i18n="immersive.notes.p2">
+          Rendering pauses automatically when the tab is hidden or when reduced motion is enabled,
+          and all listeners and animation frames are disposed cleanly on route exit.
         </p>
         <div class="immersive-links">
-          <a class="text-link" href="/work/reveal/">Explore REVEAL 2028 Lab ↗</a>
-          <a class="text-link" href="/work/maestro/">Maestro AI Concept ↗</a>
+          <a class="text-link" href="/work/reveal/" data-i18n="immersive.next.reveal">
+            Explore REVEAL 2028 Lab ↗
+          </a>
+          <a class="text-link" href="/work/experiences/" data-i18n="immersive.next.experiences">
+            Digital Experiences ↗
+          </a>
         </div>
       </div>
     </section>
@@ -83,7 +172,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .immersive-shell {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
     padding: 64px var(--page-x) 104px;
   }
@@ -115,8 +204,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .immersive-lead {
-    max-width: 640px;
-    margin: 0 0 36px;
+    max-width: 660px;
+    margin: 0 0 34px;
     color: #bdb8ae;
     font-size: 17px;
     line-height: 1.65;
@@ -125,7 +214,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .terrarium-panel {
     padding: clamp(16px, 3vw, 26px);
     border: 1px solid rgba(142, 186, 165, 0.34);
-    background: #141716;
+    background: linear-gradient(180deg, #141817 0%, #0f1312 100%);
     box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
   }
 
@@ -135,7 +224,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+
+  .toolbar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
 
   .exp-badge {
@@ -146,12 +242,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     letter-spacing: 0.1em;
   }
 
-  .terrarium-actions {
-    display: flex;
-    gap: 10px;
+  .fps-pill {
+    padding: 5px 9px;
+    border: 1px solid rgba(212, 181, 130, 0.32);
+    color: #d4b582;
+    font: 10px var(--mono);
+    letter-spacing: 0.08em;
   }
 
-  .ctrl-btn {
+  .terrarium-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ctrl-btn,
+  .landmark-btn {
     min-height: 40px;
     padding: 8px 14px;
     border: 1px solid rgba(185, 152, 101, 0.45);
@@ -161,17 +267,37 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     font: 11px var(--mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
-  .ctrl-btn[aria-pressed='true'] {
+  .ctrl-btn:hover,
+  .landmark-btn:hover {
+    border-color: #e4c98e;
+    background: rgba(185, 152, 101, 0.16);
+  }
+
+  .ctrl-btn[aria-pressed='true'],
+  .landmark-btn[aria-pressed='true'] {
     background: #d4b582;
+    border-color: #d4b582;
     color: #101112;
+  }
+
+  .landmark-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0 16px;
+    border-top: 1px solid rgba(185, 152, 101, 0.18);
   }
 
   .terrarium-stage {
     overflow: hidden;
     border: 1px solid rgba(185, 152, 101, 0.34);
-    background: #0a0d0c;
+    background: #080a09;
   }
 
   .terrarium-stage canvas {
@@ -187,10 +313,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     cursor: grabbing;
   }
 
-  .terrarium-foot p {
-    margin: 14px 0 0;
-    color: #a9a6a0;
-    font: 11px var(--mono);
+  .terrarium-inspect {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px 28px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(185, 152, 101, 0.18);
+  }
+
+  .terrarium-inspect strong {
+    display: block;
+    color: #e4c98e;
+    font: 500 22px/1.2 var(--serif);
+    margin-bottom: 4px;
+  }
+
+  .terrarium-inspect p {
+    margin: 0;
+    max-width: 600px;
+    color: #bfb9ae;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .terrarium-status {
+    color: #9e9b94 !important;
+    font: 11px var(--mono) !important;
     letter-spacing: 0.06em;
   }
 
@@ -231,6 +382,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   @media (max-width: 760px) {
     .immersive-notes {
       grid-template-columns: 1fr;
+    }
+
+    .ctrl-btn,
+    .landmark-btn {
+      min-height: 44px;
     }
   }
 </style>

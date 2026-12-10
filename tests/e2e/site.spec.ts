@@ -204,21 +204,31 @@ test.describe('DUPAMAN production experience', () => {
   });
 
   test('new curated exhibition routes render with disclosures and controls', async ({ page }) => {
+    await page.goto('/work/experiences/');
+    await expect(page.getByRole('heading', { name: /Websites That Invite/i })).toBeVisible();
+    await expect(page.locator('.exp-card')).toHaveCount(4);
+
     await page.goto('/work/maestro/');
     await expect(page.getByRole('heading', { name: /Maestro AI/i })).toBeVisible();
     await expect(page.locator('body')).toContainText(
       'Concept demo built for Agent Games · Not affiliated with Exploratorium',
     );
     await expect(page.locator('video')).toHaveAttribute('preload', 'none');
+    await expect(page.locator('.companion-card')).toHaveCount(2);
 
     await page.goto('/work/motion/');
     await expect(page.getByRole('heading', { name: /Images Beyond/i })).toBeVisible();
     await page.locator('[data-next]').click();
     await expect(page.locator('[data-carousel-status]')).toContainText('Item 2 of 3');
+    await page.locator('[data-open-lightbox]').click();
+    await expect(page.locator('[data-motion-lightbox]')).toHaveAttribute('open', '');
+    await page.keyboard.press('Escape');
 
     await page.goto('/work/immersive/');
     await expect(page.getByRole('heading', { name: /Glass Terrarium/i })).toBeVisible();
     await expect(page.locator('[data-terrarium-canvas]')).toBeVisible();
+    await page.locator('[data-terrarium-focus="conservatory"]').click();
+    await expect(page.locator('[data-inspect-title]')).toContainText(/Glass Conservatory/i);
     await page.locator('[data-terrarium-reset]').click();
     await expect(page.locator('[data-terrarium-status]')).toContainText(/Camera reset/i);
   });
