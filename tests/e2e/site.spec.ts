@@ -47,7 +47,7 @@ test.describe('DUPAMAN production experience', () => {
     await expect(navigation).toBeVisible();
     await expect(navigation.locator('a[href="/#studio"]')).toHaveCount(1);
     await expect(navigation.locator('a[href="/#work"]')).toHaveCount(1);
-    await expect(navigation.locator('a[href="/account"]')).toHaveCount(1);
+    await expect(navigation.locator('a[href="/account"]')).toHaveCount(0);
     await expect(page.locator('[data-menu-toggle]')).toBeHidden();
 
     await page.locator('a[href="#work"]').first().click();
@@ -226,7 +226,7 @@ test.describe('DUPAMAN production experience', () => {
       'data-embed',
       'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/?embed=true',
     );
-    await page.locator('[aria-controls="view-1"]').click();
+    await expect(page.locator('#view-1')).toBeVisible();
     await expect(page.locator('figure:visible .button')).toHaveAttribute(
       'href',
       'https://flpqnd3pcejr.run.agentplace.io/#10',
@@ -249,58 +249,53 @@ test.describe('DUPAMAN production experience', () => {
     await expect(page.locator('[data-terrarium-status]')).toContainText(/Camera reset/i);
   });
 
-  test('enquiry form validates and delivers a structured payload', async ({ page }) => {
+  test('only Emily tells the hackathon story and both sites lead to a personal brief', async ({
+    page,
+  }) => {
     await page.goto('/');
     await settleIntro(page);
-
-    const form = page.locator('[data-enquiry-form]');
-    await expect(form).toHaveAttribute('action', /\/api\/enquiries$/);
-    await form.locator('[type="submit"]').click();
-    await expect(form.locator('[name="name"]')).toBeFocused();
-
-    let submitted: Record<string, unknown> = {};
-    await page.route('**/api/enquiries', async (route) => {
-      submitted = route.request().postDataJSON() as Record<string, unknown>;
-      await route.fulfill({
-        status: 201,
-        contentType: 'application/json',
-        body: JSON.stringify({ ok: true, message: 'Test enquiry received.' }),
-      });
-    });
-
-    await form.locator('[name="name"]').fill('Test Partner');
-    await form.locator('[name="email"]').fill('partner@example.com');
-    await form.locator('[name="interest"]').selectOption('AI agents and systems');
-    await form
-      .locator('[name="message"]')
-      .fill('We need a rigorous AI product with clear human oversight and a measured launch.');
-    await form.locator('[name="consent"]').check();
-    await form.locator('[type="submit"]').click();
-
-    await expect(form.locator('[data-form-status]')).toContainText('Test enquiry received.');
-    expect(submitted.email).toBe('partner@example.com');
-    expect(submitted.interest).toBe('AI agents and systems');
-    expect(submitted.consent).toBe('yes');
+    await expect(page.locator('.gallery-gates a[href^="/work/maestro/"]')).toHaveCount(1);
+    await expect(page.locator('[data-gate=maestro] .more')).toHaveText(/hackathon/);
+    for (const key of ['glass', 'hub'])
+      await expect(page.locator('[data-gate=' + key + '] .more')).toHaveAttribute(
+        'href',
+        '/?example=' + key + '#contact',
+      );
   });
-
-  test('work-order form returns a reference and planning range', async ({ page }) => {
+  test('enquiry prepares a private draft, validates and clears stale links', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (r) => {
+      if (r.method() === 'POST' || r.url().includes('mail.google.com')) requests.push(r.url());
+    });
+    await page.goto('/?example=glass#contact');
+    await settleIntro(page);
+    const form = page.locator('[data-enquiry-form]');
+    await form.locator('[type=submit]').click();
+    await expect(form.locator('[name=name]')).toBeFocused();
+    await form.locator('[name=name]').fill('Test Partner');
+    await form.locator('[name=email]').fill('partner+one@example.com');
+    await form.locator('[name=interest]').selectOption('AI agents and systems');
+    await form.locator('[name=message]').fill('Inspired by Pier 15 — מידע & רעיון');
+    await form.locator('[name=consent]').check();
+    await form.locator('[type=submit]').click();
+    await expect(form.locator('[data-draft]')).toBeVisible();
+    const gmail = new URL((await form.locator('[data-gmail]').getAttribute('href'))!);
+    expect(gmail.searchParams.get('to')).toBe('rafiargsnti221169@gmail.com');
+    expect(gmail.searchParams.get('body')).toContain('partner+one@example.com');
+    expect(gmail.searchParams.get('body')).toContain('מידע & רעיון');
+    await page.locator('[data-lang-toggle]').click();
+    await expect(form.locator('[data-draft] textarea')).toHaveValue(/שם מלא/);
+    await form.locator('[name=message]').fill('א'.repeat(4900) + 'סיום');
+    await expect(form.locator('[data-draft]')).toBeHidden();
+    await form.locator('[type=submit]').click();
+    await expect(form.locator('[data-paste]')).toBeVisible();
+    await expect(form.locator('[data-draft] textarea')).toHaveValue(/סיום$/);
+    await expect(form.locator('[data-mailto]')).not.toHaveAttribute('href', /body=/);
+    expect(requests).toEqual([]);
+  });
+  test('planning estimate and brief stay in the browser', async ({ page }) => {
     await page.goto('/quote/');
     const form = page.locator('[data-work-order-form]');
-    let submitted: Record<string, unknown> = {};
-    await page.route('**/api/work-orders', async (route) => {
-      submitted = route.request().postDataJSON() as Record<string, unknown>;
-      await route.fulfill({
-        status: 201,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          ok: true,
-          message: 'Test work order registered.',
-          reference: 'DP-261203-TEST01',
-          estimate: { formatted: '$12,000–$32,000', note: 'Indicative only.' },
-        }),
-      });
-    });
-
     await form.locator('[name="name"]').fill('Product Lead');
     await form.locator('[name="email"]').fill('lead@example.com');
     await form.locator('[name="projectType"]').selectOption('AI product or agent system');
@@ -315,33 +310,19 @@ test.describe('DUPAMAN production experience', () => {
     await form.locator('[name="consent"]').check();
     await form.locator('[type="submit"]').click();
 
-    await expect(page.locator('[data-quote-result]')).toBeVisible();
-    await expect(page.locator('[data-quote-reference]')).toHaveText('DP-261203-TEST01');
     await expect(page.locator('[data-quote-estimate]')).toHaveText('$12,000–$32,000');
-    expect(submitted.projectType).toBe('AI product or agent system');
-    expect(submitted.consent).toBe('yes');
+    const mail = new URL((await form.locator('[data-mailto]').getAttribute('href'))!);
+    expect(mail.searchParams.get('body')).toContain('Reduce response time');
+    expect(mail.searchParams.get('body')).toContain('$12,000–$32,000');
+    await expect(page.locator('body')).not.toContainText('production database');
   });
-
-  test('login requests a single-use secure link without a password', async ({ page }) => {
-    await page.goto('/login');
-    let submitted: Record<string, unknown> = {};
-    await page.route('**/api/auth/request-link', async (route) => {
-      submitted = route.request().postDataJSON() as Record<string, unknown>;
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ ok: true, message: 'Test secure link sent.' }),
-      });
-    });
-
-    const form = page.locator('[data-login-form]');
-    await expect(form.locator('[type="password"]')).toHaveCount(0);
-    await form.locator('[name="email"]').fill('client@example.com');
-    await form.locator('[type="submit"]').click();
-    await expect(page.locator('[data-login-status]')).toContainText('Test secure link sent.');
-    expect(submitted.email).toBe('client@example.com');
+  test('unconfigured account entry points return to contact', async ({ page }) => {
+    for (const path of ['/login', '/account']) {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/#contact$/);
+      await expect(page.locator('[data-enquiry-form]')).toBeVisible();
+    }
   });
-
   test('server APIs validate input and protect downloads', async ({ request }) => {
     const enquiry = await request.post('/api/enquiries', { data: {} });
     expect(enquiry.status()).toBe(400);
@@ -470,9 +451,11 @@ test.describe('DUPAMAN production experience', () => {
   });
 
   test('serious accessibility violations are absent from core pages', async ({ page }) => {
+    test.slow();
     for (const path of ['/', '/projects/dopamint/', '/login', '/quote/', '/privacy/']) {
       await page.goto(path);
       await settleIntro(page);
+      if (path === '/login') await expect(page.locator('#contact-title')).toHaveCSS('opacity', '1');
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       const serious = results.violations.filter(
         (violation) => violation.impact === 'serious' || violation.impact === 'critical',

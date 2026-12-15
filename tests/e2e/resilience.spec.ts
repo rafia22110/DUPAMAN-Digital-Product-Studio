@@ -26,11 +26,11 @@ test.describe('No-JavaScript resilience', () => {
       await expect(link).toHaveAttribute('href', href);
     }
     await expect(page.locator('[data-project-card]')).toHaveCount(0);
-    await expect(page.locator('[data-enquiry-form]')).toHaveAttribute(
-      'action',
-      /\/api\/enquiries$/,
-    );
-    await expect(page.locator('[data-enquiry-form]')).toHaveAttribute('method', 'post');
+    for (const path of ['/', '/quote/']) {
+      await page.goto(path);
+      await expect(page.locator('form a[href^="mailto:"]')).toBeVisible();
+      await expect(page.locator('[data-submit-button]')).toBeDisabled();
+    }
   });
 
   test('DOPAMINT images remain directly accessible without a scripted lightbox', async ({

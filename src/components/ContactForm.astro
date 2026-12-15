@@ -1,4 +1,8 @@
-<form class="contact-form" id="enquiry" action="/api/enquiries" method="post" data-enquiry-form>
+---
+import MailDraft from './MailDraft.astro';
+---
+
+<form class="contact-form" id="enquiry" method="dialog" data-enquiry-form>
   <div data-example hidden>
     <span data-i18n="interest" data-he="ההשראה לפרויקט">Inspired by</span> · <strong></strong>
   </div>
@@ -117,7 +121,7 @@
 
     <div class="field field-full">
       <label data-i18n="form.message" data-he="ספרו לי על הרעיון" for="enquiry-message"
-        >Tell us about the idea</label
+        >Tell me about your idea</label
       >
       <textarea
         id="enquiry-message"
@@ -149,15 +153,7 @@
     </label>
   </div>
 
-  <button class="button" type="submit" data-submit-button>
-    <span data-i18n="form.send" data-he="שליחת הפנייה">Send project enquiry</span>
-    <span aria-hidden="true">↗</span>
-  </button>
-  <p class="form-status" id="enquiry-status" role="status" aria-live="polite" data-form-status>
-    <span data-i18n="form.info" data-he="הפרטים ישמשו למענה על הפנייה בלבד."
-      >Your brief goes directly to DUPAMAN.</span
-    >
-  </p>
+  <MailDraft />
 </form>
 
 <script>

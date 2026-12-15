@@ -31,7 +31,8 @@ if (configured) {
     authUnavailable = true;
   }
 }
-if (configured && !user && !authUnavailable) {
+if (!configured || authUnavailable) return Astro.redirect('/#contact', 302);
+if (!user) {
   return Astro.redirect('/login?reason=download');
 }
 
@@ -82,24 +83,6 @@ const dateFormatter = new Intl.DateTimeFormat('en', {
   </section>
 
   <section class="account-shell">
-    {
-      (authUnavailable || !configured) && (
-        <div class="notice" data-state="error">
-          <strong>
-            {authUnavailable
-              ? 'Account services are temporarily unavailable.'
-              : 'Account services are not configured.'}
-          </strong>
-          <p>
-            {authUnavailable
-              ? 'The account database could not be reached. Please try again shortly.'
-              : 'Add a production database and transactional email configuration to enable secure sign-in and downloads.'}
-            In the meantime, <a href="/quote/">request a project scope</a> directly.
-          </p>
-        </div>
-      )
-    }
-
     {
       user && (
         <>

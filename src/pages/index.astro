@@ -51,8 +51,7 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
         <h2 id="work-title" data-i18n="j.work">This could be yours.</h2>
       </div>
       <p data-i18n="j.intro">
-        Turn a photo into a sculpture, talk to Emily or explore the San Francisco waterfront through
-        two designs for Pier 15.
+        Try the demos. Imagine your products, your customers and your name in their place.
       </p>
     </div><span id="collection-motion"></span><span id="collection-immersive"></span><GalleryGates
     />
@@ -220,7 +219,7 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
           Make it your own.
         </h2>
         <p class="reveal" data-i18n="j.example">
-          Explore the event planning bot, open Emily’s voice interface or visit the winery demo.
+          A gallery could become your catalogue. A conversation could turn into a booking.
         </p>
         <p class="reveal" data-i18n="j.pick">
           Choose a detail you like and tell Rafael what your customers need to do.
@@ -306,8 +305,8 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
         >
         <p class="quote-link reveal">
           <span data-i18n="scope" data-he="יש לך כבר אפיון?">Need a structured scope?</span>
-          <a data-i18n="scope.link" data-he="להזמנת עבודה ואומדן ראשוני" href="/quote/"
-            >Create a work order and planning estimate →</a
+          <a data-i18n="scope.link" data-he="להכנת בריף וקבלת אומדן ←" href="/quote/"
+            >Prepare a brief and get an estimate →</a
           >
         </p>
       </div>
@@ -317,14 +316,10 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
 </BaseLayout>
 
 <script>
-  import { initEnquiryForm } from '../scripts/enquiry';
-
-  initEnquiryForm();
-
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealElements = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
 
-  if (reducedMotion || !('IntersectionObserver' in window)) {
+  if (reducedMotion || location.hash === '#contact' || !('IntersectionObserver' in window)) {
     revealElements.forEach((element) => element.classList.add('is-visible'));
   } else {
     document.documentElement.classList.add('motion-ready');

@@ -376,7 +376,7 @@ body[data-page='default'] .site-header {
   gap: 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
-  color: #637266;
+  color: #455449;
   font: 11px var(--mono);
   letter-spacing: 0.13em;
 }

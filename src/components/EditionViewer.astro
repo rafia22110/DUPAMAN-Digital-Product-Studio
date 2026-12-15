@@ -4,10 +4,11 @@ import { Image } from 'astro:assets';
 import type { Edition } from '../data/demos';
 interface Props {
   views: Edition[];
+  initial?: number;
   title: string;
   note: string[];
 }
-const { views, title, note } = Astro.props;
+const { views, title, note, initial = 0 } = Astro.props;
 ---
 
 <div class="captures">
@@ -17,7 +18,7 @@ const { views, title, note } = Astro.props;
       <div class="choices" hidden>
         {views.map((view, i) => (
           <button
-            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-pressed={i === initial ? 'true' : 'false'}
             aria-controls={'view-' + i}
             data-i18n="choice"
             data-he={view.label[1]}
@@ -38,7 +39,7 @@ const { views, title, note } = Astro.props;
             widths={[540, 900, 1440]}
             sizes="(max-width: 950px) 90vw, 54vw"
             format="webp"
-            loading={i === 0 ? 'eager' : 'lazy'}
+            loading={i === initial ? 'eager' : 'lazy'}
           />
         </a>
         <figcaption>
@@ -92,7 +93,7 @@ const { views, title, note } = Astro.props;
           history.replaceState(history.state, '', url);
         }),
     );
-    select(current || controls[0]);
+    select(current || tabs.querySelector<HTMLButtonElement>('[aria-pressed=true]') || controls[0]);
     tabs.hidden = false;
   }
 </script>

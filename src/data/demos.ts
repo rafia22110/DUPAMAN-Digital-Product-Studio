@@ -82,16 +82,14 @@ export const selection: Selection[] = [
     id: 'glass',
     image: glassConcept,
     category: 'sites',
-    description: ['San Francisco · The Observatory at dusk', 'סן פרנסיסקו · המצפה בשעת דמדומים'],
+    description: ['Explore the waterfront', 'סיור על קו המים'],
     embed: events[0].embed,
-    story: '/work/maestro/?demo=view-0',
   },
   {
     id: 'hub',
     image: glassHub,
     category: 'sites',
-    description: ['San Francisco · Fisher Bay Observatory', 'סן פרנסיסקו · מצפה פישר ביי'],
+    description: ['Meet Ava, the virtual concierge', 'שיחה עם אווה, הקונסיירז׳ הווירטואלית'],
     embed: events[2].embed,
-    story: '/work/maestro/?demo=view-2',
   },
 ];

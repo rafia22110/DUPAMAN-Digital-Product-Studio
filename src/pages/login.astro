@@ -23,6 +23,7 @@ const signedOut = Astro.url.searchParams.get('signed-out') === '1';
 const reason = Astro.url.searchParams.get('reason');
 const error = Astro.url.searchParams.get('error');
 const configured = hasDatabase() && hasTransactionalEmail() && !authUnavailable;
+if (!configured) return Astro.redirect('/#contact', 302);
 const errorMessages: Record<string, string> = {
   email: 'Enter a valid email address.',
   expired: 'That sign-in link is invalid or has expired. Request a fresh link below.',
@@ -86,15 +87,6 @@ const errorMessages: Record<string, string> = {
           </p>
         )
       }
-      {
-        (!configured || authUnavailable) && !error && (
-          <p class="notice" data-state={authUnavailable ? 'error' : undefined}>
-            {authUnavailable
-              ? 'Account services are temporarily unavailable. Please try again shortly; project enquiries and work orders remain available.'
-              : 'Account delivery is awaiting production email configuration. Project enquiries and work orders remain available.'}
-          </p>
-        )
-      }
 
       <form class="access-form" action="/api/auth/request-link" method="post" data-login-form>
         <div class="field">
@@ -120,7 +112,7 @@ const errorMessages: Record<string, string> = {
       </form>
 
       <p class="access-alternative">
-        Need project help instead? <a href="/quote/">Create a work order</a> or
+        Need project help instead? <a href="/quote/">Prepare a project brief</a> or
         <a href="mailto:rafiargsnti221169@gmail.com">email DUPAMAN</a>.
       </p>
     </div>

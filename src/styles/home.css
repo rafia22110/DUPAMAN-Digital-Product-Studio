@@ -1043,7 +1043,7 @@
 
 .rafael .section-meta {
   border-color: var(--line);
-  color: #637266;
+  color: #455449;
 }
 
 .rafael-grid {
@@ -1131,7 +1131,7 @@
 }
 
 .rafael-grid p:not(.eyebrow):not(.lead) {
-  color: #5c6a5f;
+  color: #435449;
   font-size: 14px;
   line-height: 2;
 }
@@ -1141,9 +1141,17 @@
   background: #dcd4c1;
 }
 
+.contact:target .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.contact .eyebrow {
+  color: #644420;
+}
 .contact .section-meta {
   border-color: var(--line);
-  color: #637266;
+  color: #394d40;
 }
 
 .contact-grid {
@@ -1164,7 +1172,7 @@
 
 .contact-grid > div > p:not(.eyebrow) {
   max-width: 430px;
-  color: #5c695e;
+  color: #374b42;
   font-size: 14px;
   line-height: 2;
 }
