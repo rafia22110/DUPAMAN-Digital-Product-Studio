@@ -284,6 +284,7 @@ test.describe('DUPAMAN production experience', () => {
     await form.locator('[name=consent]').check();
     await form.locator('[type=submit]').click();
     await expect(form.locator('[data-result]')).toContainText('sent to Rafael');
+    await expect(form.locator('[data-result]')).toBeInViewport();
     expect(sent).toHaveLength(1);
     expect(sent[0].message).toBe(message);
     await expect(form.locator('[type=submit]')).toBeDisabled();

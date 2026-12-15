@@ -110,6 +110,7 @@ const { estimate = false } = Astro.props;
         show('failed');
       } finally {
         grid.inert = false;
+        panel.scrollIntoView({ block: 'nearest' });
       }
     });
     updateRange();
@@ -128,7 +129,11 @@ const { estimate = false } = Astro.props;
   :global(form:has([data-delivery]) .field :is(input, textarea, select)) {
     scroll-margin-top: 110px;
   }
+  :global(form:has([data-delivery]) .checkbox-field a) {
+    margin-inline-start: 0.24em;
+  }
   .delivery {
+    scroll-margin-block: 110px 36px;
     color: #183538;
     overflow-wrap: anywhere;
   }
