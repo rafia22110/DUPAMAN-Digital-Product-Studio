@@ -28,7 +28,7 @@ test.describe('No-JavaScript resilience', () => {
     await expect(page.locator('[data-project-card]')).toHaveCount(0);
     for (const path of ['/', '/quote/']) {
       await page.goto(path);
-      await expect(page.locator('form a[href^="mailto:"]')).toBeVisible();
+      await expect(page.locator('form noscript a[href^="mailto:"]')).toBeVisible();
       await expect(page.locator('[data-submit-button]')).toBeDisabled();
     }
   });

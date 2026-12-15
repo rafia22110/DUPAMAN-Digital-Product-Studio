@@ -262,40 +262,45 @@ test.describe('DUPAMAN production experience', () => {
         '/?example=' + key + '#contact',
       );
   });
-  test('enquiry prepares a private draft, validates and clears stale links', async ({ page }) => {
-    const requests: string[] = [];
-    page.on('request', (r) => {
-      if (r.method() === 'POST' || r.url().includes('mail.google.com')) requests.push(r.url());
-    });
+  test('one click sends a validated enquiry to our server without opening mail', async ({
+    page,
+  }) => {
     await page.goto('/?example=glass#contact');
     await settleIntro(page);
+    const sent: Record<string, string>[] = [];
+    await page.route('**/api/contact', (route) => {
+      sent.push(route.request().postDataJSON());
+      return route.fulfill({ json: { ok: true } });
+    });
     const form = page.locator('[data-enquiry-form]');
     await form.locator('[type=submit]').click();
     await expect(form.locator('[name=name]')).toBeFocused();
+    expect(sent).toHaveLength(0);
     await form.locator('[name=name]').fill('Test Partner');
     await form.locator('[name=email]').fill('partner+one@example.com');
     await form.locator('[name=interest]').selectOption('AI agents and systems');
-    await form.locator('[name=message]').fill('Inspired by Pier 15 — מידע & רעיון');
+    const message = 'Inspired by Pier 15 — מידע & רעיון' + 'א'.repeat(4500);
+    await form.locator('[name=message]').fill(message);
     await form.locator('[name=consent]').check();
     await form.locator('[type=submit]').click();
-    await expect(form.locator('[data-draft]')).toBeVisible();
-    const gmail = new URL((await form.locator('[data-gmail]').getAttribute('href'))!);
-    expect(gmail.searchParams.get('to')).toBe('rafiargsnti221169@gmail.com');
-    expect(gmail.searchParams.get('body')).toContain('partner+one@example.com');
-    expect(gmail.searchParams.get('body')).toContain('מידע & רעיון');
+    await expect(form.locator('[data-result]')).toContainText('sent to Rafael');
+    expect(sent).toHaveLength(1);
+    expect(sent[0].message).toBe(message);
+    await expect(form.locator('[type=submit]')).toBeDisabled();
+    await expect(form.locator('a[href*="google.com"]')).toHaveCount(0);
     await page.locator('[data-lang-toggle]').click();
-    await expect(form.locator('[data-draft] textarea')).toHaveValue(/שם מלא/);
-    await form.locator('[name=message]').fill('א'.repeat(4900) + 'סיום');
-    await expect(form.locator('[data-draft]')).toBeHidden();
-    await form.locator('[type=submit]').click();
-    await expect(form.locator('[data-paste]')).toBeVisible();
-    await expect(form.locator('[data-draft] textarea')).toHaveValue(/סיום$/);
-    await expect(form.locator('[data-mailto]')).not.toHaveAttribute('href', /body=/);
-    expect(requests).toEqual([]);
+    await expect(form.locator('[data-result]')).toContainText('נשלחה לרפאל');
   });
-  test('planning estimate and brief stay in the browser', async ({ page }) => {
+  test('estimate stays local until send and a failed send preserves the brief', async ({
+    page,
+  }) => {
     await page.goto('/quote/');
     const form = page.locator('[data-work-order-form]');
+    let calls = 0;
+    await page.route('**/api/contact', (route) => {
+      calls++;
+      return route.fulfill({ status: calls === 1 ? 502 : 200, json: { ok: calls > 1 } });
+    });
     await form.locator('[name="name"]').fill('Product Lead');
     await form.locator('[name="email"]').fill('lead@example.com');
     await form.locator('[name="projectType"]').selectOption('AI product or agent system');
@@ -308,13 +313,15 @@ test.describe('DUPAMAN production experience', () => {
       .locator('[name="scope"]')
       .fill('A responsive product workspace, an orchestration API and an evaluation dashboard.');
     await form.locator('[name="consent"]').check();
-    await form.locator('[type="submit"]').click();
-
     await expect(page.locator('[data-quote-estimate]')).toHaveText('$12,000–$32,000');
-    const mail = new URL((await form.locator('[data-mailto]').getAttribute('href'))!);
-    expect(mail.searchParams.get('body')).toContain('Reduce response time');
-    expect(mail.searchParams.get('body')).toContain('$12,000–$32,000');
-    await expect(page.locator('body')).not.toContainText('production database');
+    expect(calls).toBe(0);
+    await form.locator('[type=submit]').click();
+    await expect(form.locator('[data-result]')).toContainText('couldn’t confirm');
+    await expect(form.locator('[name=scope]')).toHaveValue(/responsive/);
+    await expect(form.locator('[data-fallback]')).toBeVisible();
+    await form.locator('[type=submit]').click();
+    await expect(form.locator('[data-result]')).toContainText('sent to Rafael');
+    expect(calls).toBe(2);
   });
   test('unconfigured account entry points return to contact', async ({ page }) => {
     for (const path of ['/login', '/account']) {

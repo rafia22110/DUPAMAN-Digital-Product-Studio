@@ -3,224 +3,151 @@ import { recipient } from '../lib/mail-draft';
 const { estimate = false } = Astro.props;
 ---
 
-<button class="button" type="submit" data-submit-button disabled>
-  <span data-i18n="draft.action" data-he={estimate ? 'הצגת אומדן והכנת טיוטה' : 'הכנת טיוטה'}
-    >{estimate ? 'Estimate & prepare brief' : 'Prepare email'}</span
-  ><span aria-hidden="true">↓</span>
-</button>
-<p class="draft-note" data-i18n="draft.info" data-he="את הטיוטה אפשר לערוך ולשלוח מהדואר שלך.">
-  You’ll review the draft and press Send in your own email app.
-</p>
-<noscript><a href={'mailto:' + recipient}>{recipient}</a></noscript>
-<div class="draft" data-draft tabindex="-1" hidden>
-  <div data-range hidden>
-    <span data-i18n="draft.range" data-he="אומדן ראשוני בלבד">Indicative estimate</span>
-    <strong dir="ltr" data-quote-estimate></strong>
-  </div>
-  <h3 data-i18n="draft.ready" data-he="הטיוטה מוכנה. היא עדיין לא נשלחה.">
-    Draft ready. Nothing has been sent yet.
-  </h3>
-  <p dir="ltr">{recipient}</p>
-  <textarea rows="6" dir="auto" aria-label="Email draft / טיוטה" readonly></textarea>
-  <p
-    data-paste
-    hidden
-    data-i18n="draft.paste"
-    data-he="ההודעה ארוכה. יש להעתיק את הטקסט ולהדביק אותו בדואר לפני השליחה."
-  >
-    This brief is long. Copy the full text and paste it into your email before sending.
-  </p>
-  <div class="actions">
-    <button type="button" data-copy data-i18n="draft.copy" data-he="העתקת הטקסט"
-      >Copy full text</button
+<div class="delivery" data-delivery>
+  {
+    estimate && (
+      <div class="range" hidden data-range>
+        <span data-i18n="range" data-he="אומדן ראשוני בלבד">
+          Indicative estimate
+        </span>
+        <strong dir="ltr" data-quote-estimate />
+      </div>
+    )
+  }
+  <button type="submit" class="button" data-submit-button disabled>
+    <span data-i18n="send.direct" data-he="שליחה לרפאל">Send to Rafael</span><span
+      aria-hidden="true">↗</span
     >
-    <a data-gmail target="_blank" rel="noreferrer" data-i18n="draft.gmail" data-he="פתיחה ב־Gmail ↗"
-      >Open Gmail ↗</a
-    >
-    <a data-mailto data-i18n="draft.mail" data-he="פתיחה ביישום הדואר ↗">Open email app ↗</a>
-  </div>
-  <span role="status"></span>
+  </button>
+  <p role="status" aria-live="polite" data-result></p>
+  <a href={'mailto:' + recipient} hidden data-fallback>{recipient}</a>
+  <noscript><a href={'mailto:' + recipient}>{recipient}</a></noscript>
 </div>
 <script>
-  import { composeLinks } from '../lib/mail-draft';
   import { validateEnquiry } from '../lib/validation';
   import { validateWorkOrder, estimateWorkOrder, formatEstimate } from '../lib/work-orders';
-
-  for (const panel of document.querySelectorAll<HTMLElement>('[data-draft]')) {
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-delivery]')) {
     const form = panel.closest('form')!;
-    const preview = panel.querySelector('textarea')!;
-    const status = panel.querySelector('[role=status]')!;
-    const gmail = panel.querySelector<HTMLAnchorElement>('[data-gmail]')!;
-    const mail = panel.querySelector<HTMLAnchorElement>('[data-mailto]')!;
+    const send = panel.querySelector<HTMLButtonElement>('button')!;
+    const status = panel.querySelector<HTMLElement>('[data-result]')!;
+    const fallback = panel.querySelector<HTMLAnchorElement>('[data-fallback]')!;
+    const range = panel.querySelector<HTMLElement>('[data-range]');
     const he = () => document.documentElement.lang === 'he';
-    function clear() {
-      panel.hidden = true;
-      status.textContent = '';
-      preview.value = '';
-      gmail.removeAttribute('href');
-      mail.removeAttribute('href');
+    const labels = {
+      idle: ['', ''],
+      pending: ['Sending…', 'שולח…'],
+      sent: ['Thank you. Your message was sent to Rafael.', 'תודה, הפנייה נשלחה לרפאל.'],
+      limited: [
+        'Too many attempts. Please wait a minute before trying again.',
+        'בוצעו ניסיונות רבים. אפשר לנסות שוב בעוד דקה.',
+      ],
+      failed: [
+        'We couldn’t confirm delivery. Your details are still here. Try again or contact Rafael directly.',
+        'לא התקבל אישור שליחה. הפרטים נשמרו בטופס. אפשר לנסות שוב או לפנות ישירות לרפאל.',
+      ],
+    };
+    let state: keyof typeof labels = 'idle';
+    function show(next: keyof typeof labels) {
+      state = next;
+      send.disabled = state === 'pending' || state === 'sent';
+      fallback.hidden = state !== 'failed';
+      status.textContent = labels[state][he() ? 1 : 0];
+    }
+    function updateRange() {
+      if (!range) return;
+      const data = Object.fromEntries(new FormData(form));
+      const type = String(data.projectType || '');
+      range.hidden = !type;
+      if (type)
+        range.querySelector('strong')!.textContent = formatEstimate(
+          estimateWorkOrder({
+            projectType: type,
+            timeline: String(data.timeline),
+            scope: String(data.scope).trim(),
+          }),
+        );
     }
     form.addEventListener('input', (event) => {
-      clear();
       const field = event.target;
       if (
         field instanceof HTMLInputElement ||
-        field instanceof HTMLTextAreaElement ||
-        field instanceof HTMLSelectElement
+        field instanceof HTMLSelectElement ||
+        field instanceof HTMLTextAreaElement
       )
         field.setCustomValidity('');
+      if (state !== 'pending') show('idle');
+      updateRange();
     });
-    form.addEventListener('reset', clear);
-    function prepare() {
+    window.addEventListener('dupaman:langchange', () => show(state));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (send.disabled) return;
       const fields = Object.fromEntries(new FormData(form));
-      const result = form.hasAttribute('data-work-order-form')
-        ? validateWorkOrder(fields)
-        : validateEnquiry(fields);
+      const result = range ? validateWorkOrder(fields) : validateEnquiry(fields);
       if (!result.ok) {
-        clear();
         const [key, msg] = Object.entries(result.errors)[0];
         const field = form.elements.namedItem(key) as HTMLInputElement;
         field.setCustomValidity(he() ? 'יש לבדוק את הפרטים בשדה הזה.' : msg);
         field.reportValidity();
         return;
       }
-      const data = result.data;
-      const estimate = 'scope' in data ? formatEstimate(estimateWorkOrder(data)) : '';
-      panel.querySelector<HTMLElement>('[data-range]')!.hidden = !estimate;
-      panel.querySelector('[data-quote-estimate]')!.textContent = estimate;
-      const lines: string[] = [];
-      for (const field of form.querySelectorAll('.field [name]')) {
-        if (
-          !(
-            field instanceof HTMLInputElement ||
-            field instanceof HTMLTextAreaElement ||
-            field instanceof HTMLSelectElement
-          ) ||
-          !field.value.trim()
-        )
-          continue;
-        const label = field.labels?.[0]?.textContent?.split(/[·(]/)[0].trim();
-        const value =
-          field instanceof HTMLSelectElement
-            ? field.selectedOptions[0].textContent!.trim()
-            : field.value.trim();
-        lines.push(label + ' — ' + value);
-      }
-      if (estimate) lines.push((he() ? 'אומדן ראשוני' : 'Indicative estimate') + ' — ' + estimate);
-      preview.value = lines.join('\n\n');
-      const links = composeLinks(
-        'DUPAMAN · ' + ('scope' in data ? data.projectType : data.interest),
-        preview.value,
-      );
-      gmail.href = links.gmail;
-      mail.href = links.mailto;
-      panel.querySelector<HTMLElement>('[data-paste]')!.hidden = !links.needsPaste;
-      panel.hidden = false;
-    }
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      prepare();
-      if (!panel.hidden) {
-        panel.focus({ preventScroll: true });
-        panel.scrollIntoView({ block: 'center' });
-      }
-    });
-    window.addEventListener('dupaman:langchange', () => {
-      if (!panel.hidden) prepare();
-    });
-    panel.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      show('pending');
+      const grid = form.querySelector<HTMLElement>('.form-grid')!;
+      grid.inert = true;
       try {
-        await navigator.clipboard.writeText(preview.value);
-        status.textContent = he() ? 'הטקסט הועתק.' : 'Text copied.';
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields),
+          signal: AbortSignal.timeout(25000),
+        });
+        if (response.status === 429) show('limited');
+        else if (response.ok && ((await response.json()) as { ok?: boolean })?.ok === true) {
+          form.reset();
+          show('sent');
+        } else show('failed');
       } catch {
-        preview.focus();
-        preview.select();
-        status.textContent = he()
-          ? 'הטקסט מסומן. יש לבחור בהעתקה.'
-          : 'Text selected. Choose Copy on your device.';
+        show('failed');
+      } finally {
+        grid.inert = false;
       }
     });
-    form.querySelector<HTMLButtonElement>('[data-submit-button]')!.disabled = false;
+    updateRange();
+    show('idle');
   }
 </script>
 <style>
-  :global(form:has([data-draft]) .field label),
+  :global(form:has([data-delivery]) .field label),
   [data-submit-button] {
     font-size: 14px;
     letter-spacing: 0.02em;
   }
-  :global(form:has([data-draft])) {
+  :global(form:has([data-delivery])) {
     min-width: 0;
   }
-  :global(form:has([data-draft]) .field :is(input, textarea, select)) {
+  :global(form:has([data-delivery]) .field :is(input, textarea, select)) {
     scroll-margin-top: 110px;
   }
-  .draft p[dir='ltr'] {
-    text-align: match-parent;
-  }
-
-  .draft-note,
-  .draft p,
-  .draft [role='status'] {
-    font: 15px/1.55 var(--sans);
-    color: #324344;
-    margin: 12px 0;
+  .delivery {
+    color: #183538;
     overflow-wrap: anywhere;
   }
-  .draft {
-    scroll-margin-top: 100px;
-    margin: 24px 0 0;
-    padding: 24px 0 0;
+  .range {
+    margin-top: 22px;
     border-top: 1px solid #846139;
-    color: #192f30;
+    padding-top: 20px;
   }
-  .draft h3,
-  .draft strong {
+  .range strong {
     display: block;
     font: 500 clamp(24px, 2.1vw, 34px)/1.2 var(--serif);
-    margin: 8px 0 18px;
+    margin-top: 10px;
   }
-  .draft textarea {
-    box-sizing: border-box;
-    width: 100%;
-    background: #fffcf394;
-    color: #172d2f;
-    border: 1px solid #736448;
-    padding: 14px;
-    font: 16px/1.5 var(--sans);
-    resize: vertical;
+  .delivery button:disabled {
+    cursor: default;
+    opacity: 0.65;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 14px 0;
-  }
-  .actions a,
-  .actions button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font: 500 15px var(--sans);
-    border-radius: 24px;
-    min-height: 44px;
-    padding: 8px 15px;
-    background: #183538;
-    color: #fff9ee;
-    cursor: pointer;
-    border: 1px solid #183538;
-    text-decoration: none;
-  }
-  .actions button {
-    background: transparent;
-    color: #183538;
-  }
-  .actions :is(a, button):hover {
-    background: #734822;
-    color: white;
-  }
-  .draft [data-paste] {
-    font-weight: 600;
-    color: #653916;
+  .delivery p:not(:empty) {
+    margin: 16px 0 6px;
+    font: 500 17px/1.55 var(--sans);
   }
 </style>

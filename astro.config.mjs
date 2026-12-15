@@ -40,6 +40,15 @@ export default defineConfig({
     checkOrigin: true,
   },
   vite: {
+    resolve: {
+      alias: localNodeBuild
+        ? {
+            'cloudflare:workers': fileURLToPath(
+              new URL('./src/lib/local-contact.ts', import.meta.url),
+            ),
+          }
+        : {},
+    },
     tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)),
   },
 });

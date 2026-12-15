@@ -16,6 +16,8 @@
   "observability": {
     "enabled": true,
   },
+  "send_email": [{ "name": "CONTACT_MAIL", "destination_address": "rafiargsnti221169@gmail.com" }],
+  "ratelimits": [{ "name":"CONTACT_LIMIT", "namespace_id":"20281215", "simple":{"limit":3,"period":60} }],
   "vars": {
     "PUBLIC_SITE_URL": "https://dupaman.com",
     "MOTHERDUCK_DATABASE": "דופמין",
