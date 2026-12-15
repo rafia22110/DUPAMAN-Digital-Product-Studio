@@ -4,6 +4,8 @@ export const prerender = true;
 import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import Opal from '../components/Opal.astro';
+import Walkthrough from '../components/Walkthrough.astro';
 import GalleryGates from '../components/GalleryGates.astro';
 import ContactForm from '../components/ContactForm.astro';
 import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
@@ -17,19 +19,7 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
 >
   <section class="hero" id="home" aria-labelledby="hero-title">
     <div class="hero-visual">
-      <img
-        src="/visuals/ornate-glass-atelier.svg"
-        alt="DUPAMAN’s original golden botanical atelier illustration"
-        width="560"
-        height="720"
-        fetchpriority="high"
-      />
-      <div class="visual-aura" aria-hidden="true"></div>
-      <div class="hero-arch arch-outer" aria-hidden="true"></div>
-      <div class="hero-arch arch-inner" aria-hidden="true"></div>
-      <span class="visual-note note-a">ORIGINAL ORNAMENT · EST. 2024</span>
-      <span class="visual-note note-b">HUMAN DIRECTION · DIGITAL CRAFT</span>
-      <p class="hero-index"><i>✦</i> &nbsp; STUDIO MARK / 01</p>
+      <Opal />
     </div>
     <div class="hero-content">
       <p class="eyebrow" data-i18n="hero.eyebrow">
@@ -46,87 +36,34 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
       </div>
       <h1 id="hero-title">Digital <em>Soul.</em></h1>
       <p class="hero-lead" data-i18n="hero.lead">
-        We are an independent creative technology studio crafting elevated websites, expressive
-        identities, applied AI systems and visual stories with an unmistakable point of view.
+        Rafael Argenti’s studio for digital products, conversational agents and packaging design.
       </p>
       <div class="hero-actions">
-        <a class="button" href="#contact" data-i18n="hero.cta.start"
-          >Start a project <span aria-hidden="true">↗</span></a
-        >
-        <a class="underlink" href="#work" data-i18n="hero.cta.explore"
-          >Explore the work <span aria-hidden="true">↓</span></a
-        >
+        <a class="button" href="#work" data-i18n="j.explore">Explore the work ↓</a>
+        <a class="underlink" href="/work/lab/living-interface/">REVEAL ↗</a>
       </div>
     </div>
-    <div class="hero-foot" aria-hidden="true">
-      <span>SCROLL TO DISCOVER &nbsp; ↓</span>
-      <span>DESIGN · TECHNOLOGY · CULTURE</span>
-    </div>
   </section>
-
-  <section class="vision section-pad" id="studio" aria-labelledby="vision-title">
-    <div class="section-meta reveal">
-      <span>01 — OUR PHILOSOPHY</span><span>FORM WITH FEELING</span>
-    </div>
-    <div class="vision-grid">
-      <h2 class="display-title reveal" id="vision-title">
-        Technology,
-        <em>with a soul.</em>
-      </h2>
-      <div class="reveal">
-        <p class="lead" data-i18n="studio.lead">
-          We believe the most memorable digital experiences feel less like software and more like a
-          point of view.
-        </p>
-        <p data-i18n="studio.body">
-          DUPAMAN brings strategy, design and engineering into one deliberate process. Every
-          interaction has a reason. Every visual choice carries character. Every system is shaped
-          around the people it needs to move.
-        </p>
-        <a class="text-link" href="#about" data-i18n="studio.link"
-          >The studio behind the work <span aria-hidden="true">↗</span></a
-        >
-      </div>
-    </div>
-    <div class="stem-divider reveal" aria-hidden="true">
-      <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
-        <path
-          d="M0 52C190 8 360 93 575 51s379-33 625 1M600 53c-3-32 11-47 33-49m-26 43c8-26 21-33 39-30M599 58c-14-19-29-19-43-8m47 3c15-15 29-14 43-2"
-          fill="none"
-          stroke="currentColor"></path>
-      </svg>
-    </div>
-  </section>
-
   <section class="work section-pad" id="work" aria-labelledby="work-title">
-    <div class="section-meta reveal">
-      <span>02 — THE GALLERY</span><span>SELECTED CREATIVE WORLDS</span>
-    </div>
-    <div class="work-heading">
-      <h2 class="display-title reveal" id="work-title">
-        The Gallery of <em>Digital Creation.</em>
-      </h2>
-      <p class="reveal" data-i18n="work.subtitle">
-        Six gateways. A world of possibilities behind each one.
+    <div class="invitation">
+      <div>
+        <p class="eyebrow" data-i18n="j.collection">01 · CAPABILITY SHOWCASE</p>
+        <h2 id="work-title" data-i18n="j.work">This could be yours.</h2>
+      </div>
+      <p data-i18n="j.intro">
+        Turn a photo into a sculpture, talk to Emily or explore the San Francisco waterfront through
+        two designs for Pier 15.
       </p>
-    </div>
-    <GalleryGates />
+    </div><span id="collection-motion"></span><span id="collection-immersive"></span><GalleryGates
+    />
   </section>
-
   <section class="projects section-pad" id="projects" aria-labelledby="projects-title">
     <div class="section-meta reveal">
-      <span>03 — SELECTED PROJECTS</span><span>CONCEPTS / LIVE SYSTEMS</span>
+      <span data-i18n="yam.section">02 · FLAGSHIP</span><span data-i18n="yam.project"
+        >INDEPENDENT PROJECT</span
+      >
     </div>
-    <div class="projects-intro">
-      <h2 class="display-title reveal" id="projects-title">
-        Built worlds.<br /><em>Living ideas.</em>
-      </h2>
-      <p class="reveal">
-        A selection of independent concepts and developing products. Each combines a precise digital
-        experience with a distinctive visual language.
-      </p>
-    </div>
-
+    <h2 id="projects-title" class="display-title" data-i18n="yam.heading">A community online.</h2>
     <article class="featured-project reveal" aria-labelledby="featured-title">
       <a
         class="featured-art"
@@ -218,71 +155,86 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
         </a>
       </div>
     </article>
+  </section>
 
-    <p class="projects-note reveal">
-      Independent concepts and products. No proprietary third-party artwork is used without
-      permission or an explicit licence.
-    </p>
+  <Walkthrough product="yam" />
+  <section class="vision section-pad" id="studio" aria-labelledby="vision-title">
+    <div class="section-meta reveal">
+      <span data-i18n="meta.studio" data-he="03 · הגישה שלנו">03 · OUR PHILOSOPHY</span><span
+        data-i18n="meta.form"
+        data-he="צורה ורגש">FORM WITH FEELING</span
+      >
+    </div>
+    <div class="vision-grid">
+      <h2
+        class="display-title reveal"
+        id="vision-title"
+        data-i18n="studio.header"
+        data-he="טכנולוגיה עם נשמה."
+      >
+        Technology,
+        <em>with a soul.</em>
+      </h2>
+      <div class="reveal">
+        <p class="lead" data-i18n="studio.lead">
+          We believe the most memorable digital experiences feel less like software and more like a
+          point of view.
+        </p>
+        <p data-i18n="studio.body">
+          DUPAMAN brings strategy, design and engineering into one deliberate process. Every
+          interaction has a reason. Every visual choice carries character. Every system is shaped
+          around the people it needs to move.
+        </p>
+        <a class="text-link" href="#about" data-i18n="studio.link"
+          >The studio behind the work <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+    <div class="stem-divider reveal" aria-hidden="true">
+      <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path
+          d="M0 52C190 8 360 93 575 51s379-33 625 1M600 53c-3-32 11-47 33-49m-26 43c8-26 21-33 39-30M599 58c-14-19-29-19-43-8m47 3c15-15 29-14 43-2"
+          fill="none"
+          stroke="currentColor"></path>
+      </svg>
+    </div>
   </section>
 
   <section class="atelier section-pad" id="atelier" aria-labelledby="atelier-title">
     <div class="section-meta reveal">
-      <span>04 — THE ATELIER</span><span>INDEPENDENT BY DESIGN</span>
+      <span data-i18n="meta.work" data-he="04 · בסטודיו">04 · THE ATELIER</span><span
+        data-i18n="meta.custom"
+        data-he="עיצוב בהתאמה אישית">CUSTOM DESIGN</span
+      >
     </div>
     <div class="atelier-grid">
       <div class="atelier-art reveal">
         <div class="ornament-frame" aria-hidden="true">
-          <svg viewBox="0 0 400 520">
-            <defs>
-              <radialGradient id="atrium" cx="50%" cy="43%" r="60%">
-                <stop offset="0" stop-color="#c8b27e"></stop>
-                <stop offset="0.5" stop-color="#718c6d"></stop>
-                <stop offset="1" stop-color="#17392e"></stop>
-              </radialGradient>
-            </defs>
-            <path
-              d="M200 12C105 12 48 71 48 166v326h304V166C352 71 295 12 200 12Z"
-              fill="none"
-              stroke="#c8ab70"></path>
-            <path
-              d="M200 30C119 30 67 85 67 171v306h266V171c0-86-52-141-133-141Z"
-              fill="url(#atrium)"
-              opacity=".63"></path>
-            <path
-              d="M200 46v430M76 304h248M200 94c-54 57-43 117 0 160 43-43 54-103 0-160Zm0 160c-52 47-42 95 0 137 42-42 52-90 0-137ZM109 196c39-6 70 12 91 55-11-51-43-73-91-55Zm182 0c-39-6-70 12-91 55 11-51 43-73 91-55ZM109 361c39 6 70-12 91-55-11 51-43 73-91 55Zm182 0c-39 6-70-12-91-55 11 51 43 73 91 55Z"
-              fill="none"
-              stroke="#e2c991"
-              stroke-width="1.3"></path>
-            <circle cx="200" cy="254" r="35" fill="none" stroke="#e2c991"></circle>
-            <circle cx="200" cy="351" r="22" fill="none" stroke="#e2c991"></circle>
-            <path d="M200 10 215 38l-15 20-15-20Zm0 474 15-28-15-20-15 20Z" fill="#e2c991"></path>
-          </svg>
+          <svg viewBox="-300 -300 600 600"><use href="#jewel-bloom"></use></svg>
         </div>
-        <span class="art-caption">ORNAMENT STUDY Nº 04 · DIGITAL / INFINITE</span>
       </div>
       <div class="atelier-copy">
-        <p class="eyebrow reveal">A studio, not a production line</p>
-        <h2 class="display-title reveal" id="atelier-title">
-          Small by design.<br /><em>Deep by nature.</em>
+        <a href="/projects/dopamint/" class="underlink">DOPAMINT ↗</a>
+        <p class="eyebrow reveal" data-i18n="j.process">FROM CONCEPT TO COMMISSION</p>
+        <h2 class="display-title reveal" id="atelier-title" data-i18n="j.make">
+          Make it your own.
         </h2>
-        <p class="reveal">
-          DUPAMAN is an independent atelier where strategy, creative direction and technology meet
-          without layers of handover. The person imagining the experience stays close to the people
-          building it.
+        <p class="reveal" data-i18n="j.example">
+          Explore the event planning bot, open Emily’s voice interface or visit the winery demo.
         </p>
-        <p class="reveal">
-          That means fewer, more considered projects, direct collaboration and digital work that
-          keeps its character from first sketch to final release.
+        <p class="reveal" data-i18n="j.pick">
+          Choose a detail you like and tell Rafael what your customers need to do.
         </p>
-        <a class="text-link reveal" href="#contact"
-          >Build something with us <span aria-hidden="true">↗</span></a
-        >
+        <a class="text-link reveal" href="#contact" data-i18n="j.adapt">Discuss your version ↗</a>
       </div>
     </div>
   </section>
-
   <section class="rafael section-pad" id="about" aria-labelledby="about-title">
-    <div class="section-meta reveal"><span>05 — FOUNDER</span><span>RAFAEL ARGENTI</span></div>
+    <div class="section-meta reveal">
+      <span data-i18n="meta.founder" data-he="05 · המייסד">05 · FOUNDER</span><span
+        >RAFAEL ARGENTI</span
+      >
+    </div>
     <div class="rafael-grid">
       <figure class="founder-portrait reveal">
         <Image
@@ -308,17 +260,26 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
           Creative technologist, designer and builder working between culture, commerce and
           artificial intelligence.
         </p>
-        <p class="reveal">
+        <p
+          class="reveal"
+          data-i18n="founder.intro"
+          data-he="רפאל הקים את DUPAMAN כדי ללוות רעיונות מהסקיצה הראשונה ועד להשקה. בסטודיו הוא יוצר אתרים, מוצרים חכמים ושפה חזותית למותגים."
+        >
           Rafael founded DUPAMAN to make digital work with more authorship and less distance between
           an idea and its execution. The studio’s practice spans expressive websites, intelligent
           products, identity systems and campaign worlds.
         </p>
-        <p class="reveal">
+        <p
+          class="reveal"
+          data-i18n="founder.where"
+          data-he="הסטודיו פועל מישראל ומשתף פעולה עם אנשים וארגונים בארץ ובעולם."
+        >
           Based in Israel and collaborating internationally, DUPAMAN partners with ambitious people
           who value clarity, character and the kind of detail that makes an experience endure.
         </p>
         <a class="text-link reveal" href="#contact"
-          >Start a conversation <span aria-hidden="true">↗</span></a
+          ><span data-i18n="start.chat" data-he="נתחיל בשיחה">Start a conversation</span>
+          <span aria-hidden="true">↗</span></a
         >
       </div>
     </div>
@@ -326,83 +287,166 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
 
   <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
     <div class="section-meta reveal">
-      <span>06 — START A PROJECT</span><span>OPEN FOR SELECT COLLABORATIONS</span>
+      <span data-i18n="meta.contact" data-he="06 · מתחילים פרויקט">06 · START A PROJECT</span><span
+        data-i18n="meta.together"
+        data-he="שיתופי פעולה">OPEN FOR SELECT COLLABORATIONS</span
+      >
     </div>
     <div class="contact-grid">
       <div>
         <p class="eyebrow reveal" data-i18n="contact.eyebrow">A considered beginning</p>
-        <h2 class="display-title reveal" id="contact-title">
-          Tell us what<br /><em>you feel.</em>
+        <h2 class="display-title reveal" id="contact-title" data-i18n="j.contact">
+          What caught your eye?
         </h2>
         <p class="reveal" data-i18n="contact.body">
-          A launch, an idea, a difficult digital problem or a world waiting to exist — send a
-          thoughtful note and we will reply personally.
+          Tell Rafael which example you liked, who you want to reach and what you’d like to change.
         </p>
         <a class="email-link reveal" href="mailto:rafiargsnti221169@gmail.com"
           >rafiargsnti221169@gmail.com</a
         >
         <p class="quote-link reveal">
-          Need a structured scope? <a href="/quote/">Create a work order and planning estimate →</a>
+          <span data-i18n="scope" data-he="יש לך כבר אפיון?">Need a structured scope?</span>
+          <a data-i18n="scope.link" data-he="להזמנת עבודה ואומדן ראשוני" href="/quote/"
+            >Create a work order and planning estimate →</a
+          >
         </p>
       </div>
       <ContactForm />
     </div>
   </section>
-
-  <script>
-    import { initEnquiryForm } from '../scripts/enquiry';
-
-    initEnquiryForm();
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealElements = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealElements.forEach((element) => element.classList.add('is-visible'));
-    } else {
-      document.documentElement.classList.add('motion-ready');
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -8%' },
-      );
-      revealElements.forEach((element) => observer.observe(element));
-    }
-
-    if (!reducedMotion) {
-      const connection = navigator as Navigator & {
-        connection?: { saveData?: boolean };
-      };
-      if (!connection.connection?.saveData) {
-        Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-          ([gsapModule, scrollTriggerModule]) => {
-            const gsap = gsapModule.gsap;
-            const ScrollTrigger = scrollTriggerModule.ScrollTrigger;
-            gsap.registerPlugin(ScrollTrigger);
-            gsap.to('.hero-visual > img', {
-              yPercent: 7,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true,
-              },
-            });
-          },
-        );
-      }
-    }
-  </script>
 </BaseLayout>
 
+<script>
+  import { initEnquiryForm } from '../scripts/enquiry';
+
+  initEnquiryForm();
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealElements = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((element) => element.classList.add('is-visible'));
+  } else {
+    document.documentElement.classList.add('motion-ready');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8%' },
+    );
+    revealElements.forEach((element) => observer.observe(element));
+  }
+</script>
+
 <style>
+  .invitation {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 6%;
+    align-items: center;
+    margin: 8px 0 34px;
+  }
+  .invitation .eyebrow {
+    margin-bottom: 10px;
+  }
+  .invitation > p {
+    max-width: 56ch;
+    font-size: 16px;
+    color: #3e4a48;
+    line-height: 1.75;
+  }
+  #projects-title {
+    padding-block: 42px;
+    font-size: clamp(42px, 5vw, 76px);
+  }
+  .ornament-frame {
+    border: 1px solid #cda8738c;
+    border-radius: 50% 50% 0 0;
+    padding: 10% 6%;
+    background: radial-gradient(ellipse, #335350, #111920);
+    box-shadow:
+      inset 0 0 0 7px #101719,
+      inset 0 0 0 8px #bc986260;
+  }
+  .ornament-frame svg {
+    display: block;
+  }
+  @media (max-width: 850px) {
+    .invitation {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 20px;
+    }
+    .invitation > p {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+  }
+
+  .hero {
+    background: radial-gradient(ellipse at 28% 54%, #204443, transparent 48%), #101718;
+    min-height: auto;
+    max-height: none;
+    padding: 110px 5vw 44px;
+    grid-template-columns: 48% 52%;
+    border-bottom: 1px solid #99774a;
+  }
+  .hero-visual {
+    min-height: 0;
+    height: auto;
+    background: none;
+  }
+  .hero-content {
+    padding: 48px 7%;
+    background: none;
+  }
+  .hero-content:before {
+    display: none;
+  }
+  .hero h1 {
+    line-height: 1;
+  }
+  .work {
+    padding-block: 40px 64px;
+  }
+  #work-title {
+    font: 500 clamp(38px, 4vw, 66px)/1.2 var(--serif);
+    margin: 0;
+  }
+  @media (max-width: 800px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      padding: 94px 5vw 36px;
+    }
+    .hero-content {
+      min-height: 0;
+      padding: 16px 0 0;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 15vw, 76px);
+      margin: 10px 0;
+    }
+    .ornament-line {
+      display: none;
+    }
+    .hero-actions {
+      justify-content: center;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .hero-lead {
+      line-height: 1.6;
+    }
+  }
+
   .filters small {
     color: var(--gold-light);
     font-size: 11px;
@@ -432,6 +476,7 @@ import founderPortrait from '../assets/brand/rafael-argenti-v2.jpg';
   }
 
   .quote-link a {
+    margin-inline-start: 0.4em;
     color: var(--ink);
     text-underline-offset: 4px;
   }

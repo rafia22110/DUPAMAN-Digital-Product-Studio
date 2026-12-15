@@ -9,6 +9,7 @@ const localNodeBuild = process.env.ASTRO_ADAPTER === 'node';
 
 export default defineConfig({
   site,
+  devToolbar: { enabled: false },
   output: 'server',
   // Authentication sessions live in MotherDuck and the app's own HttpOnly
   // cookie. Astro's optional KV-backed session API is not used.

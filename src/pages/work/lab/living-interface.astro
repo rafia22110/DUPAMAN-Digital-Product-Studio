@@ -1,0 +1,319 @@
+---
+export const prerender = true;
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Adapt from '../../../components/Adapt.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { publicDopamintItems } from '../../../data/dopamint';
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../assets/dopamint/originals/*.jpg',
+  { eager: true },
+);
+---
+
+<BaseLayout
+  title="REVEAL · DOPAMINT | DUPAMAN"
+  description="Uncover the DOPAMINT packaging viewer."
+>
+  <section class="lab">
+    <h1>REVEAL</h1>
+    <p data-i18n="r.help">
+      Explore through the surface, erase with a drag or open the packaging viewer. Use arrows and
+      Space on the cover.
+    </p>
+    <noscript
+      ><style is:global>
+        .lab .stage,
+        .lab .tools,
+        .lab p {
+          display: none;
+        }
+      </style></noscript
+    ><div class="tools">
+      {
+        ['Explore', 'Erase', 'Open', 'Reset'].map((name) => (
+          <button data-mode={name} data-i18n={'r.' + name}>
+            {name}
+          </button>
+        ))
+      }
+    </div>
+    <div class="stage">
+      <div id="viewer" aria-live="polite" inert>
+        {
+          publicDopamintItems.map((item, i) => (
+            <figure hidden={i !== 0}>
+              <Image
+                src={assets['../../../assets/dopamint/originals/' + item.file].default}
+                width={900}
+                alt={item.alt}
+                loading={i ? 'lazy' : 'eager'}
+              />
+              <figcaption>
+                {i + 1} / {publicDopamintItems.length} · {item.title}
+              </figcaption>
+            </figure>
+          ))
+        }
+        <button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next"
+          >→</button
+        >
+      </div>
+      <canvas dir="ltr" tabindex="0" aria-label="DOPAMINT" role="application"></canvas>
+    </div>
+    <a href="/projects/dopamint/" target="_blank" rel="noopener">DOPAMINT ↗</a> · <span
+      data-i18n="r.study">Packaging study · AI-assisted visualization</span
+    >
+  </section><Adapt product="reveal" />
+</BaseLayout>
+<style>
+  .lab {
+    padding: 24px 4vw 40px;
+    text-align: center;
+    background: #10191a;
+    color: #efe8da;
+    min-height: 100vh;
+  }
+  h1 {
+    margin: 0;
+    font: 500 clamp(46px, 6vw, 82px)/1 var(--serif);
+    letter-spacing: 0.08em;
+  }
+  p,
+  .lab {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  p {
+    max-width: 620px;
+    margin: 14px auto;
+    color: #ced9d6;
+  }
+  .tools {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 16px auto;
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid #b89b6688;
+    background: #111b1b;
+    color: #f6e4be;
+    padding: 0 clamp(8px, 2vw, 24px);
+    min-height: 46px;
+    font-size: 14px;
+  }
+  button[aria-pressed='true'],
+  button:hover {
+    background: #e6cea0;
+    color: #171b19;
+  }
+  .stage {
+    position: relative;
+    max-width: 910px;
+    height: clamp(340px, 49svh, 620px);
+    margin: 0 auto 22px;
+    border: 1px solid #be9865;
+    box-shadow:
+      0 0 0 4px #10191a,
+      0 0 0 5px #755d4166;
+    overflow: hidden;
+    background: #09100f;
+  }
+  canvas,
+  #viewer,
+  figure {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  canvas {
+    touch-action: pan-y;
+    outline-offset: -5px;
+    transition: opacity 0.25s;
+  }
+  canvas.paint {
+    touch-action: none;
+  }
+  canvas.open {
+    opacity: 0;
+    pointer-events: none;
+  }
+  figure img {
+    width: 100%;
+    height: calc(100% - 56px);
+    object-fit: contain;
+  }
+  figcaption {
+    line-height: 48px;
+    font-size: 13px;
+  }
+  #viewer button {
+    position: absolute;
+    bottom: 5px;
+    width: 46px;
+    padding: 0;
+    font-size: 22px;
+  }
+  #prev {
+    left: 4px;
+  }
+  #next {
+    right: 4px;
+  }
+  a {
+    color: #eac990;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas {
+      transition: none;
+    }
+  }
+</style>
+<script>
+  const stage = document.querySelector<HTMLElement>('.stage')!,
+    c = stage.querySelector('canvas')!,
+    ctx = c.getContext('2d')!,
+    viewer = stage.querySelector<HTMLElement>('#viewer')!;
+  const slides = viewer.querySelectorAll('figure'),
+    buttons = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  let index = 0;
+  function change(step: number) {
+    slides[index].hidden = true;
+    index = (index + step + slides.length) % slides.length;
+    slides[index].hidden = false;
+  }
+  viewer.querySelector<HTMLButtonElement>('#prev')!.onclick = () => change(-1);
+  viewer.querySelector<HTMLButtonElement>('#next')!.onclick = () => change(1);
+  const base = document.createElement('canvas'),
+    g = base.getContext('2d')!;
+  let mode = 'Reset',
+    x = 0.5,
+    y = 0.5,
+    active = -1,
+    frame = 0;
+  function cover() {
+    g.direction = 'ltr';
+    const w = c.width,
+      h = c.height;
+    const bg = g.createRadialGradient(w * 0.5, h * 0.48, 0, w * 0.5, h * 0.5, w * 0.66);
+    bg.addColorStop(0, '#273739');
+    bg.addColorStop(1, '#101214');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    g.lineWidth = 1;
+    g.strokeStyle = '#a38d65';
+    g.strokeRect(12, 12, w - 24, h - 24);
+    const size = Math.min(w * 0.14, h * 0.32);
+    g.font = size + 'px "Cormorant Garamond",serif';
+    const left = (w - g.measureText('DOPAMINT').width) / 2;
+    g.fillStyle = '#efe8da';
+    g.fillText('DOPA', left, h * 0.5 + size * 0.3);
+    const mid = left + g.measureText('DOPA').width;
+    g.font = 'italic ' + g.font;
+    g.fillStyle = '#e6c793';
+    g.fillText('MINT', mid, h * 0.5 + size * 0.3);
+  }
+  function paint() {
+    frame = 0;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(base, 0, 0);
+    if (mode !== 'Explore') return;
+    const a = x * c.width,
+      b = y * c.height,
+      r = Math.min(c.width, c.height) * 0.28;
+    const light = ctx.createRadialGradient(a, b, r * 0.64, a, b, r);
+    light.addColorStop(0, 'black');
+    light.addColorStop(1, 'transparent');
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = light;
+    ctx.fillRect(a - r, b - r, r * 2, r * 2);
+  }
+  function resize() {
+    const scale = Math.min(devicePixelRatio, 2);
+    const old = document.createElement('canvas');
+    old.width = c.width;
+    old.height = c.height;
+    old.getContext('2d')!.drawImage(base, 0, 0);
+    base.width = c.width = Math.round(stage.clientWidth * scale);
+    base.height = c.height = Math.round(stage.clientHeight * scale);
+    if (mode === 'Erase') g.drawImage(old, 0, 0, c.width, c.height);
+    else cover();
+    paint();
+  }
+  new ResizeObserver(resize).observe(stage);
+  document.fonts.ready.then(() => {
+    if (mode === 'Reset') {
+      cover();
+      paint();
+    }
+  });
+  function select(next: string) {
+    mode = next;
+    active = -1;
+    const open = mode === 'Open';
+    viewer.inert = !open;
+    c.inert = open;
+    c.classList.toggle('open', open);
+    c.classList.toggle('paint', mode === 'Erase');
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    if (mode === 'Reset') {
+      x = y = 0.5;
+      cover();
+    }
+    paint();
+    if (open) viewer.querySelector('button')!.focus({ preventScroll: true });
+    else c.focus({ preventScroll: true });
+  }
+  buttons.forEach((b) => (b.onclick = () => select(b.dataset.mode!)));
+  function move(a: number, b: number, erase: boolean) {
+    const px = x,
+      py = y;
+    x = Math.max(0, Math.min(1, a));
+    y = Math.max(0, Math.min(1, b));
+    if (erase) {
+      g.globalCompositeOperation = 'destination-out';
+      g.lineCap = 'round';
+      g.lineWidth = Math.min(c.width, c.height) * 0.19;
+      g.beginPath();
+      g.moveTo(px * c.width, py * c.height);
+      g.lineTo(x * c.width + 0.01, y * c.height);
+      g.strokeStyle = 'black';
+      g.stroke();
+      g.globalCompositeOperation = 'source-over';
+    }
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  c.onpointerdown = (e) => {
+    if (mode === 'Reset') select('Explore');
+    if (mode === 'Erase') {
+      active = e.pointerId;
+      c.setPointerCapture(active);
+    }
+    x = e.offsetX / c.clientWidth;
+    y = e.offsetY / c.clientHeight;
+    move(x, y, mode === 'Erase');
+  };
+  c.onpointermove = (e) => {
+    if (mode === 'Explore' || active === e.pointerId)
+      move(e.offsetX / c.clientWidth, e.offsetY / c.clientHeight, mode === 'Erase');
+  };
+  c.onlostpointercapture = () => (active = -1);
+  c.onkeydown = (e) => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) return;
+    e.preventDefault();
+    if (mode === 'Reset') select('Explore');
+    move(
+      x + (e.key === 'ArrowRight' ? 0.06 : e.key === 'ArrowLeft' ? -0.06 : 0),
+      y + (e.key === 'ArrowDown' ? 0.06 : e.key === 'ArrowUp' ? -0.06 : 0),
+      mode === 'Erase',
+    );
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mode !== 'Reset') select('Reset');
+  });
+</script>

@@ -1,0 +1,65 @@
+---
+import Opal from './Opal.astro';
+interface Props {
+  echo?: boolean;
+}
+const { echo = false } = Astro.props;
+---
+
+<div class:list={['crest', { echo }]} aria-hidden="true">
+  {
+    [0, 1].map((side) => (
+      <>
+        {side === 1 &&
+          (echo ? (
+            <svg class="bud" viewBox="-300 -300 600 600">
+              <use href="#jewel-bloom" />
+            </svg>
+          ) : (
+            <Opal />
+          ))}
+        <svg class="wing" viewBox="0 0 440 58" fill="none" preserveAspectRatio="xMaxYMid meet">
+          <path
+            d="M0 29H232C300 29 325 1 394 29C343 13 342 50 306 41C279 34 320 27 329 24M100 33H226C310 33 340 6 405 36L439 29L405 22C353 54 352 49 323 28"
+            stroke="currentColor"
+            stroke-width=".9"
+          />
+          <path
+            d="M388 29Q401 16 417 29Q401 42 388 29 M236 29 Q275 27 291 12 Q282 30 236 29"
+            fill="#a9cdca"
+            stroke="currentColor"
+          />
+          <circle r="3" cx="376" cy="29" fill="currentColor" />
+        </svg>
+      </>
+    ))
+  }
+</div>
+<style>
+  .crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    background: #101719;
+    position: relative;
+    color: #c5a372;
+    padding: 14px 5vw 0;
+  }
+  .crest.echo {
+    padding: 22px 5vw;
+  }
+  .crest :global(.opal),
+  .bud {
+    flex: none;
+    width: clamp(42px, 4.4vw, 68px);
+    height: auto;
+  }
+  .wing {
+    width: min(36%, 440px);
+    height: auto;
+  }
+  .wing:last-child {
+    transform: scaleX(-1);
+  }
+</style>

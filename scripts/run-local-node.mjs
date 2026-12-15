@@ -9,7 +9,7 @@ const commands = {
   },
   start: {
     args: [fileURLToPath(new URL('../dist/server/entry.mjs', import.meta.url))],
-    env: { HOST: '0.0.0.0', PORT: '4321' },
+    env: { HOST: process.env.HOST || '0.0.0.0', PORT: process.env.PORT || '4321' },
   },
 };
 

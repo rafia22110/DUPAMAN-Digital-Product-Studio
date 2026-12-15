@@ -1,0 +1,127 @@
+---
+const colors = [
+  '#142a36',
+  '#77c9ca',
+  '#f3efe0',
+  '#8a79b1',
+  '#673e54',
+  '#eeb994',
+  '#fff8db',
+  '#9ccacc',
+  '#34415a',
+  '#161921',
+];
+const rays = Array.from({ length: 6 }, (_, i) => i * 60);
+---
+
+<svg class="opal" viewBox="-300 -300 600 600" aria-hidden="true">
+  <defs>
+    <linearGradient id="silk" x2="1" y2=".28"
+      >{colors.map((color, i) => <stop offset={i / 9} stop-color={color} />)}</linearGradient
+    >
+    <linearGradient id="edge" x2=".32" y2="1"
+      ><stop stop-color="#ffe4ab"></stop><stop offset=".36" stop-color="#916238"></stop><stop
+        offset=".63"
+        stop-color="#ffedbd"></stop><stop offset="1" stop-color="#67482c"></stop></linearGradient
+    >
+    <radialGradient id="gem" cx=".34" cy=".25" r=".75"
+      ><stop stop-color="white"></stop><stop offset=".2" stop-color="#ffdfa2"></stop><stop
+        offset=".64"
+        stop-color="#a45116"></stop><stop offset=".92" stop-color="#512b10"></stop><stop
+        offset="1"
+        stop-color="#ffe3a2"></stop></radialGradient
+    >
+    <linearGradient id="depth" x2="0" y2="1"
+      ><stop stop-color="#191b31" stop-opacity=".35"></stop><stop
+        offset=".25"
+        stop-color="#ffeec9"
+        stop-opacity=".1"></stop><stop offset=".7" stop-color="#122d39" stop-opacity=".86"
+      ></stop><stop offset="1" stop-color="#d88842"></stop></linearGradient
+    >
+    <path
+      id="blade"
+      d="M0 0 C-32 -65 -130 -119 -42 -185 Q-16 -201 0 -229 C8 -192 81 -197 71 -125 S8 -67 0 0Z"
+    ></path>
+  </defs><g id="jewel-bloom">
+    <g fill="none" stroke="url(#edge)">
+      {[240, 246, 277].map((r) => <circle r={r} opacity=".65" />)}
+      {
+        rays.map((a) => (
+          <g transform={'rotate(' + a + ')'}>
+            <path d="M-140 -241 Q-5 -270 0 -292 Q5 -270 140 -241 M-138 -240 C-120 -144 -25 -154 0 -242 C25 -154 120 -144 138 -240" />
+            <circle cy="-246" r="6" fill="url(#gem)" />
+            <g transform="rotate(30)">
+              <path d="M0 -279 C-70 -171 72 -144 0 -45 C-72 -144 70 -171 0 -279" fill="#10282c" />
+              <path d="M0 -255 Q-27 -194 0 -162 Q27 -194 0 -255" fill="url(#silk)" />
+              <path d="M0 -258V-67" />
+            </g>
+          </g>
+        ))
+      }
+    </g>
+    {
+      rays.map((a) => (
+        <g transform={'rotate(' + a + ')'}>
+          <>
+            <use href="#blade" fill="url(#silk)" />
+            <use href="#blade" fill="url(#depth)" stroke="url(#edge)" stroke-width="3" />
+          </>
+          {Array.from({ length: 27 }, (_, i) => i - 13).map((i) => (
+            <path
+              d={'M0 -12 C' + (i * 2 - 12) + ' -78 ' + (i * 8 + 20) + ' -133 0 -222'}
+              fill="none"
+              stroke={i % 3 ? '#ffebce' : '#281d38'}
+              opacity=".46"
+              stroke-width={i === 0 ? 2 : 0.65}
+            />
+          ))}
+          <path
+            d="M0 -16 Q-35 -114 0 -166 Q35 -114 0 -16"
+            stroke="url(#edge)"
+            stroke-width="2"
+            fill="url(#depth)"
+          />
+          <circle cy="-80" r="5" fill="url(#gem)" />
+        </g>
+      ))
+    }
+    {
+      Array.from({ length: 24 }, (_, i) => (
+        <circle
+          transform={'rotate(' + 15 * i + ')'}
+          cy={i % 2 ? -34 : -43}
+          r="6"
+          fill="url(#gem)"
+        />
+      ))
+    }
+    <circle r="29" fill="url(#gem)" stroke="url(#edge)" stroke-width="4"></circle>
+  </g></svg
+>
+<style>
+  .opal {
+    width: min(90%, 58vh);
+    filter: drop-shadow(0 14px 14px #0009);
+    transform: perspective(800px) rotateY(var(--tilt, 0deg));
+    transition: transform 0.36s;
+  }
+  @media (max-width: 800px) {
+    .opal {
+      width: 245px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .opal {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+<script>
+  const opal = document.querySelector<SVGElement>('.opal')!;
+  opal.onpointermove = (e) => {
+    const box = opal.getBoundingClientRect();
+    opal.style.setProperty('--tilt', ((e.clientX - box.left) / box.width - 0.5) * 18 + 'deg');
+  };
+  opal.onpointerleave = () => opal.style.removeProperty('--tilt');
+</script>

@@ -1,0 +1,19 @@
+---
+import { showcase, type Exhibit, type Product } from '../data/showcase';
+interface Props {
+  product: Product;
+}
+const item: Exhibit = showcase[Astro.props.product];
+---
+
+{
+  item.youtubeUrl && (
+    <aside>
+      <a href={item.youtubeUrl} rel="noreferrer" target="_blank">
+        {item.title} · <span data-i18n="watch">Watch on YouTube</span> ↗
+      </a>
+      {item.transcript && <a href={item.transcript}>Transcript</a>}
+      {item.captions && <a href={item.captions}>CC</a>}
+    </aside>
+  )
+}

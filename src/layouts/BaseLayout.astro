@@ -11,6 +11,8 @@ import '@fontsource/manrope/500.css';
 import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
 import '../styles/global.css';
+import '../styles/jewel.css';
+import Crest from '../components/Crest.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import WaveLoader from '../components/WaveLoader.astro';
@@ -71,7 +73,7 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#102820" />
+    <meta name="theme-color" content="#101719" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
@@ -120,9 +122,9 @@ const structuredData = {
     <WaveLoader />
     <SiteHeader />
     <main id="main-content">
-      <slot />
+      {page !== 'home' && page !== 'dopamint' && <Crest />}<slot />
     </main>
-    <SiteFooter />
+    <Crest echo /><SiteFooter />
     <script>
       import { initI18n } from '../scripts/i18n';
       import { initWaveLoader } from '../scripts/loader';

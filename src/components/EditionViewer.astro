@@ -1,0 +1,170 @@
+---
+import DemoPlayer from './DemoPlayer.astro';
+import { Image } from 'astro:assets';
+import type { Edition } from '../data/demos';
+interface Props {
+  views: Edition[];
+  title: string;
+  note: string[];
+}
+const { views, title, note } = Astro.props;
+---
+
+<div class="captures">
+  <p class="demo-note" data-i18n="demo-note" data-he={note[1]}>{note[0]}</p>
+  {
+    views.length > 1 && (
+      <div class="choices" hidden>
+        {views.map((view, i) => (
+          <button
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-controls={'view-' + i}
+            data-i18n="choice"
+            data-he={view.label[1]}
+          >
+            {view.label[0]}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  {
+    views.map((view, i) => (
+      <figure id={'view-' + i}>
+        <a class="screen" href={view.image.src} target="_blank" rel="noopener">
+          <Image
+            src={view.image}
+            alt={title + ' · ' + view.label[0]}
+            widths={[540, 900, 1440]}
+            sizes="(max-width: 950px) 90vw, 54vw"
+            format="webp"
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        </a>
+        <figcaption>
+          <a href={view.image.src} target="_blank" rel="noopener" data-i18n="enlarge">
+            View full capture ↗
+          </a>
+          {view.url && (
+            <a class="button" href={view.url} target="_blank" rel="noreferrer" data-i18n="launch">
+              Open demo ↗
+            </a>
+          )}
+          {view.embed && (
+            <button
+              class="button"
+              hidden
+              data-embed={view.embed}
+              data-title={view.label[0]}
+              aria-haspopup="dialog"
+              data-i18n="playdemo"
+              data-he="פתיחת הדגמה"
+            >
+              Open demo
+            </button>
+          )}
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<DemoPlayer />
+<script>
+  const tabs = document.querySelector<HTMLDivElement>('.choices');
+  if (tabs) {
+    const controls = tabs.querySelectorAll('button');
+    const select = (selected: HTMLButtonElement) =>
+      controls.forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === selected));
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = b !== selected;
+      });
+    const query = new URL(location.href);
+    const current = Array.from(controls).find(
+      (b) => b.getAttribute('aria-controls') === query.searchParams.get('demo'),
+    );
+    controls.forEach(
+      (b) =>
+        (b.onclick = () => {
+          select(b);
+          const url = new URL(location.href);
+          url.searchParams.set('demo', b.getAttribute('aria-controls')!);
+          history.replaceState(history.state, '', url);
+        }),
+    );
+    select(current || controls[0]);
+    tabs.hidden = false;
+  }
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .captures {
+    min-width: 0;
+  }
+  figcaption > a:first-child {
+    font: 13px var(--mono);
+    text-underline-offset: 5px;
+    color: var(--gold-light);
+  }
+  figure {
+    margin: 0;
+  }
+  .screen {
+    display: block;
+    border: 1px solid #dbbc84;
+    padding: 5px;
+    box-shadow: 0 15px 40px #0005;
+    cursor: zoom-in;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .demo-note {
+    color: #dfd3be;
+    font-size: 14px;
+  }
+  .choices:not([hidden]),
+  figcaption {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .choices {
+    margin-bottom: 18px;
+  }
+  figcaption {
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  button:not(.button) {
+    color: var(--paper);
+    background: none;
+    cursor: pointer;
+    min-height: 44px;
+    border: 1px solid #d0b17c70;
+    padding: 8px 19px;
+  }
+  button:not(.button)[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--gold-light);
+  }
+
+  @media (max-width: 950px) {
+    .demo-note {
+      margin: 4px 0 14px;
+    }
+    .choices {
+      margin-bottom: 12px;
+    }
+    .button,
+    button:not(.button) {
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+  }
+</style>

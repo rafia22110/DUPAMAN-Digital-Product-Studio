@@ -1,7 +1,10 @@
 <form class="contact-form" id="enquiry" action="/api/enquiries" method="post" data-enquiry-form>
+  <div data-example hidden>
+    <span data-i18n="interest" data-he="ההשראה לפרויקט">Inspired by</span> · <strong></strong>
+  </div>
   <div class="form-grid">
     <div class="field">
-      <label for="enquiry-name">Your name</label>
+      <label data-i18n="form.name" data-he="שם מלא" for="enquiry-name">Your name</label>
       <input
         id="enquiry-name"
         name="name"
@@ -10,14 +13,14 @@
         required
         minlength="2"
         maxlength="100"
-        placeholder="Name"
+        placeholder=""
         aria-describedby="error-name"
       />
       <p class="field-error" id="error-name" data-error-for="name"></p>
     </div>
 
     <div class="field">
-      <label for="enquiry-email">Your email</label>
+      <label data-i18n="form.email" data-he="דוא״ל" for="enquiry-email">Your email</label>
       <input
         id="enquiry-email"
         name="email"
@@ -32,38 +35,62 @@
     </div>
 
     <div class="field">
-      <label for="enquiry-company">Company <span aria-hidden="true">·</span> optional</label>
+      <label data-i18n="form.company" data-he="חברה (לא חובה)" for="enquiry-company"
+        >Company <span aria-hidden="true">·</span> optional</label
+      >
       <input
         id="enquiry-company"
         name="company"
         type="text"
         autocomplete="organization"
         maxlength="120"
-        placeholder="Studio or organisation"
+        placeholder=""
       />
     </div>
 
     <div class="field">
-      <label for="enquiry-interest">Project direction</label>
+      <label data-i18n="form.interest" data-he="תחום הפרויקט" for="enquiry-interest"
+        >Project direction</label
+      >
       <select id="enquiry-interest" name="interest" required aria-describedby="error-interest">
-        <option value="">Choose a direction</option>
-        <option>AI agents and systems</option>
-        <option>Digital product or application</option>
-        <option>Website or immersive experience</option>
-        <option>Identity or creative direction</option>
-        <option>Campaign or content</option>
-        <option>Something else</option>
+        <option value="" data-i18n="form.option" data-he="בחירת תחום">Choose a direction</option>
+        <option
+          value="AI agents and systems"
+          data-i18n="form.option"
+          data-he="סוכנים ומערכות בינה מלאכותית">AI agents and systems</option
+        >
+        <option
+          value="Digital product or application"
+          data-i18n="form.option"
+          data-he="מוצר דיגיטלי או אפליקציה">Digital product or application</option
+        >
+        <option
+          value="Website or immersive experience"
+          data-i18n="form.option"
+          data-he="אתר או חוויה אינטראקטיבית">Website or immersive experience</option
+        >
+        <option
+          value="Identity or creative direction"
+          data-i18n="form.option"
+          data-he="מיתוג וניהול אמנותי">Identity or creative direction</option
+        >
+        <option value="Campaign or content" data-i18n="form.option" data-he="קמפיין או תוכן"
+          >Campaign or content</option
+        >
+        <option value="Something else" data-i18n="form.option" data-he="משהו אחר"
+          >Something else</option
+        >
       </select>
       <p class="field-error" id="error-interest" data-error-for="interest"></p>
     </div>
 
     <div class="field">
-      <label for="enquiry-budget"
+      <label data-i18n="form.budget" data-he="תקציב משוער (לא חובה)" for="enquiry-budget"
         >Indicative budget <span aria-hidden="true">·</span> optional</label
       >
       <select id="enquiry-budget" name="budget">
-        <option value="">Not sure yet</option>
-        <option>Under $5k</option>
+        <option value="" data-i18n="form.option" data-he="עוד לא החלטתי">Not sure yet</option>
+        <option value="Under $5k" data-i18n="form.option" data-he="עד 5,000 דולר">Under $5k</option>
         <option>$5k–$15k</option>
         <option>$15k–$40k</option>
         <option>$40k+</option>
@@ -71,17 +98,27 @@
     </div>
 
     <div class="field">
-      <label for="enquiry-timeline">Ideal timing <span aria-hidden="true">·</span> optional</label>
+      <label data-i18n="form.timeline" data-he="מועד רצוי (לא חובה)" for="enquiry-timeline"
+        >Ideal timing <span aria-hidden="true">·</span> optional</label
+      >
       <select id="enquiry-timeline" name="timeline">
-        <option value="">Flexible</option>
-        <option>As soon as possible</option>
-        <option>1–2 months</option>
-        <option>3–6 months</option>
+        <option value="" data-i18n="form.option" data-he="גמיש">Flexible</option>
+        <option value="As soon as possible" data-i18n="form.option" data-he="בהקדם האפשרי"
+          >As soon as possible</option
+        >
+        <option value="1–2 months" data-i18n="form.option" data-he="חודש עד חודשיים"
+          >1–2 months</option
+        >
+        <option value="3–6 months" data-i18n="form.option" data-he="שלושה עד שישה חודשים"
+          >3–6 months</option
+        >
       </select>
     </div>
 
     <div class="field field-full">
-      <label for="enquiry-message">Tell us about the idea</label>
+      <label data-i18n="form.message" data-he="ספרו לי על הרעיון" for="enquiry-message"
+        >Tell us about the idea</label
+      >
       <textarea
         id="enquiry-message"
         name="message"
@@ -89,7 +126,7 @@
         required
         minlength="20"
         maxlength="5000"
-        placeholder="The problem, the people it matters to, and what a successful first release would change…"
+        placeholder="…"
         aria-describedby="error-message"></textarea>
       <p class="field-error" id="error-message" data-error-for="message"></p>
     </div>
@@ -102,17 +139,58 @@
     <label class="checkbox-field" for="enquiry-consent">
       <input id="enquiry-consent" name="consent" type="checkbox" required value="yes" />
       <span>
-        I agree that DUPAMAN may use these details to respond to my enquiry, as described in the
-        <a href="/privacy">privacy note</a>. <span aria-hidden="true">*</span>
+        <span data-i18n="form.consent" data-he="אני מאשר שימוש בפרטים כדי לחזור אליי בהתאם ל"
+          >I agree that DUPAMAN may use these details to respond to my enquiry, as described in the</span
+        >
+        <a href="/privacy" data-i18n="form.privacy" data-he="מדיניות הפרטיות">privacy note</a>. <span
+          aria-hidden="true">*</span
+        >
       </span>
     </label>
   </div>
 
   <button class="button" type="submit" data-submit-button>
-    <span>Send project enquiry</span>
+    <span data-i18n="form.send" data-he="שליחת הפנייה">Send project enquiry</span>
     <span aria-hidden="true">↗</span>
   </button>
   <p class="form-status" id="enquiry-status" role="status" aria-live="polite" data-form-status>
-    Your brief is sent securely to DUPAMAN. No mailing list, no tracking cookies.
+    <span data-i18n="form.info" data-he="הפרטים ישמשו למענה על הפנייה בלבד."
+      >Your brief goes directly to DUPAMAN.</span
+    >
   </p>
 </form>
+
+<script>
+  import { showcase } from '../data/showcase';
+  const key = new URLSearchParams(location.search).get('example');
+  const match = Object.entries(showcase).find(([id]) => id === key);
+  if (match) {
+    const badge = document.querySelector<HTMLElement>('[data-example]')!;
+    badge.querySelector('strong')!.textContent = match[1].title;
+    badge.hidden = false;
+    const field = document.querySelector<HTMLTextAreaElement>('#enquiry-message')!;
+    let starter = '';
+    const suggest = () => {
+      if (field.value !== starter) return;
+      starter =
+        (document.documentElement.lang === 'he' ? 'בהשראת ' : 'Inspired by ') +
+        match[1].title +
+        ' — ';
+      field.value = starter;
+    };
+    suggest();
+    window.addEventListener('dupaman:langchange', suggest);
+  }
+</script>
+<style>
+  [data-example] {
+    padding: 12px 0;
+    margin-bottom: 22px;
+    border-block: 1px solid var(--line);
+    color: var(--ink);
+  }
+  [data-example] strong {
+    display: inline-block;
+    direction: ltr;
+  }
+</style>

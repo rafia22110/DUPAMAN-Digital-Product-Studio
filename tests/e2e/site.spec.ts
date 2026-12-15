@@ -87,26 +87,30 @@ test.describe('DUPAMAN production experience', () => {
     );
   });
 
-  test('the six gallery gateways lead to their selected collections', async ({ page }) => {
+  test('every product gate leads directly to its exhibit', async ({ page }) => {
     await page.goto('/');
     await settleIntro(page);
 
-    const names = [
-      'Digital Experiences',
-      'AI Products',
-      'Brand Worlds',
-      'Motion & Visual Art',
-      'Immersive Worlds',
-      'Experimental Lab',
-    ];
-    const gates = page.locator('.gallery-gate');
-    await expect(gates).toHaveCount(6);
-    for (const name of names) {
-      await expect(gates.filter({ has: page.getByRole('heading', { name }) })).toHaveCount(1);
+    const targets = [
+      ['Astra Jazz', 'https://pix-picture-nwjc.vercel.app/'],
+      ['Dopamine Wine', 'https://rococo-unicorn-de81ea.netlify.app/'],
+      ['Maestro + Emily', 'https://flpqnd3pcejr.run.agentplace.io/#10'],
+      ['Sosana', 'https://sosana-mu.vercel.app/'],
+      ['Beuofdbak', 'https://beuofdbak-e50q6ee6t-rafeals-projects-2598239a.vercel.app/app/'],
+      ['Pier 15 · Glass Concept', 'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/'],
+      ['Exploratorium · Glass Hub', 'https://01a1e821-b203-702f-b75d-d4343021d98e.arena.site/'],
+    ] as const;
+    await expect(page.locator('.gallery-gate')).toHaveCount(targets.length);
+    for (const [name, href] of targets) {
+      const link = page
+        .locator('.gallery-gate a')
+        .filter({ has: page.getByRole('heading', { name, exact: true }) });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', href);
     }
-    await expect(page.locator('#collection-experiences')).toContainText('Yam LaChaim');
-    await expect(page.locator('#collection-brand-worlds')).toContainText('DOPAMINT');
-    await expect(page.locator('#collection-lab')).toContainText('REVEAL');
+    await expect(page.locator('[href="/projects/dopamint/"]').first()).toBeVisible();
+    await expect(page.locator('#home [href="/work/lab/living-interface/"]')).toBeVisible();
+    await expect(page.locator('#collection-beuofdbak')).toContainText('Vercel sign-in required');
     await expect(page.locator('[data-project-card]')).toHaveCount(0);
   });
 
@@ -189,7 +193,7 @@ test.describe('DUPAMAN production experience', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'he');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.locator('.gallery-gate').first()).toContainText('חוויות דיגיטליות');
+    await expect(page.locator('.gallery-gate').first()).toContainText('פסל תלת־ממדי');
 
     // Reload preserves Hebrew preference
     await page.reload();
@@ -206,7 +210,7 @@ test.describe('DUPAMAN production experience', () => {
   test('new curated exhibition routes render with disclosures and controls', async ({ page }) => {
     await page.goto('/work/experiences/');
     await expect(page.getByRole('heading', { name: /Websites That Invite/i })).toBeVisible();
-    await expect(page.locator('.exp-card')).toHaveCount(4);
+    await expect(page.locator('.gallery-gate')).toHaveCount(7);
 
     await page.goto('/work/maestro/');
     await expect(page.getByRole('heading', { name: /Maestro AI/i })).toBeVisible();
@@ -214,7 +218,19 @@ test.describe('DUPAMAN production experience', () => {
       'Concept demo built for Agent Games · Not affiliated with Exploratorium',
     );
     await expect(page.locator('video')).toHaveAttribute('preload', 'none');
-    await expect(page.locator('.companion-card')).toHaveCount(2);
+    await expect(page.locator('.story')).toContainText('118');
+    await page.locator('.story summary').click();
+    await expect(page.locator('.story details')).toContainText('AG-MS-111');
+    await expect(page.locator('.choices button')).toHaveCount(3);
+    await expect(page.locator('#view-0 .button')).toHaveAttribute(
+      'data-embed',
+      'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/?embed=true',
+    );
+    await page.locator('[aria-controls="view-1"]').click();
+    await expect(page.locator('figure:visible .button')).toHaveAttribute(
+      'href',
+      'https://flpqnd3pcejr.run.agentplace.io/#10',
+    );
 
     await page.goto('/work/motion/');
     await expect(page.getByRole('heading', { name: /Images Beyond/i })).toBeVisible();
@@ -434,7 +450,16 @@ test.describe('DUPAMAN production experience', () => {
 
   test('core pages reflow without horizontal overflow at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    for (const path of ['/', '/projects/dopamint/', '/quote/', '/work/babka/']) {
+    for (const path of [
+      '/',
+      '/projects/dopamint/',
+      '/quote/',
+      '/work/babka/',
+      '/work/demos/wine/',
+      '/work/maestro/',
+      '/work/experiences/',
+      '/work/lab/living-interface/',
+    ]) {
       await page.goto(path);
       const widths = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
@@ -463,4 +488,107 @@ test.describe('DUPAMAN production experience', () => {
       ).toEqual([]);
     }
   });
+});
+
+test('REVEAL keeps covered controls inert and opens real packaging navigation', async ({
+  page,
+}) => {
+  await page.goto('/work/lab/living-interface/');
+  const cover = page.locator('.stage canvas');
+  await expect(page.locator('#viewer')).toHaveAttribute('inert', '');
+  await page.locator('[data-mode=Explore]').click();
+  const alpha = () =>
+    cover.evaluate(
+      (el: HTMLCanvasElement) =>
+        el.getContext('2d')!.getImageData(el.width * 0.44, el.height / 2, 1, 1).data[3],
+    );
+  await cover.press('ArrowLeft');
+  await expect.poll(alpha).toBe(0);
+  await page.locator('[data-mode=Erase]').click();
+  await cover.press('Space');
+  await cover.press('ArrowRight');
+  await expect.poll(alpha).toBe(0);
+  await page.locator('[data-mode=Open]').click();
+  await expect(page.locator('#prev')).toBeFocused();
+  await page.locator('#next').click();
+  await expect(page.locator('figcaption:visible')).toContainText('Mint Infusion');
+  await page.keyboard.press('Escape');
+  await expect(cover).toBeFocused();
+  await expect.poll(alpha).toBe(255);
+  await expect(page.locator('#viewer')).toHaveAttribute('inert', '');
+});
+
+test('skill filters expose the matching examples and the full collection', async ({ page }) => {
+  await page.goto('/');
+  await settleIntro(page);
+  await page.locator('[data-skill=agents]').click();
+  await expect(page.locator('[data-gate]:visible h3')).toHaveText(['Maestro + Emily']);
+  await page.locator('[data-skill=apps]').click();
+  await expect(page.locator('[data-gate]:visible h3')).toHaveText([
+    'Astra Jazz',
+    'Sosana',
+    'Beuofdbak',
+  ]);
+  await page.locator('[data-skill=sites]').click();
+  await expect(page.locator('[data-gate]:visible h3')).toHaveText([
+    'Dopamine Wine',
+    'Pier 15 · Glass Concept',
+    'Exploratorium · Glass Hub',
+  ]);
+  await page.locator('[data-skill=all]').click();
+  await expect(page.locator('[data-gate]:visible')).toHaveCount(7);
+});
+test('retired pages cannot be opened, including with a saved selection', async ({ request }) => {
+  for (const slug of ['reelmark', 'skyelite', 'aurelia']) {
+    const response = await request.get('/work/demos/' + slug + '/?demo=view-3');
+    expect(response.status()).toBe(404);
+  }
+});
+test('single winery and Hebrew enquiry handoff', async ({ page }) => {
+  await page.goto('/work/demos/wine/');
+  await settleIntro(page);
+  await expect(page.locator('.choices button')).toHaveCount(0);
+  await expect(page.locator('figure:visible .button')).toHaveAttribute(
+    'href',
+    'https://rococo-unicorn-de81ea.netlify.app/',
+  );
+  await page.locator('[data-lang-toggle]').first().click();
+  await page.locator('.adapt .button').click();
+  await expect(page.locator('[data-example]')).toContainText('Dopamine Wine');
+  await expect(page.locator('#enquiry-message')).toHaveValue(/בהשראת Dopamine Wine/);
+  await page.locator('#enquiry-message').fill('רעיון משלי');
+  await page.locator('[data-lang-toggle]').first().click();
+  await expect(page.locator('#enquiry-message')).toHaveValue('רעיון משלי');
+});
+
+test('both museum apps load only when requested and stop on close', async ({ page }) => {
+  await page.route('https://*.arena.site/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<main>Ready</main>' }),
+  );
+  for (const path of ['/', '/work/maestro/']) {
+    await page.goto(path);
+    await settleIntro(page);
+    const frame = page.locator('.player iframe');
+    await expect(frame).toHaveCount(0);
+    await expect(page.locator('[data-embed]')).toHaveCount(2);
+    for (const [i, link] of [
+      'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/',
+      'https://01a1e821-b203-702f-b75d-d4343021d98e.arena.site/',
+    ].entries()) {
+      if (path !== '/') {
+        await page
+          .locator('.choices button')
+          .nth(i * 2)
+          .click();
+        await page.reload();
+        await expect(page.locator('#view-' + i * 2)).toBeVisible();
+      }
+      const trigger = page.locator('[data-embed]').nth(i);
+      await trigger.click();
+      await expect(frame).toHaveAttribute('src', link + '?embed=true');
+      await expect(frame.contentFrame().locator('main')).toHaveText('Ready');
+      await page.locator('.player button').click();
+      await expect(frame).toHaveCount(0);
+    }
+  }
 });

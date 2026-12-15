@@ -3,10 +3,22 @@ export type Locale = 'en' | 'he';
 const STORAGE_KEY = 'dupaman-lang';
 
 export const HEBREW_COPY: Record<string, string> = {
+  'pack.all': 'כל העיצובים',
+  'pack.packaging': 'אריזות',
+  'pack.product': 'מוצרים',
+  'pack.flavors': 'טעמים',
+  'pack.sets': 'מארזי מתנה',
+  'r.help':
+    'גלו את האריזה מבעד לכיסוי, מחקו בגרירה או פתחו את התצוגה. אפשר להשתמש בחצים ובמקש הרווח.',
+  'r.study': 'מחקר אריזה · הדמיה בסיוע בינה מלאכותית',
+  'r.Explore': 'גלו',
+  'r.Erase': 'מחקו',
+  'r.Open': 'פתחו',
+  'r.Reset': 'איפוס',
   // Navigation & Header
-  'nav.vision': 'חזון',
+  'nav.vision': 'הסטודיו',
   'nav.disciplines': 'גלריה',
-  'nav.projects': 'פרויקטים',
+  'nav.projects': 'מיזם הדגל',
   'nav.atelier': 'אטלייה',
   'nav.rafael': 'רפאל',
   'nav.templates': 'ספריית תבניות',
@@ -14,8 +26,27 @@ export const HEBREW_COPY: Record<string, string> = {
 
   // Hero (English preserves original "Digital Soul." by default; Hebrew provides crafted translation)
   'hero.eyebrow': 'סטודיו דיגיטלי עצמאי · ישראל / עולם',
-  'hero.lead':
-    'סטודיו טכנולוגיה יצירתית עצמאי המעצב אתרים מרגשים, זהויות מותג, מערכות בינה מלאכותית וסיפורים חזותיים עם נקודת מבט ברורה.',
+  'hero.lead': 'הסטודיו של רפאל ארגנטי למוצרים דיגיטליים, סוכני שיחה ועיצוב אריזות.',
+  'j.work': 'זה יכול להיות שלך.',
+  'j.collection': '01 · הדגמות של יכולות הסטודיו',
+  'j.intro':
+    'אפשר להפוך תמונה לפסל, לשוחח עם אמילי או להשקיף על מפרץ סן פרנסיסקו דרך שני עיצובים לרציף 15.',
+  'j.more': 'לעוד דוגמאות',
+  'j.adapt': 'נדבר על הגרסה שלך ↗',
+  'j.process': 'מהדגמה לפרויקט',
+  'j.make': 'איך זה ייראה אצלך?',
+  'j.example': 'אפשר לבחור בין פיסול בתלת־ממד, שיחה עם אמילי וביקור ביקב.',
+  'j.pick': 'אפשר לבחור פרט שמצא חן בעיניך ולספר לרפאל מה הלקוחות שלך צריכים לעשות.',
+  'j.contact': 'מה תפס לך את העין?',
+  'yam.section': '02 · מיזם הדגל',
+  'yam.project': 'מיזם עצמאי',
+  'yam.heading': 'בית דיגיטלי לקהילה.',
+  demo: 'הדגמה',
+  launch: 'לפתיחת ההדגמה ↗',
+  enlarge: 'לצילום המסך המלא ↗',
+
+  'j.explore': 'גלו את העבודות ↓',
+  watch: 'סרטון הסבר',
   'hero.cta.start': 'התחילו פרויקט ↗',
   'hero.cta.explore': 'גלו את העבודות ↓',
 
@@ -30,17 +61,17 @@ export const HEBREW_COPY: Record<string, string> = {
   'work.subtitle': 'שישה שערים. עולם של אפשרויות מאחורי כל אחד מהם.',
   'gates.explore': 'כניסה ↗',
   'gates.experiences.name': 'חוויות דיגיטליות',
-  'gates.experiences.subtitle': 'אתרים שמזמינים אתכם להיכנס.',
+  'gates.experiences.subtitle': 'חוויות דיגיטליות · אתר קהילה פעיל',
   'gates.ai-products.name': 'מוצרי בינה מלאכותית',
-  'gates.ai-products.subtitle': 'בינה מלאכותית שהופכת לחוויה מוחשית.',
+  'gates.ai-products.subtitle': 'קונספט · תכנון אירועים בשיחה',
   'gates.brand-worlds.name': 'עולמות מותג',
-  'gates.brand-worlds.subtitle': 'זהות שאפשר להרגיש.',
+  'gates.brand-worlds.subtitle': 'מחקר עיצוב · אריזות בהשראת צמחים',
   'gates.motion.name': 'תנועה ואמנות חזותית',
   'gates.motion.subtitle': 'תמונות שחורגות מהמסגרת.',
   'gates.immersive.name': 'עולמות אימרסיביים',
   'gates.immersive.subtitle': 'עולמות קטנים, גילויים אינסופיים.',
   'gates.lab.name': 'מעבדת ניסויים',
-  'gates.lab.subtitle': 'גלו מה מסתתר מתחת לפני השטח.',
+  'gates.lab.subtitle': 'מעבדה · חשיפת ממשק פעיל',
 
   // Collections
   'collections.experiences.kicker': '01 · חוויות דיגיטליות',
@@ -66,8 +97,7 @@ export const HEBREW_COPY: Record<string, string> = {
   'founder.eyebrow': 'האדם שמאחורי הסטודיו',
   'founder.lead': 'טכנולוג יצירתי, מעצב ויוצר הפועל בין תרבות, מסחר ובינה מלאכותית.',
   'contact.eyebrow': 'התחלה מדויקת',
-  'contact.body':
-    'השקה, רעיון, אתגר דיגיטלי מורכב או עולם שמחכה להיווצר — שלחו הודעה ונחזור אליכם באופן אישי.',
+  'contact.body': 'איזו דוגמה מצאה חן בעיניך, למי הפרויקט מיועד ומה כדאי לשנות כדי שיתאים לך?',
 
   // Footer
   'footer.tagline': 'עצמאי ברוחו · בינלאומי במבטו',
@@ -166,15 +196,14 @@ export const HEBREW_COPY: Record<string, string> = {
   // Digital Experiences
   'exp.kicker': 'חוויות דיגיטליות / תערוכת אתרים נבחרים',
   'exp.title': 'אתרים שמזמינים אתכם להיכנס.',
-  'exp.lead':
-    'אוסף אצור של אתרים חיים ומערכות דיגיטליות — משולבים בצילומי ממשק אמיתיים, תגיות סטטוס שקופות וקישורים מאומתים.',
+  'exp.lead': 'דוגמאות עצמאיות שמראות איך אפשר להתאים רעיון עיצובי לקהלים שונים.',
   'exp.visit': 'פתיחת האתר החי ↗',
   'exp.flagship.badge': 'מיזם דגל חי',
   'exp.alpha.badge': 'אב־טיפוס אלפא',
   'exp.live.badge': 'אתר חי',
 };
 
-const originals = new WeakMap<Element, string>();
+const originals = new WeakMap<Element, Node[]>();
 
 export function getStoredLocale(): Locale {
   try {
@@ -195,13 +224,14 @@ export function applyLocale(locale: Locale): void {
     const key = el.dataset.i18n;
     if (!key) return;
     if (!originals.has(el)) {
-      originals.set(el, el.textContent || '');
+      originals.set(el, Array.from(el.childNodes));
     }
-    if (locale === 'he' && HEBREW_COPY[key]) {
-      el.textContent = HEBREW_COPY[key];
+    const translation = el.dataset.he || HEBREW_COPY[key];
+    if (locale === 'he' && translation) {
+      el.textContent = translation;
     } else if (locale === 'en') {
       const orig = originals.get(el);
-      if (orig !== undefined) el.textContent = orig;
+      if (orig !== undefined) el.replaceChildren(...orig);
     }
   });
 

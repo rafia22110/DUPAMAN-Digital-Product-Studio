@@ -1,0 +1,105 @@
+---
+export const prerender = true;
+import EditionViewer from '../../../components/EditionViewer.astro';
+import { demos } from '../../../data/demos';
+import { showcase } from '../../../data/showcase';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Adapt from '../../../components/Adapt.astro';
+export function getStaticPaths() {
+  return demos.map((demo) => ({ params: { slug: demo.id }, props: { demo } }));
+}
+interface Props {
+  demo: (typeof demos)[number];
+}
+const { demo } = Astro.props;
+const item = showcase[demo.id];
+---
+
+<BaseLayout
+  title={item.title + ' · DUPAMAN'}
+  description={demo.lead[0]}
+  page="work"
+  bodyClass="case-dark-page"
+  type="article"
+>
+  <article class="example">
+    <div class="copy">
+      <a class="back" href="/#work" data-i18n="case.back">← THE GALLERY</a>
+      <p class="eyebrow">
+        <span data-i18n="demo">Concept</span> · <span data-i18n="kind" data-he={demo.label[1]}
+          >{demo.label[0]}</span
+        >
+      </p>
+      <h1 dir="ltr">{item.title}</h1>
+      <p data-i18n="lead" data-he={demo.lead[1]}>{demo.lead[0]}</p>
+    </div>
+    <EditionViewer title={item.title} views={demo.views} note={demo.note} />
+  </article>
+  <Adapt product={demo.id} />
+</BaseLayout>
+
+<style>
+  .example {
+    background: linear-gradient(#101719, transparent 30%), var(--jewel-surface);
+    padding: 18px var(--page-x) 46px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 6%;
+    align-items: center;
+  }
+  .back {
+    font: 13px var(--mono);
+    text-underline-offset: 5px;
+    color: var(--gold-light);
+  }
+  .eyebrow {
+    color: var(--gold-light);
+    margin: 38px 0 16px;
+  }
+  .copy h1 {
+    font: 500 clamp(48px, 6vw, 98px)/0.98 var(--serif);
+    margin: 0 0 26px;
+    letter-spacing: -0.035em;
+  }
+  :global(html[dir='rtl']) h1 {
+    text-align: right;
+  }
+  .copy p:not(.eyebrow) {
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.7;
+    max-width: 49ch;
+  }
+
+  @media (max-width: 950px) {
+    .example {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-block: 18px 40px;
+    }
+    .eyebrow {
+      margin-top: 20px;
+    }
+    .copy p:not(.eyebrow) {
+      max-width: 66ch;
+    }
+
+    .copy h1 {
+      margin-bottom: 16px;
+    }
+  }
+  @media (max-width: 950px) {
+    .copy {
+      display: contents;
+    }
+    .copy .eyebrow {
+      margin: 12px 0 6px;
+    }
+    .copy h1 {
+      font-size: clamp(37px, 11vw, 56px);
+      margin-bottom: 4px;
+    }
+    .copy p:not(.eyebrow) {
+      margin: 0;
+    }
+  }
+</style>

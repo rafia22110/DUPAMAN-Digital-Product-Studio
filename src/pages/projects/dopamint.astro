@@ -3,6 +3,8 @@ export const prerender = true;
 
 import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Opal from '../../components/Opal.astro';
+import Adapt from '../../components/Adapt.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   countDopamintItems,
@@ -54,67 +56,53 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
   type="article"
 >
   <section class="case-hero" aria-labelledby="case-title">
-    <p class="case-kicker">
-      <span aria-hidden="true"></span> DUPAMAN ORIGINAL CONCEPT STUDY · 2026
-    </p>
-    <h1 id="case-title">DOPA<em>MINT</em></h1>
-    <p class="case-deck">Flavor, translated into form.</p>
-    <p class="case-intro">
-      A self-initiated product and packaging exploration for a botanical cinnamon ritual. Nine
-      original visual directions connect product form, material, flavor and presentation in one
-      coherent world.
-    </p>
+    <div class="case-cover">
+      <div>
+        <p class="case-kicker">
+          <span aria-hidden="true"></span><b data-i18n="pack.type" data-he="הדגמת עיצוב מוצר ואריזה"
+            >Product &amp; packaging concept</b
+          >
+        </p>
+        <h1 id="case-title" dir="ltr">DOPA<em>MINT</em></h1>
+        <p class="case-deck" data-i18n="pack.deck" data-he="איך נותנים לטעם צורה?">
+          Flavor, translated into form.
+        </p>
+        <p
+          class="case-intro"
+          data-i18n="pack.lead"
+          data-he="תשע הצעות לסדרת מוצרים בהשראת קינמון וצמחי תבלין. צורת הפחית, ההטבעה והצבע מרמזים על הטעם עוד לפני שפותחים את האריזה."
+        >
+          Nine interpretations of a botanical cinnamon collection. The shape of a tin, the relief of
+          a leaf and a band of colour hint at the flavour inside.
+        </p>
+        <a href="#collection" class="text-link" data-i18n="pack.jump" data-he="לכל העיצובים ↓"
+          >Explore the collection ↓</a
+        >
+      </div>
+      <a class="case-arch" href="#collection" aria-label="DOPAMINT collection"
+        ><Image
+          src={galleryItems[0].asset}
+          alt={galleryItems[0].alt}
+          widths={[360, 540, 880]}
+          sizes="(max-width:760px) 80vw, 34vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        /><Opal /></a
+      >
+    </div>
     <div class="case-topline">
-      <span>{String(galleryItems.length).padStart(2, '0')} ORIGINAL DIRECTIONS</span>
-      <span>AI-ASSISTED VISUALIZATION · HUMAN ART DIRECTION</span>
+      <span data-i18n="pack.count" data-he="09 כיווני עיצוב מקוריים"
+        >{String(galleryItems.length).padStart(2, '0')} ORIGINAL DIRECTIONS</span
+      >
+      <span data-i18n="pack.ai" data-he="הדמיות בסיוע בינה מלאכותית · ניהול אמנותי אנושי"
+        >AI-ASSISTED VISUALIZATION · HUMAN ART DIRECTION</span
+      >
     </div>
   </section>
 
   <section class="case-main" aria-label="DOPAMINT original concept gallery">
-    <aside class="provenance-note" aria-label="Project provenance and licensing">
-      <strong>Original concept work. Transparent provenance.</strong>
-      <p>
-        These images were created for DUPAMAN as AI-assisted concept visualizations, directed and
-        curated for this portfolio. DOPAMINT is presented as an independent design study, not a
-        client engagement or manufactured product range.
-        {referenceDopamintItems.length} supplied research references remain outside the public build until
-        their creators and reuse permissions are documented.
-      </p>
-      <a href="/work/reveal/">Explore the REVEAL 2028 optical lab →</a>
-    </aside>
-
-    <section class="identity-system" aria-label="DOPAMINT visual identity system">
-      <div class="identity-block">
-        <p class="identity-kicker" data-i18n="dopamint.id.palette">
-          01 · COLOR &amp; MATERIAL SYSTEM
-        </p>
-        <div class="swatch-row">
-          <span class="swatch" style="--sw:#142e26; --sw-fg:#f4eedf"><small>Forest Ink</small></span
-          >
-          <span class="swatch" style="--sw:#bd965b; --sw-fg:#101b16"
-            ><small>Antique Brass</small></span
-          >
-          <span class="swatch" style="--sw:#c97b36; --sw-fg:#101b16"
-            ><small>Cinnamon Amber</small></span
-          >
-          <span class="swatch" style="--sw:#f1eadb; --sw-fg:#101b16"
-            ><small>Warm Parchment</small></span
-          >
-        </div>
-      </div>
-      <div class="identity-block">
-        <p class="identity-kicker" data-i18n="dopamint.id.form">
-          02 · PACKAGING &amp; TYPOGRAPHY DIRECTION
-        </p>
-        <p class="identity-copy" data-i18n="dopamint.id.desc">
-          Editorial serif wordmarks paired with embossed botanical linework, matte fluted tins, and
-          tactile spice-coded flavor rituals. Every frame below opens in a keyboard-accessible
-          high-resolution viewer.
-        </p>
-      </div>
-    </section>
-
-    <div class="gallery-toolbar">
+    <div class="gallery-toolbar" id="collection">
       <div class="gallery-filters" role="group" aria-label="Filter DOPAMINT concepts">
         {
           visibleCategories.map((category) => (
@@ -124,7 +112,7 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
               aria-pressed={category.id === 'all' ? 'true' : 'false'}
               title={category.description}
             >
-              {category.label}
+              <b data-i18n={'pack.' + category.id}>{category.label}</b>
               <span>{countDopamintItems(category.id)}</span>
             </button>
           ))
@@ -169,7 +157,9 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
             <span class="gallery-card-copy">
               <span>
                 <strong>{item.title}</strong>
-                <span class="gallery-category">{item.categoryLabel}</span>
+                <span class="gallery-category" data-i18n={'pack.' + item.category}>
+                  {item.categoryLabel}
+                </span>
               </span>
               <span class="gallery-index">
                 {item.displayNumber} / {item.categoryNumber}
@@ -185,13 +175,61 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
       </p>
     </noscript>
 
-    <div class="case-footnote">
-      <p>
+    <section class="identity-system" aria-label="DOPAMINT visual identity system">
+      <div class="identity-block">
+        <p class="identity-kicker" data-i18n="dopamint.id.palette">
+          01 · COLOR &amp; MATERIAL SYSTEM
+        </p>
+        <div class="swatch-row">
+          <span class="swatch" style="--sw:#142e26; --sw-fg:#f4eedf"><small>Forest Ink</small></span
+          >
+          <span class="swatch" style="--sw:#bd965b; --sw-fg:#101b16"
+            ><small>Antique Brass</small></span
+          >
+          <span class="swatch" style="--sw:#c97b36; --sw-fg:#101b16"
+            ><small>Cinnamon Amber</small></span
+          >
+          <span class="swatch" style="--sw:#f1eadb; --sw-fg:#101b16"
+            ><small>Warm Parchment</small></span
+          >
+        </div>
+      </div>
+      <div class="identity-block">
+        <p class="identity-kicker" data-i18n="dopamint.id.form">
+          02 · PACKAGING &amp; TYPOGRAPHY DIRECTION
+        </p>
+        <p class="identity-copy" data-i18n="dopamint.id.desc">
+          Editorial serif wordmarks paired with embossed botanical linework, matte fluted tins, and
+          tactile spice-coded flavor rituals. Every frame below opens in a keyboard-accessible
+          high-resolution viewer.
+        </p>
+      </div>
+    </section>
+    <aside class="provenance-note" aria-label="Project provenance and licensing">
+      <strong data-i18n="pack.origin" data-he="על תהליך העיצוב">About the design study</strong>
+      <p
+        data-i18n="pack.rights"
+        data-he="סדרת קונספט עצמאית של הסטודיו. ההדמיות נוצרו בסיוע בינה מלאכותית ובהנחיה אמנותית אנושית. 24 תמונות מחקר אינן נכללות בגלריה."
+      >
+        These images were created for DUPAMAN as AI-assisted concept visualizations, directed and
+        curated for this portfolio. DOPAMINT is presented as an independent design study, not a
+        client engagement or manufactured product range.
+        {referenceDopamintItems.length} supplied research references remain outside the public build until
+        their creators and reuse permissions are documented.
+      </p>
+      <a
+        href="/work/lab/living-interface/"
+        data-i18n="pack.reveal"
+        data-he="לחשיפה אינטראקטיבית ב־REVEAL">Try the REVEAL viewer →</a
+      >
+    </aside><div class="case-footnote">
+      <p data-i18n="pack.full" data-he="ניתן לפתוח כל תמונה בגודל מלא ולקרוא על המקור שלה.">
         Every public image is an original, rights-cleared portfolio concept. Reference research is
         never passed off as original design work. Select any image to inspect it and its provenance.
       </p>
       <a class="button button-secondary" href="/login?reason=download">
-        Access the template library <span aria-hidden="true">↗</span>
+        <span data-i18n="pack.library" data-he="לספריית התבניות">Access the template library</span>
+        <span aria-hidden="true">↗</span>
       </a>
     </div>
   </section>
@@ -246,7 +284,9 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
       preview.height = Number(card.dataset.fullHeight) || 1254;
       title.textContent = card.dataset.title || '';
       provenance.textContent =
-        'DUPAMAN original · AI-assisted concept visualization with human art direction · Not a manufactured product.';
+        document.documentElement.lang === 'he'
+          ? 'עיצוב מקורי של הסטודיו · הדמיית קונספט בסיוע בינה מלאכותית ובהנחיה אמנותית אנושית.'
+          : 'DUPAMAN original · AI-assisted concept visualization with human art direction · Not a manufactured product.';
       position.textContent = `${card.dataset.displayNumber || ''} / ${String(cards.length).padStart(2, '0')}`;
     };
 
@@ -275,6 +315,24 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
       });
     });
 
+    const updateCount = () => {
+      if (!status) return;
+      const button = filterButtons.find((b) => b.getAttribute('aria-pressed') === 'true');
+      const label = button?.querySelector('b')?.textContent || '';
+      const count = visibleCards().length;
+      status.textContent =
+        document.documentElement.lang === 'he'
+          ? label + ' · ' + count + ' עיצובים'
+          : 'Showing ' +
+            count +
+            ' ' +
+            (count === 1 ? 'concept' : 'concepts') +
+            ' in ' +
+            label +
+            '.';
+    };
+    updateCount();
+    window.addEventListener('dupaman:langchange', updateCount);
     filterButtons.forEach((button) => {
       button.addEventListener('click', () => {
         const filter = button.dataset.filter || 'all';
@@ -282,7 +340,6 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
           candidate.setAttribute('aria-pressed', String(candidate === button));
         });
 
-        let count = 0;
         cards.forEach((card) => {
           const visible =
             filter === 'all' ||
@@ -290,13 +347,9 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
               ? card.dataset.kind === 'original'
               : card.dataset.category === filter);
           card.hidden = !visible;
-          if (visible) count += 1;
         });
 
-        if (status) {
-          const label = button.textContent?.replace(/\d+/g, '').trim() || 'selected';
-          status.textContent = `Showing ${count} ${count === 1 ? 'concept' : 'concepts'} in ${label}.`;
-        }
+        updateCount();
       });
     });
 
@@ -323,4 +376,5 @@ const visibleCategories = dopamintCategories.filter((category) => category.id !=
       if (event.key === 'ArrowRight') move(1);
     });
   </script>
-</BaseLayout>
+  <Adapt product="dopamint" /></BaseLayout
+>

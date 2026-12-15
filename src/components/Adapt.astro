@@ -1,0 +1,43 @@
+---
+import type { Product } from '../data/showcase';
+import Walkthrough from './Walkthrough.astro';
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+---
+
+<div class="adapt">
+  <div>
+    <p class="jewel-title" data-i18n="j.work">This could be yours.</p>
+    <a class="example-link" href="/#work" data-i18n="j.more">Explore other examples</a>
+  </div>
+  <a class="button" href={'/?example=' + product + '#contact'} data-i18n="j.adapt"
+    >Discuss your version ↗</a
+  >
+  <Walkthrough product={product} />
+</div>
+<style>
+  .adapt {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background: #101719;
+    color: #efe8da;
+    border-top: 1px solid #b3956559;
+    padding: 38px var(--page-x);
+  }
+  .jewel-title {
+    font: 500 clamp(34px, 4vw, 56px)/1.15 var(--serif);
+    margin: 0 0 15px;
+  }
+  .example-link {
+    color: var(--gold-light);
+    text-underline-offset: 5px;
+  }
+  .adapt .button:hover {
+    color: var(--gold-light);
+  }
+</style>
