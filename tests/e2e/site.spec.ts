@@ -583,3 +583,35 @@ test('both museum apps load only when requested and stop on close', async ({ pag
     }
   }
 });
+
+test('social links preserve the selected destinations in both languages', async ({ page }) => {
+  const destinations = [
+    'https://www.youtube.com/@Dupaman-l9e',
+    'https://www.linkedin.com/in/rafael-arganti-a073841aa/',
+    'https://www.instagram.com/p/DgnnPE_R7jW/',
+    'https://x.com/R_Arganti',
+    'https://www.facebook.com/profile.php?id=61597337874719',
+    'https://www.pinterest.com/rafiargsnti221169/_pins/',
+  ];
+  for (const path of ['/', '/quote/', '/projects/dopamint/']) {
+    await page.goto(path);
+    await settleIntro(page);
+    const links = page.locator('.site-footer .social-links a');
+    await expect(links).toHaveCount(destinations.length);
+    for (const href of destinations) {
+      const link = page.locator('.site-footer .social-links a[href="' + href + '"]');
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noreferrer/);
+      await expect(link).toHaveAccessibleName(/\S/);
+    }
+    await expect(
+      page.locator('.site-footer a[href="https://github.com/rafia22110"]'),
+    ).toBeVisible();
+    await page.locator('[data-lang-toggle]').click();
+    await expect(links).toHaveCount(destinations.length);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBeTruthy();
+  }
+});

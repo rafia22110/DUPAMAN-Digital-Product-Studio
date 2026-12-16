@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import SocialLinks from './SocialLinks.astro';
 import logo from '../assets/brand/dupaman-logo-v2.jpg';
 
 const year = new Date().getFullYear();
@@ -10,6 +11,7 @@ const year = new Date().getFullYear();
     <Image src={logo} width={96} height={96} densities={[1, 2]} alt="" class="brand-image" />
     <span>DUPAMAN<sup>®</sup></span>
   </a>
+  <SocialLinks />
   <p data-i18n="footer.tagline">INDEPENDENT IN SPIRIT · INTERNATIONAL IN OUTLOOK</p>
   <div class="footer-links">
     <a href="https://github.com/rafia22110" target="_blank" rel="noreferrer">GitHub ↗</a>
