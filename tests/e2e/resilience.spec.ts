@@ -9,11 +9,10 @@ test.describe('No-JavaScript resilience', () => {
     await expect(page.locator('[data-navigation] a[href="/#work"]')).toBeVisible();
     await expect(page.locator('[data-menu-toggle]')).toBeHidden();
     const targets = [
-      ['Astra Jazz', 'https://pix-picture-nwjc.vercel.app/'],
+      ['Pixel Photo', 'https://pix-picture-nwjc.vercel.app/'],
       ['Dopamine Wine', 'https://rococo-unicorn-de81ea.netlify.app/'],
       ['Maestro + Emily', 'https://flpqnd3pcejr.run.agentplace.io/#10'],
       ['Sosana', 'https://sosana-mu.vercel.app/'],
-      ['Beuofdbak', 'https://beuofdbak-e50q6ee6t-rafeals-projects-2598239a.vercel.app/app/'],
       ['Pier 15 · Glass Concept', 'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/'],
       ['Exploratorium · Glass Hub', 'https://01a1e821-b203-702f-b75d-d4343021d98e.arena.site/'],
     ] as const;

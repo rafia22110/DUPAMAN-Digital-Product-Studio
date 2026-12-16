@@ -32,7 +32,13 @@ const { views, title, note, initial = 0 } = Astro.props;
   {
     views.map((view, i) => (
       <figure id={'view-' + i}>
-        <a class="screen" href={view.image.src} target="_blank" rel="noopener">
+        <a
+          class="screen"
+          class:list={{ interactive: !!view.action }}
+          href={view.action ? view.url : view.image.src}
+          target="_blank"
+          rel="noopener"
+        >
           <Image
             src={view.image}
             alt={title + ' · ' + view.label[0]}
@@ -47,8 +53,15 @@ const { views, title, note, initial = 0 } = Astro.props;
             View full capture ↗
           </a>
           {view.url && (
-            <a class="button" href={view.url} target="_blank" rel="noreferrer" data-i18n="launch">
-              Open demo ↗
+            <a
+              class="button"
+              href={view.url}
+              target="_blank"
+              rel="noreferrer"
+              data-i18n={view.action ? 'agent.launch' : 'launch'}
+              data-he={view.action?.[1]}
+            >
+              {view.action?.[0] ?? 'Open demo ↗'}
             </a>
           )}
           {view.embed && (
@@ -118,6 +131,9 @@ const { views, title, note, initial = 0 } = Astro.props;
     padding: 5px;
     box-shadow: 0 15px 40px #0005;
     cursor: zoom-in;
+  }
+  .screen.interactive {
+    cursor: pointer;
   }
   img {
     display: block;

@@ -1,4 +1,3 @@
-import jazz from '../assets/exhibits/jazz.jpg';
 import sosana from '../assets/exhibits/sosana.jpg';
 import emily from '../assets/exhibits/emily.jpg';
 import glassHub from '../assets/exhibits/glassHub.jpg';
@@ -11,6 +10,7 @@ export interface Edition {
   image: ImageMetadata;
   label: Copy;
   url?: string;
+  action?: Copy;
   embed?: string;
 }
 export const events: Edition[] = [
@@ -19,7 +19,12 @@ export const events: Edition[] = [
     label: ['Pier 15 · Glass Concept', 'רציף 15 · Glass Concept'],
     embed: showcase.glass.href + '?embed=true',
   },
-  { image: emily, label: ['Emily', 'אמילי'], url: showcase.maestro.href },
+  {
+    image: emily,
+    label: ['Emily', 'אמילי'],
+    url: showcase.maestro.href,
+    action: ['Talk to Emily ↗', 'דברו עם אמילי ↗'],
+  },
   { image: glassHub, label: ['Glass Hub', 'Glass Hub'], embed: showcase.hub.href + '?embed=true' },
 ];
 interface Demo {
@@ -39,20 +44,16 @@ export const demos: Demo[] = [
   },
 ];
 interface Selection {
-  id: Product;
-  image?: ImageMetadata;
+  id: Exclude<Product, 'maestro' | 'pix'>;
+  image: ImageMetadata;
   category: 'apps' | 'sites' | 'agents';
   description: Copy;
   story?: string;
   embed?: string;
 }
-export const selection: Selection[] = [
-  {
-    id: 'pix',
-    image: jazz,
-    category: 'apps',
-    description: ['A 3D sculpture made of 38,000 particles', 'פסל תלת־ממדי מ־38,000 חלקיקים'],
-  },
+export const selection: (Selection | { id: 'maestro' | 'pix'; category: 'apps' | 'agents' })[] = [
+  { id: 'maestro', category: 'agents' },
+  { id: 'pix', category: 'apps' },
   {
     id: 'sosana',
     image: sosana,
@@ -65,18 +66,6 @@ export const selection: Selection[] = [
     category: 'sites',
     description: ['An interactive winery', 'ביקור אינטראקטיבי ביקב'],
     story: '/work/demos/wine/',
-  },
-  {
-    id: 'maestro',
-    image: emily,
-    category: 'agents',
-    description: ['An event planning assistant', 'אמילי · סוכנת לתכנון אירועים'],
-    story: '/work/maestro/',
-  },
-  {
-    id: 'beuofdbak',
-    category: 'apps',
-    description: ['Vercel sign-in required', 'נדרשת כניסה ל־Vercel'],
   },
   {
     id: 'glass',

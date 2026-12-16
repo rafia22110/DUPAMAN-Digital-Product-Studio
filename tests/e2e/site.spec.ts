@@ -92,11 +92,10 @@ test.describe('DUPAMAN production experience', () => {
     await settleIntro(page);
 
     const targets = [
-      ['Astra Jazz', 'https://pix-picture-nwjc.vercel.app/'],
+      ['Pixel Photo', 'https://pix-picture-nwjc.vercel.app/'],
       ['Dopamine Wine', 'https://rococo-unicorn-de81ea.netlify.app/'],
       ['Maestro + Emily', 'https://flpqnd3pcejr.run.agentplace.io/#10'],
       ['Sosana', 'https://sosana-mu.vercel.app/'],
-      ['Beuofdbak', 'https://beuofdbak-e50q6ee6t-rafeals-projects-2598239a.vercel.app/app/'],
       ['Pier 15 · Glass Concept', 'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/'],
       ['Exploratorium · Glass Hub', 'https://01a1e821-b203-702f-b75d-d4343021d98e.arena.site/'],
     ] as const;
@@ -110,7 +109,7 @@ test.describe('DUPAMAN production experience', () => {
     }
     await expect(page.locator('[href="/projects/dopamint/"]').first()).toBeVisible();
     await expect(page.locator('#home [href="/work/lab/living-interface/"]')).toBeVisible();
-    await expect(page.locator('#collection-beuofdbak')).toContainText('Vercel sign-in required');
+    await expect(page.locator('#collection-beuofdbak, a[href*=beuofdbak]')).toHaveCount(0);
     await expect(page.locator('[data-project-card]')).toHaveCount(0);
   });
 
@@ -193,7 +192,7 @@ test.describe('DUPAMAN production experience', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'he');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.locator('.gallery-gate').first()).toContainText('פסל תלת־ממדי');
+    await expect(page.locator('#collection-pix')).toContainText('פסל תלת־ממדי');
 
     // Reload preserves Hebrew preference
     await page.reload();
@@ -210,7 +209,7 @@ test.describe('DUPAMAN production experience', () => {
   test('new curated exhibition routes render with disclosures and controls', async ({ page }) => {
     await page.goto('/work/experiences/');
     await expect(page.getByRole('heading', { name: /Websites That Invite/i })).toBeVisible();
-    await expect(page.locator('.gallery-gate')).toHaveCount(7);
+    await expect(page.locator('.gallery-gate')).toHaveCount(6);
 
     await page.goto('/work/maestro/');
     await expect(page.getByRole('heading', { name: /Maestro AI/i })).toBeVisible();
@@ -219,8 +218,8 @@ test.describe('DUPAMAN production experience', () => {
     );
     await expect(page.locator('video')).toHaveAttribute('preload', 'none');
     await expect(page.locator('.story')).toContainText('118');
-    await page.locator('.story summary').click();
-    await expect(page.locator('.story details')).toContainText('AG-MS-111');
+    await expect(page.locator('#credentials a[href$=".pdf"]')).toHaveCount(2);
+    await expect(page.locator('#credentials')).toContainText('AG-MS-111');
     await expect(page.locator('.choices button')).toHaveCount(3);
     await expect(page.locator('#view-0 .button')).toHaveAttribute(
       'data-embed',
@@ -515,11 +514,7 @@ test('skill filters expose the matching examples and the full collection', async
   await page.locator('[data-skill=agents]').click();
   await expect(page.locator('[data-gate]:visible h3')).toHaveText(['Maestro + Emily']);
   await page.locator('[data-skill=apps]').click();
-  await expect(page.locator('[data-gate]:visible h3')).toHaveText([
-    'Astra Jazz',
-    'Sosana',
-    'Beuofdbak',
-  ]);
+  await expect(page.locator('[data-gate]:visible h3')).toHaveText(['Pixel Photo', 'Sosana']);
   await page.locator('[data-skill=sites]').click();
   await expect(page.locator('[data-gate]:visible h3')).toHaveText([
     'Dopamine Wine',
@@ -527,7 +522,7 @@ test('skill filters expose the matching examples and the full collection', async
     'Exploratorium · Glass Hub',
   ]);
   await page.locator('[data-skill=all]').click();
-  await expect(page.locator('[data-gate]:visible')).toHaveCount(7);
+  await expect(page.locator('[data-gate]:visible')).toHaveCount(6);
 });
 test('retired pages cannot be opened, including with a saved selection', async ({ request }) => {
   for (const slug of ['reelmark', 'skyelite', 'aurelia']) {
@@ -614,4 +609,51 @@ test('social links preserve the selected destinations in both languages', async 
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBeTruthy();
   }
+});
+
+test('Emily leads to the live agent, signed PDFs and an editable bot enquiry', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/work/maestro/');
+  for (const link of ['.speak', '#view-1 .screen', '#view-1 .button']) {
+    await expect(page.locator(link)).toHaveAttribute(
+      'href',
+      'https://flpqnd3pcejr.run.agentplace.io/#10',
+    );
+  }
+  for (const doc of ['certificate', 'recommendation']) {
+    const path = '/visuals/agent-games/' + doc + '-AG-MS-111.pdf';
+    await expect(page.locator('#credentials a[href="' + path + '"]')).toBeVisible();
+    const pdf = await request.get(path);
+    expect(pdf.headers()['content-type']).toContain('application/pdf');
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  }
+  await page.locator('.actions a[href*="example=maestro"]').click();
+  await settleIntro(page);
+  await expect(page.locator('#enquiry-interest')).toHaveValue('AI agents and systems');
+  const field = page.locator('#enquiry-message');
+  await expect(field).toHaveValue(/Emily/);
+  await field.fill('Please build a bot to help my guests plan their visit.');
+  await page.locator('[data-lang-toggle]:visible').first().click();
+  await expect(field).toHaveValue('Please build a bot to help my guests plan their visit.');
+  await expect(page.locator('.talk span')).toHaveText(/דברו עם אמילי/);
+});
+
+test('Pixel Photo has both films on demand and a full-size PNG', async ({ page, request }) => {
+  await page.goto('/');
+  await settleIntro(page);
+  const gate = page.locator('#collection-pix');
+  for (const [index, format] of ['landscape', 'portrait'].entries()) {
+    await gate.locator('button').nth(index).click();
+    const video = gate.locator('video:visible');
+    await expect(video).toHaveAttribute('preload', 'none');
+    const src = '/visuals/pixel-photo/emily-' + format + '.mp4';
+    await expect(video).toHaveAttribute('src', src);
+    const response = await request.head(src);
+    expect(response.headers()['content-type']).toContain('video/mp4');
+  }
+  await expect(gate.locator('.rose')).toHaveAttribute('href', '/visuals/pixel-photo/rose.png');
+  await page.locator('[data-skill=agents]').click();
+  await expect(gate).toBeHidden();
 });

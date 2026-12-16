@@ -9,11 +9,25 @@ const { product } = Astro.props;
 
 <div class="adapt">
   <div>
-    <p class="jewel-title" data-i18n="j.work">This could be yours.</p>
+    {
+      product === 'maestro' ? (
+        <p class="jewel-title" data-i18n="bot.question" data-he="מה הבוט שלכם יעשה בשביל הלקוחות?">
+          What could your bot do for customers?
+        </p>
+      ) : (
+        <p class="jewel-title" data-i18n="j.work">
+          This could be yours.
+        </p>
+      )
+    }
     <a class="example-link" href="/#work" data-i18n="j.more">Explore other examples</a>
   </div>
-  <a class="button" href={'/?example=' + product + '#contact'} data-i18n="j.adapt"
-    >Discuss your version ↗</a
+  <a
+    class="button"
+    href={'/?example=' + product + '#contact'}
+    data-i18n={product === 'maestro' ? 'bot.adapt' : 'j.adapt'}
+    data-he={product === 'maestro' ? 'רוצה בוט לעסק שלי ←' : undefined}
+    >{product === 'maestro' ? 'Build my bot →' : 'Discuss your version ↗'}</a
   >
   <Walkthrough product={product} />
 </div>

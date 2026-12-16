@@ -1,11 +1,13 @@
 ---
+import EmilyFeature from './EmilyFeature.astro';
+import PixelPhoto from './PixelPhoto.astro';
 import { Image } from 'astro:assets';
 import { selection } from '../data/demos';
 import { showcase } from '../data/showcase';
 import DemoPlayer from './DemoPlayer.astro';
 import Walkthrough from './Walkthrough.astro';
 const filters = [
-  ['all', 'All seven', 'כל השבע'],
+  ['all', 'All work', 'כל העבודות'],
   ['apps', 'Applications', 'אפליקציות'],
   ['agents', 'AI agents', 'סוכני AI'],
   ['sites', 'Websites', 'אתרים'],
@@ -29,7 +31,21 @@ const filters = [
 </div>
 <div class="gallery-gates">
   {
-    selection.map(({ id, image, category, description, embed, story }, i) => {
+    selection.map((entry, i) => {
+      const { id, category } = entry;
+      if (!('image' in entry))
+        return (
+          <article
+            class="gallery-gate feature"
+            id={'collection-' + id}
+            data-gate={id}
+            data-category={category}
+          >
+            {id === 'maestro' ? <EmilyFeature /> : <PixelPhoto />}
+            <Walkthrough product={id} />
+          </article>
+        );
+      const { image, description, embed, story } = entry;
       const item = showcase[id];
       return (
         <article
@@ -49,36 +65,19 @@ const filters = [
           >
             <div class="mount">
               <div class="aperture">
-                {image ? (
-                  <Image
-                    src={image}
-                    widths={[480, 820, 1320]}
-                    sizes="(max-width:740px) 94vw,46vw"
-                    format="webp"
-                    alt=""
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="locked">
-                    <svg
-                      viewBox="0 0 100 112"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      width="72"
-                      aria-hidden="true"
-                    >
-                      <path d="M31 50V32a19 19 0 0 1 38 0v18M37 50V32a13 13 0 0 1 26 0v18M17 50Q50 36 83 50V86Q50 118 17 86ZM23 54Q50 43 77 54V83Q50 108 23 83Z" />
-                      <path d="M46 71a6 6 0 1 1 8 0l2 11H44Z" />
-                    </svg>
-                    <span data-i18n="protected" data-he="גישה מוגנת">
-                      Protected access
-                    </span>
-                  </div>
-                )}
+                <Image
+                  src={image}
+                  widths={[480, 820, 1320]}
+                  sizes="(max-width:740px) 94vw,46vw"
+                  format="webp"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <span class="number">
-                <bdi dir="ltr">0{i + 1} / 07</bdi>
+                <bdi dir="ltr">
+                  0{i + 1} / 0{selection.length}
+                </bdi>
               </span>
               <span class="go" aria-hidden="true">
                 ↗
@@ -101,13 +100,8 @@ const filters = [
             </div>
           </a>
           {story && (
-            <a
-              class="more"
-              href={story}
-              data-i18n="more"
-              data-he={id === 'wine' ? 'על היקב ←' : 'סיפור ההאקתון של אמילי ←'}
-            >
-              {id === 'wine' ? 'About the winery →' : 'Emily’s hackathon story →'}
+            <a class="more" href={story} data-i18n="more" data-he="על היקב ←">
+              About the winery →
             </a>
           )}
           {embed && (
@@ -133,7 +127,10 @@ const filters = [
   const gates = document.querySelectorAll<HTMLElement>('[data-gate]');
   function display(category: string) {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skill === category)));
-    gates.forEach((el) => (el.hidden = category !== 'all' && el.dataset.category !== category));
+    gates.forEach((el) => {
+      el.hidden = category !== 'all' && el.dataset.category !== category;
+      if (el.hidden) el.querySelectorAll('video').forEach((video) => video.pause());
+    });
   }
   buttons.forEach((b) => (b.onclick = () => display(b.dataset.skill!)));
   bar.hidden = false;
@@ -179,9 +176,13 @@ const filters = [
     min-width: 0;
     scroll-margin-top: 130px;
   }
-  .gallery-gate:nth-child(n + 3):nth-child(-n + 5),
-  .gallery-gates:has([hidden]) .gallery-gate {
-    grid-column: span 2;
+  @media (min-width: 921px) {
+    .disciplines:has([data-skill='sites'][aria-pressed='true']) + .gallery-gates .gallery-gate {
+      grid-column: span 2;
+    }
+  }
+  .gallery-gate.feature {
+    grid-column: 1/-1;
   }
   .gate-link {
     display: block;
@@ -199,29 +200,17 @@ const filters = [
     border: 1px solid #967348;
     border-radius: 50% 50% 4px 4px/24% 24% 4px 4px;
   }
-  .gallery-gate:nth-child(2) .mount {
+  [data-gate='sosana'] .mount {
     --a: #a59ab1;
     --b: #4f404f;
   }
-  .gallery-gate:nth-child(3) .mount {
+  [data-gate='wine'] .mount {
     --a: #86a998;
     --b: #294143;
   }
-  .gallery-gate:nth-child(4) .mount {
-    --a: #c8af85;
-    --b: #6d5042;
-  }
-  .gallery-gate:nth-child(5) .mount {
-    --a: #999bb1;
-    --b: #46445d;
-  }
-  .gallery-gate:nth-child(6) .mount {
+  [data-gate='glass'] .mount {
     --a: #d7b391;
     --b: #465268;
-  }
-  .gallery-gate:nth-child(7) .mount {
-    --a: #73959e;
-    --b: #213345;
   }
   .mount::before {
     content: '';
@@ -296,16 +285,6 @@ const filters = [
   .gate-link:is(:hover, :focus-visible) img {
     transform: scale(1.035);
   }
-  .locked {
-    height: 100%;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    color: #eed1a1;
-    gap: 12px;
-    background: radial-gradient(ellipse at center, #253c40, #0c151a);
-    font: 14px var(--mono);
-  }
   .number,
   .go {
     position: absolute;
@@ -369,7 +348,7 @@ const filters = [
     .gallery-gates {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .gallery-gates .gallery-gate:nth-child(n) {
+    .gallery-gate:not(.feature) {
       grid-column: span 1;
     }
   }

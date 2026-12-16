@@ -1,0 +1,186 @@
+---
+import { showcase } from '../data/showcase';
+const agent = showcase.maestro;
+---
+
+<div class="feature">
+  <a class="portrait" href={agent.href} target="_blank" rel="noreferrer" aria-label="Talk to Emily">
+    <span
+      ><img
+        width="540"
+        height="960"
+        loading="lazy"
+        src="/visuals/pixel-photo/emily-portrait.webp"
+        alt="Emily · Pixel Photo"
+      /></span
+    >
+    <svg viewBox="0 0 360 340" aria-hidden="true" fill="none" stroke="currentColor">
+      <ellipse cx="180" cy="170" rx="144" ry="154"></ellipse>
+      <ellipse cx="180" cy="170" rx="149" ry="158" stroke-opacity=".45"></ellipse>
+      <path
+        d="M180 4C163 51 9 18 9 154Q9 201 54 212 Q22 199 31 167M180 336C197 289 351 322 351 186Q351 139 306 128Q338 141 329 173"
+      ></path>
+      <g fill="currentColor"
+        ><path d="M180 1l6 14-6 14-6-14zm0 310 6 14-6 14-6-14z"></path><circle cx="9" cy="154" r="3"
+        ></circle><circle cx="351" cy="186" r="3"></circle></g
+      >
+    </svg>
+  </a>
+  <div class="intro">
+    <p class="kicker" data-i18n="bot.kicker" data-he="סוכנת AI לתכנון אירועים · הדגמה חיה">
+      AI EVENT PLANNER · LIVE DEMO
+    </p>
+    <a class="talk" href={agent.href} target="_blank" rel="noreferrer">
+      <h3 dir="ltr">{agent.title}</h3>
+      <p
+        data-i18n="bot.pitch"
+        data-he="בניתי את אמילי כדי לעזור לתכנן אירועים במוזיאון בסן פרנסיסקו. נסו לשאול אותה בקול או בכתב ״איזה חלל יתאים לקבלת פנים ל־80 אורחים?״"
+      >
+        I built Emily to help plan events at a museum in San Francisco. Try asking her by voice or
+        text, “Which space would suit a reception for 80 guests?”
+      </p>
+      <span data-i18n="bot.talk" data-he="דברו עם אמילי ↗">Talk to Emily ↗</span>
+    </a>
+    <a
+      class="commission"
+      href="/?example=maestro#contact"
+      data-i18n="bot.order"
+      data-he="רוצה בוט כזה לעסק שלי ←">Build a bot for my business →</a
+    >
+    <a
+      class="more"
+      href="/work/maestro/"
+      data-i18n="bot.proof"
+      data-he="סיפור ההאקתון, התעודה וההמלצה החתומה ←"
+      >The hackathon, certificate and signed letter →</a
+    >
+  </div>
+</div>
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    align-items: center;
+    gap: 3%;
+    padding: clamp(22px, 3vw, 48px) 5%;
+    background:
+      radial-gradient(ellipse at 13% 27%, #295456, transparent 57%),
+      linear-gradient(110deg, #122224, #111d23 68%, #30263c);
+    color: #fff2dc;
+    border: 1px solid #956838;
+    outline: 1px solid #edd09b66;
+    outline-offset: -8px;
+    border-radius: 4px 64px;
+    box-shadow: 0 18px 36px -26px #142d36;
+  }
+  .portrait {
+    position: relative;
+    display: block;
+    width: min(100%, 400px);
+    aspect-ratio: 360/340;
+    justify-self: center;
+    color: #f3d193;
+  }
+  .portrait span {
+    position: absolute;
+    inset: 6% 11%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #090909;
+    box-shadow: 0 0 44px #e4c88b26;
+  }
+  .portrait img,
+  .portrait svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .portrait svg {
+    transition: transform 1s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait:hover svg {
+      transform: rotate(6deg);
+    }
+  }
+  .kicker {
+    font: 13px/1.5 var(--mono);
+    letter-spacing: 0.07em;
+    color: #e7c98e;
+    margin: 0 0 10px;
+  }
+  .talk {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 {
+    font: 500 clamp(38px, 4.8vw, 80px)/1.07 var(--serif);
+    margin: 0;
+    letter-spacing: -0.035em;
+  }
+  :global([dir='rtl']) h3 {
+    text-align: right;
+  }
+  .talk p {
+    max-width: 55ch;
+    font: clamp(16px, 1.25vw, 20px)/1.6 var(--sans);
+    margin: 14px 0 19px;
+    color: #eee9dc;
+  }
+  .talk span,
+  .commission,
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    font: 500 16px/1.4 var(--sans);
+    text-underline-offset: 5px;
+  }
+  .talk span {
+    padding: 10px 22px;
+    background: #f3d5a0;
+    color: #152528;
+    border-radius: 24px;
+    margin-inline-end: 15px;
+  }
+  .talk:hover span {
+    background: #fff0cd;
+  }
+  .commission {
+    color: #fff0d8;
+  }
+  .more {
+    display: flex;
+    width: fit-content;
+    font-size: 14px;
+    color: #e3cdfa;
+  }
+  @media (max-width: 780px) {
+    .feature {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+    }
+    .portrait {
+      width: min(64%, 230px);
+    }
+    .talk p,
+    .more {
+      margin-inline: auto;
+    }
+    .talk span {
+      margin: 0;
+    }
+    .commission {
+      display: flex;
+      width: fit-content;
+      margin: 6px auto 0;
+    }
+    :global([dir='rtl']) h3 {
+      text-align: center;
+    }
+  }
+</style>

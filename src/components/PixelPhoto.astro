@@ -1,0 +1,204 @@
+---
+import { showcase } from '../data/showcase';
+const pix = showcase.pix;
+---
+
+<div class="exhibit">
+  <div class="copy">
+    <small dir="ltr">ASTRA JAZZ · 38,000</small>
+    <a href={pix.href} target="_blank" rel="noreferrer">
+      <h3 dir="ltr">{pix.title}</h3>
+      <p
+        data-i18n="pixel.intro"
+        data-he="מתמונה אחת לפסל תלת־ממדי של 38,000 חלקיקים. את הדיוקן של אמילי ייצאתי כסרטון ואת השושנה כתמונה."
+      >
+        One photo becomes a sculpture of 38,000 particles. I exported Emily’s portrait as a video
+        and the rose as a still.
+      </p>
+      <span data-i18n="pixel.try" data-he="נסו לפסל תמונה משלכם ↗">Sculpt your own photo ↗</span>
+    </a>
+  </div>
+  <figure>
+    <div class="stage">
+      {
+        ['landscape', 'portrait'].map((format, i) => (
+          <video
+            controls
+            playsinline
+            muted
+            preload="none"
+            hidden={i === 1}
+            aria-label={'Emily · Pixel Photo · ' + format}
+            width={i ? 1080 : 860}
+            height={i ? 1920 : 454}
+            poster={'/visuals/pixel-photo/emily-' + format + '.webp'}
+            src={'/visuals/pixel-photo/emily-' + format + '.mp4'}
+          />
+        ))
+      }
+    </div>
+    <figcaption>
+      <span data-i18n="pixel.film" data-he="אמילי · 10 שניות">Emily · 10s</span>
+      <div class="switch" hidden>
+        <button type="button" aria-pressed="true" data-i18n="pixel.wide" data-he="לרוחב"
+          >Landscape</button
+        >
+        <button type="button" aria-pressed="false" data-i18n="pixel.tall" data-he="לאורך"
+          >Portrait</button
+        >
+      </div>
+      <noscript
+        ><a target="_blank" rel="noreferrer" href="/visuals/pixel-photo/emily-portrait.mp4"
+          >Portrait MP4 ↗</a
+        ></noscript
+      >
+    </figcaption>
+  </figure>
+  <a class="rose" href="/visuals/pixel-photo/rose.png" target="_blank" rel="noreferrer">
+    <img
+      loading="lazy"
+      width="268"
+      height="476"
+      src="/visuals/pixel-photo/rose.png"
+      alt="Red rose · Pixel Photo"
+    />
+    <span data-i18n="pixel.rose" data-he="שושנה · PNG ↗">Rose · PNG ↗</span>
+  </a>
+</div>
+<script>
+  const picker = document.querySelector<HTMLElement>('.exhibit .switch')!;
+  const buttons = picker.querySelectorAll('button');
+  const films = document.querySelectorAll<HTMLVideoElement>('.exhibit video');
+  buttons.forEach(
+    (button, index) =>
+      (button.onclick = () => {
+        if (!films[index].hidden) return;
+        films.forEach((video, i) => {
+          video.pause();
+          video.hidden = i !== index;
+          buttons[i].setAttribute('aria-pressed', String(i === index));
+        });
+      }),
+  );
+  picker.hidden = false;
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .exhibit {
+    display: grid;
+    grid-template-columns: 1.3fr 2fr 0.8fr;
+    gap: 3%;
+    align-items: center;
+    padding: clamp(22px, 3vw, 50px);
+    background: radial-gradient(ellipse at bottom left, #382032, transparent 56%), #0c0c11;
+    color: #fcf0da;
+    border: 1px solid #916c43;
+    outline: 1px solid #edd09b55;
+    outline-offset: -8px;
+    border-radius: 64px 4px;
+  }
+  small {
+    color: #e3c297;
+    font: 13px var(--mono);
+    letter-spacing: 0.08em;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 5px;
+  }
+  .copy a {
+    text-decoration: none;
+  }
+  h3 {
+    font: 500 clamp(38px, 4.2vw, 72px)/1.03 var(--serif);
+    margin: 12px 0;
+  }
+  :global([dir='rtl']) h3 {
+    text-align: right;
+  }
+  p {
+    font: 17px/1.6 var(--sans);
+    margin: 16px 0 22px;
+  }
+  a span {
+    color: #f8d9aa;
+    text-decoration: underline;
+  }
+  figure {
+    margin: 0;
+  }
+  .stage {
+    background: #060607;
+    border: 1px solid #c7a36e80;
+  }
+  video {
+    width: 100%;
+    height: auto;
+    max-height: min(65vh, 520px);
+    display: block;
+    object-fit: contain;
+  }
+  figcaption,
+  .rose span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    flex-wrap: wrap;
+    font: 14px var(--sans);
+  }
+  figcaption {
+    justify-content: space-between;
+  }
+  button {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: #eee3da;
+    min-height: 44px;
+    padding: 4px 8px;
+    font: 14px var(--sans);
+  }
+  button[aria-pressed='true'] {
+    color: #ffdea5;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .rose img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 390px;
+    object-fit: contain;
+  }
+  .rose span {
+    justify-content: center;
+  }
+  @media (max-width: 970px) {
+    .exhibit {
+      grid-template-columns: 2.2fr 1fr;
+      gap: 18px;
+    }
+    .copy {
+      grid-column: 1/-1;
+      padding: 14px;
+    }
+    p {
+      margin: 10px 0;
+    }
+  }
+  @media (max-width: 650px) {
+    .exhibit {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 26px 20px 12px;
+    }
+    .copy {
+      padding: 12px 4px;
+    }
+    .rose img {
+      max-height: 280px;
+    }
+  }
+</style>

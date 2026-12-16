@@ -165,13 +165,19 @@ import MailDraft from './MailDraft.astro';
     badge.querySelector('strong')!.textContent = match[1].title;
     badge.hidden = false;
     const field = document.querySelector<HTMLTextAreaElement>('#enquiry-message')!;
+    const interest = document.getElementById('enquiry-interest');
+    if (key === 'maestro' && interest instanceof HTMLSelectElement && !interest.value)
+      interest.value = 'AI agents and systems';
     let starter = '';
     const suggest = () => {
       if (field.value !== starter) return;
+      const he = document.documentElement.lang === 'he';
       starter =
-        (document.documentElement.lang === 'he' ? 'בהשראת ' : 'Inspired by ') +
-        match[1].title +
-        ' — ';
+        key === 'maestro'
+          ? he
+            ? 'היי רפאל, אני רוצה בוט כמו אמילי לעסק שלי. אשמח לדבר על מה שהוא יוכל לעשות עבור הלקוחות שלי.'
+            : 'Hi Rafael, I’d like a bot like Emily for my business. Let’s discuss what it could do for my customers.'
+          : (he ? 'בהשראת ' : 'Inspired by ') + match[1].title + ' — ';
       field.value = starter;
     };
     suggest();

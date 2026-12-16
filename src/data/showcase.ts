@@ -6,7 +6,7 @@ export type Exhibit = {
   captions?: string;
 };
 export const showcase = {
-  pix: { title: 'Astra Jazz', href: 'https://pix-picture-nwjc.vercel.app/', youtubeUrl: null },
+  pix: { title: 'Pixel Photo', href: 'https://pix-picture-nwjc.vercel.app/', youtubeUrl: null },
   wine: {
     title: 'Dopamine Wine',
     href: 'https://rococo-unicorn-de81ea.netlify.app/',
@@ -18,11 +18,6 @@ export const showcase = {
     youtubeUrl: null,
   },
   sosana: { title: 'Sosana', href: 'https://sosana-mu.vercel.app/', youtubeUrl: null },
-  beuofdbak: {
-    title: 'Beuofdbak',
-    href: 'https://beuofdbak-e50q6ee6t-rafeals-projects-2598239a.vercel.app/app/',
-    youtubeUrl: null,
-  },
   glass: {
     title: 'Pier 15 · Glass Concept',
     href: 'https://01a1e821-b203-74c6-aa1f-a2d8b5450f44.arena.site/',
