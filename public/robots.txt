@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dupaman.com/sitemap.xml
